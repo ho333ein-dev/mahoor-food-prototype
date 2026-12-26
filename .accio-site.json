@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "siteId": "lnnn8d97eafsshud",
+  "siteIdSyncStatus": "synced",
+  "name": "mahoor-prototype",
+  "kind": "react-vite",
+  "devCommand": "vite",
+  "buildCommand": "vite build",
+  "outputDir": "dist",
+  "entry": "index.html",
+  "databaseUrl": "",
+  "createdBy": "accio-site-builder",
+  "createdAt": "2026-12-26T08:13:21.819Z"
+}
