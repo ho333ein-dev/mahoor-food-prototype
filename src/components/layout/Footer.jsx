@@ -1,101 +1,88 @@
 import { Link } from 'react-router-dom';
-import { DIVISIONS } from '../../data/products';
-import { COPY } from '../../data/copy';
+import { useLocale } from '../../lib/locale';
+import { DIVISIONS, countByDivision } from '../../data/products';
 
-/**
- * Navy footer: division links, company / contact, legal placeholders and the prototype notice.
- */
-export default function Footer({ lang = 'en' }) {
-  const t = COPY[lang];
-  const homeBase = lang === 'ar' ? '/ar/' : '/';
+export default function Footer() {
+  const { isAr, href, t } = useLocale();
+
+  const company = [
+    ['/about/', 'footer.about'],
+    ['/services/', 'footer.services'],
+    ['/quality/', 'footer.quality'],
+    ['/private-label/', 'footer.privateLabel'],
+    ['/catalogues/', 'footer.catalogues'],
+  ];
+
+  const resources = [
+    ['/catalog/', 'footer.catalog'],
+    ['/rfq/', 'footer.rfq'],
+    ['/contact/', 'footer.contact'],
+  ];
 
   return (
-    <footer className="site-footer" data-component="site-footer">
-      <div className="container">
-        <div className="site-footer__grid">
-          <div className="site-footer__brand">
-            <span className="brand__word" lang="en">
-              {t.wordmark}
-            </span>
-            <p className="site-footer__tag">{t.tagline}</p>
+    <footer className="site-footer">
+      <div className="container site-footer__inner">
+        <div className="site-footer__top">
+          <div className="footer-brand">
+            <Link to={href('/')} className="footer-brand__word" lang="en" aria-label="Mahoor Food — home">
+              MAHOOR <i>FOOD</i>
+            </Link>
+            <p className="footer-brand__tag">{t('brand.tag')}</p>
+            <p className="footer-brand__blurb">{t('footer.blurb')}</p>
           </div>
 
-          <div className="site-footer__col">
-            <h2 className="eyebrow eyebrow--dark">{t.footer.divisions}</h2>
+          <nav className="footer-col" aria-label={t('footer.divisions')}>
+            <h2>{t('footer.divisions')}</h2>
             <ul>
-              {DIVISIONS.map((division) => (
-                <li key={division.slug}>
-                  <Link to={`/catalog/${division.slug}/`} className="footer-link">
-                    {lang === 'ar' ? division.nameAr : division.name}
+              {DIVISIONS.map((d) => (
+                <li key={d.slug}>
+                  <Link to={href(`/catalog/${d.slug}/`)} className="footer-link">
+                    {isAr ? d.nameAr : d.name} <span aria-hidden="true">· {countByDivision(d.slug)}</span>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link to={href('/catalog/')} className="footer-link">
+                  {t('footer.catalog')}
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav className="footer-col" aria-label={t('footer.company')}>
+            <h2>{t('footer.company')}</h2>
+            <ul>
+              {company.map(([p, k]) => (
+                <li key={p}>
+                  <Link to={href(p)} className="footer-link">
+                    {t(k)}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="site-footer__col">
-            <h2 className="eyebrow eyebrow--dark">{t.footer.company}</h2>
+          <nav className="footer-col" aria-label={t('footer.resources')}>
+            <h2>{t('footer.resources')}</h2>
             <ul>
-              <li>
-                <Link to={`${homeBase}#story`} className="footer-link">
-                  {t.footer.about}
-                </Link>
-              </li>
-              <li>
-                <Link to={`${homeBase}#services`} className="footer-link">
-                  {t.footer.services}
-                </Link>
-              </li>
-              <li>
-                <Link to={`${homeBase}#quality`} className="footer-link">
-                  {t.footer.quality}
-                </Link>
-              </li>
-              <li>
-                <Link to={`${homeBase}#private-label`} className="footer-link">
-                  {t.footer.privateLabel}
-                </Link>
-              </li>
+              {resources.map(([p, k]) => (
+                <li key={p}>
+                  <Link to={href(p)} className="footer-link">
+                    {t(k)}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
-
-          <div className="site-footer__col">
-            <h2 className="eyebrow eyebrow--dark">{t.footer.contact}</h2>
-            <ul>
-              <li>
-                <Link to="/catalog/" className="footer-link">
-                  {t.footer.catalog}
-                </Link>
-              </li>
-              <li>
-                <Link to="/rfq/" className="footer-link">
-                  {t.footer.rfq}
-                </Link>
-              </li>
-              <li>
-                <Link to={t.footer.otherLangHref} className="footer-link" lang={lang === 'ar' ? 'en' : 'ar'}>
-                  {t.footer.otherLang}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="site-footer__col">
-            <h2 className="eyebrow eyebrow--dark">{t.footer.legal}</h2>
-            <ul>
-              <li>
-                <span className="footer-note">{t.footer.privacy}</span>
-              </li>
-              <li>
-                <span className="footer-note">{t.footer.terms}</span>
-              </li>
-            </ul>
-          </div>
+          </nav>
         </div>
 
         <div className="site-footer__bottom">
-          <span className="gold-rule" aria-hidden="true" />
-          <p>{t.footer.prototype}</p>
+          <p>{t('footer.rights')}</p>
+          <div className="site-footer__legal">
+            <Link to={href('/privacy/')}>{t('footer.privacy')}</Link>
+            <Link to={href('/terms/')}>{t('footer.terms')}</Link>
+          </div>
+          <p>{t('footer.note')}</p>
         </div>
       </div>
     </footer>

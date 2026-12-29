@@ -1,22 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Plus, X } from 'lucide-react';
-import { PRODUCTS, productBySlug } from '../data/products';
+import { Link, useSearchParams } from 'react-router-dom';
+import { CheckCircle2, Plus, X } from 'lucide-react';
 import { useRfq } from '../context/RfqContext';
+import { useLocale } from '../lib/locale';
+import { useSeo, truncate } from '../lib/site';
+import { PRODUCTS, productBySlug } from '../data/products';
 
+const TYPES = ['importer', 'distributor', 'retail', 'horeca', 'other'];
 const UNITS = ['MT', 'kg', 'cartons'];
-const INCOTERMS = ['FOB', 'CFR', 'CIF', 'Not sure'];
-const COMPANY_TYPES = ['Importer', 'Distributor', 'Retail chain', 'HORECA', 'Other'];
+const PACKS = ['notSure', 'bulk', 'retail', 'foodservice', 'buyers'];
+const INCOTERMS = ['FOB', 'CFR', 'CIF', 'notSure'];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const EMPTY_FORM = {
+const EMPTY = {
   company: '',
   contact: '',
   email: '',
   country: '',
-  companyType: '',
+  type: '',
   volume: '',
   unit: 'MT',
-  incoterms: '',
+  packaging: 'notSure',
+  incoterms: 'notSure',
   port: '',
   privateLabel: false,
   privateLabelNote: '',
@@ -24,542 +29,582 @@ const EMPTY_FORM = {
   consent: false,
 };
 
-function validate(form, selected) {
-  const errors = {};
-  if (!form.company.trim()) errors.company = 'Enter your company name.';
-  if (!form.contact.trim()) errors.contact = 'Enter the contact name.';
-  if (!form.email.trim()) errors.email = 'Enter your business e-mail.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) errors.email = 'Enter a valid e-mail, e.g. name@company.com.';
-  if (!form.country.trim()) errors.country = 'Enter the destination country.';
-  if (selected.length === 0 && !form.message.trim()) errors.products = 'Add at least one product, or describe your requirement in the message.';
-  if (!form.consent) errors.consent = 'Tick the box to preview your request.';
-  return errors;
+const FIELD_ORDER = ['company', 'contact', 'email', 'country', 'products', 'volume', 'consent'];
+
+function validate(v, count, t) {
+  const e = {};
+  if (!v.company.trim()) e.company = t('rfq.err.company');
+  if (!v.contact.trim()) e.contact = t('rfq.err.contact');
+  if (!EMAIL_RE.test(v.email.trim())) e.email = t('rfq.err.email');
+  if (!v.country.trim()) e.country = t('rfq.err.country');
+  if (!count) e.products = t('rfq.err.products');
+  if (v.volume.trim() && !/^\d+([.,]\d+)?$/.test(v.volume.trim())) e.volume = t('rfq.err.volume');
+  if (!v.consent) e.consent = t('rfq.err.consent');
+  return e;
 }
 
-/**
- * Request for Quotation — front-end prototype only. No network request, no e-mail, no storage of real data.
- */
+const fieldId = (k) => (k === 'products' ? 'rfq-product-search' : k === 'consent' ? 'rfq-consent' : `rfq-${k}`);
+
+function SummaryRows({ v, items, t, isAr }) {
+  const typeLabel = v.type ? t(`rfq.type.${v.type}`) : null;
+  const packLabel = t(`rfq.pack.${v.packaging}`);
+  const incoLabel = v.incoterms === 'notSure' ? t('rfq.incoterms.notSure') : v.incoterms;
+  const volume = v.volume.trim() ? `${v.volume.trim()} ${v.unit === 'MT' ? t('rfq.unit.MT') : t(`rfq.unit.${v.unit}`)}` : null;
+  const rows = [
+    ['company', t('rfq.summary.company'), v.company.trim()],
+    ['contact', t('rfq.summary.contact'), v.contact.trim()],
+    ['email', t('rfq.summary.email'), v.email.trim()],
+    ['country', t('rfq.summary.country'), v.country.trim()],
+    ['type', t('rfq.summary.type'), typeLabel],
+    ['volume', t('rfq.summary.volume'), volume],
+    ['packaging', t('rfq.summary.packaging'), packLabel],
+    ['incoterms', t('rfq.summary.incoterms'), incoLabel],
+    ['port', t('rfq.summary.port'), v.port.trim()],
+    ['privateLabel', t('rfq.summary.privateLabel'), v.privateLabel ? v.privateLabelNote.trim() || (isAr ? 'نعم' : 'Yes') : null],
+    ['message', t('rfq.summary.message'), v.message.trim()],
+  ];
+  return (
+    <>
+      <div className="rfq-card__row">
+        <dt>{t('rfq.summary.products')}</dt>
+        <dd>
+          {items.length === 0 ? (
+            <span style={{ color: 'rgba(250,249,246,.42)' }}>{t('rfq.summary.notGiven')}</span>
+          ) : (
+            <ul className="rfq-card__list">
+              {items.map((slug) => {
+                const p = productBySlug(slug);
+                return <li key={slug}>{p ? (isAr ? p.name.ar : p.name.en) : slug}</li>;
+              })}
+            </ul>
+          )}
+        </dd>
+      </div>
+      {rows.map(([k, label, val]) => (
+        <div className="rfq-card__row" key={k}>
+          <dt>{label}</dt>
+          <dd className={!val ? 'is-empty' : undefined}>{val || t('rfq.summary.notGiven')}</dd>
+        </div>
+      ))}
+    </>
+  );
+}
+
 export default function RfqPage() {
-  const { items: rfqItems, add, remove, clear } = useRfq();
-  const [searchParams] = useSearchParams();
-  const [form, setForm] = useState(EMPTY_FORM);
-  const [selected, setSelected] = useState([]);
+  const { lang, isAr, href, t } = useLocale();
+  const { items, add, remove, clear } = useRfq();
+  const [params] = useSearchParams();
+  const [v, setV] = useState(EMPTY);
   const [touched, setTouched] = useState({});
-  const [submitted, setSubmitted] = useState(false);
-  const [productQuery, setProductQuery] = useState('');
-  const [showSummary, setShowSummary] = useState(false);
-  const initialized = useRef(false);
+  const [attempted, setAttempted] = useState(false);
+  const [snapshot, setSnapshot] = useState(null);
+  const [query, setQuery] = useState('');
   const successRef = useRef(null);
+  const preset = params.get('product');
 
-  // Initialise the selection from the RFQ list and from ?product=slug.
+  const path = isAr ? '/ar/rfq/' : '/rfq/';
+  useSeo({
+    lang,
+    title: isAr ? 'اطلب عرض سعر — ماهور فود' : 'Request a quotation — Mahoor Food',
+    description: truncate(t('rfq.lead'), 158),
+    path,
+  });
+
   useEffect(() => {
-    if (initialized.current) return;
-    initialized.current = true;
-    const preset = searchParams.get('product');
-    const initial = [...rfqItems];
-    if (preset && productBySlug(preset) && !initial.includes(preset)) initial.push(preset);
-    setSelected(initial);
-  }, [rfqItems, searchParams]);
+    if (preset && productBySlug(preset)) add(preset);
+  }, [preset, add]);
 
-  const errors = validate(form, selected);
-  const isValid = Object.keys(errors).length === 0;
+  useEffect(() => {
+    if (snapshot && successRef.current) successRef.current.focus();
+  }, [snapshot]);
+
+  const errors = validate(v, items.length, t);
+  const shown = (k) => Boolean(errors[k]) && (attempted || touched[k]);
 
   const suggestions = useMemo(() => {
-    const q = productQuery.trim().toLowerCase();
+    const q = query.trim().toLowerCase();
     if (!q) return [];
-    return PRODUCTS.filter((product) => !selected.includes(product.slug))
-      .filter((product) => [product.name, product.nameAr, product.family].some((value) => value.toLowerCase().includes(q)))
-      .slice(0, 6);
-  }, [productQuery, selected]);
+    return PRODUCTS.filter((p) => !items.includes(p.slug))
+      .filter((p) =>
+        [p.name.en, p.name.ar, p.tagline.en, p.tagline.ar, p.family, p.familyAr].join(' ').toLowerCase().includes(q),
+      )
+      .slice(0, 7);
+  }, [query, items]);
 
-  const setField = (field, value) => setForm((current) => ({ ...current, [field]: value }));
-  const blur = (field) => setTouched((current) => ({ ...current, [field]: true }));
-  const showError = (field) => (touched[field] || submitted) && errors[field];
+  const set = (k, val) => setV((prev) => ({ ...prev, [k]: val }));
+  const blur = (k) => setTouched((prev) => ({ ...prev, [k]: true }));
 
-  const addProduct = (slug) => {
-    setSelected((current) => (current.includes(slug) ? current : [...current, slug]));
-    add(slug);
-    setProductQuery('');
-  };
-
-  const removeProduct = (slug) => {
-    setSelected((current) => current.filter((item) => item !== slug));
-    remove(slug);
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setSubmitted(true);
-    setTouched({ company: true, contact: true, email: true, country: true, products: true, consent: true });
-    if (!isValid) {
-      const firstError = ['company', 'contact', 'email', 'country', 'products', 'consent'].find((field) => errors[field]);
-      const node = firstError ? document.getElementById(`rfq-${firstError}`) : null;
-      if (node) node.focus();
+  const onSubmit = (e) => {
+    e.preventDefault();
+    setAttempted(true);
+    const errs = validate(v, items.length, t);
+    const first = FIELD_ORDER.find((k) => errs[k]);
+    if (first) {
+      const el = document.getElementById(fieldId(first));
+      if (el) el.focus();
       return;
     }
-    setShowSummary(true);
-    setSubmitted(false);
-    window.setTimeout(() => {
-      if (successRef.current) successRef.current.focus();
-    }, 30);
+    setSnapshot({ v: { ...v }, items: [...items] });
   };
 
-  const reset = () => {
-    setForm(EMPTY_FORM);
+  const backToForm = () => {
+    setSnapshot(null);
+    setAttempted(false);
+  };
+  const clearAll = () => {
+    clear();
+    setSnapshot(null);
+    setAttempted(false);
+    setV(EMPTY);
     setTouched({});
-    setSubmitted(false);
-    setShowSummary(false);
   };
 
-  const summary = {
-    products: selected.map((slug) => productBySlug(slug)).filter(Boolean),
-    volume: form.volume.trim() ? `${form.volume.trim()} ${form.unit}` : '',
-    incoterms: form.incoterms,
-    port: form.port.trim(),
-    companyType: form.companyType,
-    privateLabel: form.privateLabel,
+  const inputCls = (k) => `rfq-${k}${shown(k) ? ' is-err' : ''}`;
+  const stateCls = (k, val) => {
+    if (shown(k)) return 'is-err';
+    if (touched[k] && val.trim() && !errors[k]) return 'is-ok';
+    return '';
   };
-
-  const SummaryCard = ({ live = true }) => (
-    <aside className="rfq-summary" aria-label="Live summary of your request">
-      <p className="eyebrow eyebrow--dark">{live ? 'LIVE SUMMARY' : 'READ-ONLY SUMMARY'}</p>
-      <h2 className="rfq-summary__title">Your request</h2>
-
-      <dl className="rfq-summary__rows">
-        <div className="rfq-summary__row">
-          <dt>Products</dt>
-          <dd>
-            {summary.products.length > 0 ? (
-              <ul className="rfq-summary__list">
-                {summary.products.map((product) => (
-                  <li key={product.slug}>{product.name}</li>
-                ))}
-              </ul>
-            ) : (
-              <span className="rfq-summary__empty">No products added yet — add items from the catalogue or choose below.</span>
-            )}
-          </dd>
-        </div>
-        <div className="rfq-summary__row">
-          <dt>Volume</dt>
-          <dd>{summary.volume || <span className="rfq-summary__empty">Not specified</span>}</dd>
-        </div>
-        <div className="rfq-summary__row">
-          <dt>Incoterms</dt>
-          <dd>{summary.incoterms || <span className="rfq-summary__empty">Not selected</span>}</dd>
-        </div>
-        <div className="rfq-summary__row">
-          <dt>Destination port</dt>
-          <dd>{summary.port || <span className="rfq-summary__empty">Not specified</span>}</dd>
-        </div>
-        <div className="rfq-summary__row">
-          <dt>Company type</dt>
-          <dd>{summary.companyType || <span className="rfq-summary__empty">Not selected</span>}</dd>
-        </div>
-        <div className="rfq-summary__row">
-          <dt>Private label</dt>
-          <dd>{summary.privateLabel ? 'Interested' : <span className="rfq-summary__empty">No</span>}</dd>
-        </div>
-      </dl>
-
-      <span className="gold-rule" aria-hidden="true" />
-      <ul className="rfq-summary__notes">
-        <li>One request, many products.</li>
-        <li>No prices are shown — quotations are prepared per request.</li>
-        <li>Incoterms and volumes are indicative; final terms are confirmed in the quotation.</li>
-      </ul>
-    </aside>
-  );
 
   return (
-    <div className="page page--inner" data-component="rfq-page">
-      <section className="page-head page-head--rfq">
+    <>
+      <section className="page-hero" data-component="rfq-hero">
         <div className="container">
-          <p className="eyebrow">REQUEST FOR QUOTATION</p>
-          <h1 className="page-title">One request, many products.</h1>
-          <p className="page-intro">
-            Tell us what you need and where it is going. Quotations are prepared per request — no prices are shown on
-            the site.
-          </p>
+          <nav className="crumbs crumbs--light" aria-label={isAr ? 'مسار التنقل' : 'Breadcrumb'}>
+            <Link to={href('/')}>{t('common.home')}</Link>
+            <span className="crumbs__sep" aria-hidden="true">/</span>
+            <span className="crumbs__current" aria-current="page">{t('rfq.title')}</span>
+          </nav>
+          <p className="kicker kicker--dark" style={{ marginTop: 26 }}>{t('rfq.eyebrow')}</p>
+          <h1 className="page-hero__title">{t('rfq.title')}</h1>
+          <p className="page-hero__lead">{t('rfq.lead')}</p>
         </div>
       </section>
 
-      <section className="rfq-body">
-        <div className="container rfq-grid">
-          <div className="rfq-form-col">
-            {showSummary ? (
-              <div className="rfq-success" ref={successRef} tabIndex={-1}>
-                <div className="rfq-success__banner" role="status">
-                  <h2>Prototype: this request was not sent</h2>
-                  <p>No data left your browser. In the production build this step would deliver the request to the sales team and show a reference number.</p>
+      <div className="container rfq-layout">
+        {snapshot ? (
+          <section className="rfq-success rfq-form" ref={successRef} tabIndex={-1} aria-live="polite" data-component="rfq-success">
+            <div className="rfq-success__banner">
+              <CheckCircle2 size={26} aria-hidden="true" />
+              <div>
+                <h2>{t('rfq.success.title')}</h2>
+                <p>{t('rfq.success.text')}</p>
+              </div>
+            </div>
+            <dl className="rfq-success__list">
+              <div>
+                <dt>{t('rfq.summary.products')}</dt>
+                <dd>
+                  {snapshot.items.map((slug) => {
+                    const p = productBySlug(slug);
+                    return <div key={slug}>{p ? (isAr ? p.name.ar : p.name.en) : slug}</div>;
+                  })}
+                </dd>
+              </div>
+              {[
+                [t('rfq.summary.company'), snapshot.v.company],
+                [t('rfq.summary.contact'), snapshot.v.contact],
+                [t('rfq.summary.email'), snapshot.v.email],
+                [t('rfq.summary.country'), snapshot.v.country],
+                [t('rfq.summary.type'), snapshot.v.type ? t(`rfq.type.${snapshot.v.type}`) : ''],
+                [
+                  t('rfq.summary.volume'),
+                  snapshot.v.volume ? `${snapshot.v.volume} ${snapshot.v.unit === 'MT' ? t('rfq.unit.MT') : t(`rfq.unit.${snapshot.v.unit}`)}` : '',
+                ],
+                [t('rfq.summary.packaging'), t(`rfq.pack.${snapshot.v.packaging}`)],
+                [t('rfq.summary.incoterms'), snapshot.v.incoterms === 'notSure' ? t('rfq.incoterms.notSure') : snapshot.v.incoterms],
+                [t('rfq.summary.port'), snapshot.v.port],
+                [t('rfq.summary.privateLabel'), snapshot.v.privateLabel ? snapshot.v.privateLabelNote || (isAr ? 'نعم' : 'Yes') : ''],
+                [t('rfq.summary.message'), snapshot.v.message],
+              ]
+                .filter(([, val]) => val && String(val).trim())
+                .map(([label, val]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{val}</dd>
+                  </div>
+                ))}
+            </dl>
+            <div className="rfq-success__actions">
+              <button type="button" className="btn btn--navy" onClick={backToForm}>
+                {t('rfq.btn.back')}
+              </button>
+              <button type="button" className="btn btn--outline-dark" onClick={clearAll}>
+                {t('rfq.btn.clearAll')}
+              </button>
+            </div>
+          </section>
+        ) : (
+          <form className="rfq-form" noValidate onSubmit={onSubmit} data-component="rfq-form">
+            <fieldset className="fset">
+              <legend className="legend">
+                <span>01</span> {t('rfq.step.company')}
+              </legend>
+              <div className="frow">
+                <div className="f">
+                  <label htmlFor="rfq-company">
+                    {t('rfq.field.company')} <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="rfq-company"
+                    type="text"
+                    autoComplete="organization"
+                    placeholder={t('rfq.ph.company')}
+                    value={v.company}
+                    onChange={(e) => set('company', e.target.value)}
+                    onBlur={() => blur('company')}
+                    className={stateCls('company', v.company)}
+                    aria-invalid={Boolean(shown('company'))}
+                    aria-describedby={shown('company') ? 'err-company' : undefined}
+                    required
+                  />
+                  {shown('company') && (
+                    <p className="f__err" id="err-company">
+                      {errors.company}
+                    </p>
+                  )}
                 </div>
-                <dl className="rfq-success__list">
-                  <div>
-                    <dt>Company</dt>
-                    <dd>{form.company}</dd>
-                  </div>
-                  <div>
-                    <dt>Contact</dt>
-                    <dd>{form.contact}</dd>
-                  </div>
-                  <div>
-                    <dt>Business e-mail</dt>
-                    <dd dir="ltr">{form.email}</dd>
-                  </div>
-                  <div>
-                    <dt>Country</dt>
-                    <dd>{form.country}</dd>
-                  </div>
-                  <div>
-                    <dt>Products</dt>
-                    <dd>{summary.products.length ? summary.products.map((product) => product.name).join(', ') : '—'}</dd>
-                  </div>
-                  <div>
-                    <dt>Volume</dt>
-                    <dd>{summary.volume || '—'}</dd>
-                  </div>
-                  <div>
-                    <dt>Incoterms</dt>
-                    <dd>{summary.incoterms || '—'}</dd>
-                  </div>
-                  <div>
-                    <dt>Destination port</dt>
-                    <dd>{summary.port || '—'}</dd>
-                  </div>
-                  <div>
-                    <dt>Private label</dt>
-                    <dd>{form.privateLabel ? form.privateLabelNote || 'Interested' : 'No'}</dd>
-                  </div>
-                  <div>
-                    <dt>Message</dt>
-                    <dd>{form.message || '—'}</dd>
-                  </div>
-                </dl>
-                <div className="rfq-success__actions">
-                  <button type="button" className="btn btn--outline-dark" onClick={() => setShowSummary(false)}>
-                    Back to the form
-                  </button>
-                  <button type="button" className="btn btn--outline-dark" onClick={reset}>
-                    Start a new request
-                  </button>
+                <div className="f">
+                  <label htmlFor="rfq-contact">
+                    {t('rfq.field.contact')} <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="rfq-contact"
+                    type="text"
+                    autoComplete="name"
+                    placeholder={t('rfq.ph.contact')}
+                    value={v.contact}
+                    onChange={(e) => set('contact', e.target.value)}
+                    onBlur={() => blur('contact')}
+                    className={stateCls('contact', v.contact)}
+                    aria-invalid={Boolean(shown('contact'))}
+                    aria-describedby={shown('contact') ? 'err-contact' : undefined}
+                    required
+                  />
+                  {shown('contact') && (
+                    <p className="f__err" id="err-contact">
+                      {errors.contact}
+                    </p>
+                  )}
+                </div>
+                <div className="f">
+                  <label htmlFor="rfq-email">
+                    {t('rfq.field.email')} <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="rfq-email"
+                    type="email"
+                    dir="ltr"
+                    autoComplete="email"
+                    placeholder={t('rfq.ph.email')}
+                    value={v.email}
+                    onChange={(e) => set('email', e.target.value)}
+                    onBlur={() => blur('email')}
+                    className={stateCls('email', v.email)}
+                    aria-invalid={Boolean(shown('email'))}
+                    aria-describedby={shown('email') ? 'err-email' : undefined}
+                    required
+                  />
+                  {shown('email') && (
+                    <p className="f__err" id="err-email">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
+                <div className="f">
+                  <label htmlFor="rfq-country">
+                    {t('rfq.field.country')} <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="rfq-country"
+                    type="text"
+                    autoComplete="country-name"
+                    placeholder={t('rfq.ph.country')}
+                    value={v.country}
+                    onChange={(e) => set('country', e.target.value)}
+                    onBlur={() => blur('country')}
+                    className={stateCls('country', v.country)}
+                    aria-invalid={Boolean(shown('country'))}
+                    aria-describedby={shown('country') ? 'err-country' : undefined}
+                    required
+                  />
+                  {shown('country') && (
+                    <p className="f__err" id="err-country">
+                      {errors.country}
+                    </p>
+                  )}
                 </div>
               </div>
-            ) : (
-              <form className="rfq-form" onSubmit={handleSubmit} noValidate>
-                <fieldset className="form-group">
-                  <legend className="form-legend">Your company</legend>
-                  <div className="form-row">
-                    <div className="field">
-                      <label htmlFor="rfq-company">
-                        Company name <span aria-hidden="true">*</span>
-                      </label>
-                      <input
-                        id="rfq-company"
-                        type="text"
-                        autoComplete="organization"
-                        value={form.company}
-                        onChange={(event) => setField('company', event.target.value)}
-                        onBlur={() => blur('company')}
-                        aria-invalid={showError('company') ? 'true' : undefined}
-                        aria-describedby={showError('company') ? 'err-company' : undefined}
-                        className={showError('company') ? 'is-error' : form.company.trim() && touched.company ? 'is-valid' : ''}
-                      />
-                      {showError('company') && (
-                        <p className="field-error" id="err-company" role="alert">
-                          {errors.company}
-                        </p>
-                      )}
-                    </div>
-                    <div className="field">
-                      <label htmlFor="rfq-contact">
-                        Contact name <span aria-hidden="true">*</span>
-                      </label>
-                      <input
-                        id="rfq-contact"
-                        type="text"
-                        autoComplete="name"
-                        value={form.contact}
-                        onChange={(event) => setField('contact', event.target.value)}
-                        onBlur={() => blur('contact')}
-                        aria-invalid={showError('contact') ? 'true' : undefined}
-                        aria-describedby={showError('contact') ? 'err-contact' : undefined}
-                        className={showError('contact') ? 'is-error' : form.contact.trim() && touched.contact ? 'is-valid' : ''}
-                      />
-                      {showError('contact') && (
-                        <p className="field-error" id="err-contact" role="alert">
-                          {errors.contact}
-                        </p>
-                      )}
-                    </div>
-                  </div>
 
-                  <div className="form-row">
-                    <div className="field">
-                      <label htmlFor="rfq-email">
-                        Business e-mail <span aria-hidden="true">*</span>
-                      </label>
-                      <input
-                        id="rfq-email"
-                        type="email"
-                        autoComplete="email"
-                        dir="ltr"
-                        value={form.email}
-                        onChange={(event) => setField('email', event.target.value)}
-                        onBlur={() => blur('email')}
-                        aria-invalid={showError('email') ? 'true' : undefined}
-                        aria-describedby={showError('email') ? 'err-email' : undefined}
-                        className={showError('email') ? 'is-error' : form.email.trim() && !errors.email && touched.email ? 'is-valid' : ''}
-                      />
-                      {showError('email') && (
-                        <p className="field-error" id="err-email" role="alert">
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
-                    <div className="field">
-                      <label htmlFor="rfq-country">
-                        Country <span aria-hidden="true">*</span>
-                      </label>
-                      <input
-                        id="rfq-country"
-                        type="text"
-                        autoComplete="country-name"
-                        value={form.country}
-                        onChange={(event) => setField('country', event.target.value)}
-                        onBlur={() => blur('country')}
-                        aria-invalid={showError('country') ? 'true' : undefined}
-                        aria-describedby={showError('country') ? 'err-country' : undefined}
-                        className={showError('country') ? 'is-error' : form.country.trim() && touched.country ? 'is-valid' : ''}
-                      />
-                      {showError('country') && (
-                        <p className="field-error" id="err-country" role="alert">
-                          {errors.country}
-                        </p>
-                      )}
-                    </div>
-                  </div>
+              <div className="f">
+                <span className="flabel" id="rfq-type-label">
+                  {t('rfq.field.companyType')}
+                </span>
+                <div className="choices" role="radiogroup" aria-labelledby="rfq-type-label">
+                  {TYPES.map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      role="radio"
+                      aria-checked={v.type === k}
+                      className={`choice${v.type === k ? ' is-on' : ''}`}
+                      onClick={() => set('type', v.type === k ? '' : k)}
+                    >
+                      {t(`rfq.type.${k}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </fieldset>
 
-                  <div className="field">
-                    <span className="field-label" id="company-type-label">
-                      Company type
-                    </span>
-                    <div className="choice-row" role="group" aria-labelledby="company-type-label">
-                      {COMPANY_TYPES.map((type) => (
+            <fieldset className="fset">
+              <legend className="legend">
+                <span>02</span> {t('rfq.step.need')}
+              </legend>
+
+              <div className="f">
+                <label htmlFor="rfq-product-search">
+                  {t('rfq.field.products')} <span aria-hidden="true">*</span>
+                </label>
+                <p className="f__hint">{t('rfq.field.productsHint')}</p>
+                {items.length > 0 && (
+                  <ul className="selchips" aria-label={t('rfq.field.products')}>
+                    {items.map((slug) => {
+                      const p = productBySlug(slug);
+                      const nm = p ? (isAr ? p.name.ar : p.name.en) : slug;
+                      return (
+                        <li key={slug} className="selchip">
+                          {nm}
+                          <button type="button" aria-label={t('rfq.btn.remove', { name: nm })} onClick={() => remove(slug)}>
+                            <X size={15} aria-hidden="true" />
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+                <div className="cat-search" style={{ maxWidth: 'none' }}>
+                  <input
+                    id="rfq-product-search"
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={t('rfq.field.productSearchPlaceholder')}
+                    aria-label={t('rfq.field.productSearch')}
+                    aria-invalid={Boolean(shown('products'))}
+                    aria-describedby={shown('products') ? 'err-products' : undefined}
+                    autoComplete="off"
+                    style={{ paddingInlineStart: 16 }}
+                  />
+                </div>
+                {suggestions.length > 0 && (
+                  <ul className="suggest" aria-label={t('rfq.field.productSearch')}>
+                    {suggestions.map((p) => (
+                      <li key={p.slug}>
                         <button
-                          key={type}
                           type="button"
-                          className={`choice-chip${form.companyType === type ? ' is-selected' : ''}`}
-                          aria-pressed={form.companyType === type}
-                          onClick={() => setField('companyType', form.companyType === type ? '' : type)}
+                          onClick={() => {
+                            add(p.slug);
+                            setQuery('');
+                          }}
                         >
-                          {type}
+                          <span className="suggest__name">
+                            <Plus size={14} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-2px', marginInlineEnd: 6 }} />
+                            {isAr ? p.name.ar : p.name.en}
+                          </span>
+                          <span className="suggest__meta">{isAr ? p.familyAr : p.family}</span>
                         </button>
-                      ))}
-                    </div>
-                  </div>
-                </fieldset>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {shown('products') && (
+                  <p className="f__err" id="err-products">
+                    {errors.products}
+                  </p>
+                )}
+                {items.length > 0 && (
+                  <button type="button" className="tlink tlink--sm" onClick={clear} style={{ marginTop: 8, background: 'none', border: 0, padding: 0 }}>
+                    {t('rfq.btn.clearProducts')}
+                  </button>
+                )}
+              </div>
+            </fieldset>
 
-                <fieldset className="form-group">
-                  <legend className="form-legend">Products</legend>
-                  <div className="field">
-                    <label htmlFor="rfq-products">
-                      Products of interest <span aria-hidden="true">*</span>
-                    </label>
-                    {selected.length > 0 && (
-                      <ul className="selected-chips">
-                        {selected.map((slug) => {
-                          const product = productBySlug(slug);
-                          if (!product) return null;
-                          return (
-                            <li key={slug} className="chip-selected">
-                              <span>{product.name}</span>
-                              <button type="button" aria-label={`Remove ${product.name}`} onClick={() => removeProduct(slug)}>
-                                <X size={14} aria-hidden="true" />
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
+            <fieldset className="fset">
+              <legend className="legend">
+                <span>03</span> {t('rfq.step.shipment')}
+              </legend>
 
-                    <div className="product-picker">
-                      <input
-                        id="rfq-products"
-                        type="search"
-                        value={productQuery}
-                        onChange={(event) => setProductQuery(event.target.value)}
-                        placeholder="Search the catalogue to add a product"
-                        autoComplete="off"
-                        aria-invalid={showError('products') ? 'true' : undefined}
-                        aria-describedby={showError('products') ? 'err-products' : 'hint-products'}
-                        className={showError('products') ? 'is-error' : ''}
-                      />
-                      {suggestions.length > 0 && (
-                        <ul className="suggestions">
-                          {suggestions.map((product) => (
-                            <li key={product.slug}>
-                              <button type="button" className="chip-suggestion" onClick={() => addProduct(product.slug)}>
-                                <Plus size={14} aria-hidden="true" /> {product.name}
-                                <span className="chip-suggestion__meta">{product.family}</span>
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                    <p className="field-hint" id="hint-products">
-                      Items you added from the catalogue appear here automatically. No minimum order is promised here.
+              <div className="frow">
+                <div className="f">
+                  <label htmlFor="rfq-volume">{t('rfq.field.volume')}</label>
+                  <input
+                    id="rfq-volume"
+                    type="text"
+                    inputMode="decimal"
+                    placeholder={t('rfq.ph.volume')}
+                    value={v.volume}
+                    onChange={(e) => set('volume', e.target.value)}
+                    onBlur={() => blur('volume')}
+                    className={stateCls('volume', v.volume)}
+                    aria-invalid={Boolean(shown('volume'))}
+                    aria-describedby={shown('volume') ? 'err-volume' : undefined}
+                  />
+                  {shown('volume') && (
+                    <p className="f__err" id="err-volume">
+                      {errors.volume}
                     </p>
-                    {showError('products') && (
-                      <p className="field-error" id="err-products" role="alert">
-                        {errors.products}
-                      </p>
-                    )}
-                  </div>
-                </fieldset>
+                  )}
+                </div>
+                <div className="f">
+                  <label htmlFor="rfq-unit">{t('rfq.field.unit')}</label>
+                  <select id="rfq-unit" value={v.unit} onChange={(e) => set('unit', e.target.value)}>
+                    {UNITS.map((u) => (
+                      <option key={u} value={u}>
+                        {t(`rfq.unit.${u}`)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="f">
+                  <label htmlFor="rfq-packaging">{t('rfq.field.packaging')}</label>
+                  <select id="rfq-packaging" value={v.packaging} onChange={(e) => set('packaging', e.target.value)}>
+                    {PACKS.map((p) => (
+                      <option key={p} value={p}>
+                        {t(`rfq.pack.${p}`)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="f">
+                  <label htmlFor="rfq-port">{t('rfq.field.port')}</label>
+                  <input
+                    id="rfq-port"
+                    type="text"
+                    placeholder={t('rfq.ph.port')}
+                    value={v.port}
+                    onChange={(e) => set('port', e.target.value)}
+                  />
+                </div>
+              </div>
 
-                <fieldset className="form-group">
-                  <legend className="form-legend">Volume & terms</legend>
-                  <div className="form-row">
-                    <div className="field">
-                      <label htmlFor="rfq-volume">Volume</label>
-                      <input
-                        id="rfq-volume"
-                        type="text"
-                        inputMode="decimal"
-                        value={form.volume}
-                        onChange={(event) => setField('volume', event.target.value)}
-                        placeholder="e.g. 20"
-                      />
-                    </div>
-                    <div className="field">
-                      <label htmlFor="rfq-unit">Unit</label>
-                      <select id="rfq-unit" value={form.unit} onChange={(event) => setField('unit', event.target.value)}>
-                        {UNITS.map((unit) => (
-                          <option key={unit} value={unit}>
-                            {unit}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
+              <div className="f">
+                <span className="flabel" id="rfq-inco-label">
+                  {t('rfq.field.incoterms')}
+                </span>
+                <p className="f__hint">{t('rfq.field.incotermsHint')}</p>
+                <div className="choices" role="radiogroup" aria-labelledby="rfq-inco-label">
+                  {INCOTERMS.map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      role="radio"
+                      aria-checked={v.incoterms === k}
+                      className={`choice${v.incoterms === k ? ' is-on' : ''}`}
+                      onClick={() => set('incoterms', k)}
+                    >
+                      {t(`rfq.incoterms.${k}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-                  <div className="field">
-                    <span className="field-label" id="incoterms-label">
-                      Incoterms preference
-                    </span>
-                    <div className="choice-row" role="group" aria-labelledby="incoterms-label">
-                      {INCOTERMS.map((term) => (
-                        <button
-                          key={term}
-                          type="button"
-                          className={`choice-chip${form.incoterms === term ? ' is-selected' : ''}`}
-                          aria-pressed={form.incoterms === term}
-                          onClick={() => setField('incoterms', form.incoterms === term ? '' : term)}
-                        >
-                          {term}
-                        </button>
-                      ))}
-                    </div>
-                    <p className="field-hint">Indicative only; final terms are confirmed in the quotation.</p>
-                  </div>
-
-                  <div className="field">
-                    <label htmlFor="rfq-port">Destination port</label>
+              <div className="f">
+                <label className="check" htmlFor="rfq-privateLabel">
+                  <input
+                    id="rfq-privateLabel"
+                    type="checkbox"
+                    checked={v.privateLabel}
+                    onChange={(e) => set('privateLabel', e.target.checked)}
+                  />
+                  <span>{t('rfq.field.privateLabel')}</span>
+                </label>
+                {v.privateLabel && (
+                  <div className="f" style={{ marginTop: 4 }}>
+                    <label htmlFor="rfq-privateLabelNote">{t('rfq.field.privateLabelNote')}</label>
                     <input
-                      id="rfq-port"
+                      id="rfq-privateLabelNote"
                       type="text"
-                      value={form.port}
-                      onChange={(event) => setField('port', event.target.value)}
-                      placeholder="Port or city of destination"
+                      placeholder={t('rfq.ph.privateLabel')}
+                      value={v.privateLabelNote}
+                      onChange={(e) => set('privateLabelNote', e.target.value)}
                     />
                   </div>
-                </fieldset>
+                )}
+              </div>
+            </fieldset>
 
-                <fieldset className="form-group">
-                  <legend className="form-legend">Private label</legend>
-                  <label className="checkbox-row" htmlFor="rfq-private-label">
-                    <input
-                      id="rfq-private-label"
-                      type="checkbox"
-                      checked={form.privateLabel}
-                      onChange={(event) => setField('privateLabel', event.target.checked)}
-                    />
-                    <span>I am interested in a private-label / OEM programme</span>
-                  </label>
-                  {form.privateLabel && (
-                    <div className="field field--spaced">
-                      <label htmlFor="rfq-private-label-note">Packaging or labelling notes</label>
-                      <input
-                        id="rfq-private-label-note"
-                        type="text"
-                        value={form.privateLabelNote}
-                        onChange={(event) => setField('privateLabelNote', event.target.value)}
-                        placeholder="Format, label language, artwork status"
-                      />
-                    </div>
-                  )}
-                </fieldset>
+            <fieldset className="fset">
+              <legend className="legend">
+                <span>04</span> {t('rfq.step.message')}
+              </legend>
+              <div className="f">
+                <label htmlFor="rfq-message">{t('rfq.field.message')}</label>
+                <textarea
+                  id="rfq-message"
+                  placeholder={t('rfq.field.messagePlaceholder')}
+                  value={v.message}
+                  onChange={(e) => set('message', e.target.value)}
+                  rows={5}
+                />
+              </div>
+              <div className="f">
+                <label className="check" htmlFor="rfq-consent">
+                  <input
+                    id="rfq-consent"
+                    type="checkbox"
+                    checked={v.consent}
+                    onChange={(e) => set('consent', e.target.checked)}
+                    onBlur={() => blur('consent')}
+                    aria-invalid={Boolean(shown('consent'))}
+                    aria-describedby={shown('consent') ? 'err-consent' : undefined}
+                  />
+                  <span>{t('rfq.field.consent')}</span>
+                </label>
+                {shown('consent') && (
+                  <p className="f__err" id="err-consent">
+                    {errors.consent}
+                  </p>
+                )}
+              </div>
+            </fieldset>
 
-                <fieldset className="form-group">
-                  <legend className="form-legend">Message</legend>
-                  <div className="field">
-                    <label htmlFor="rfq-message">Your requirement</label>
-                    <textarea
-                      id="rfq-message"
-                      rows={4}
-                      value={form.message}
-                      onChange={(event) => setField('message', event.target.value)}
-                      placeholder="Target market, timing, packing preferences, anything else we should know."
-                    />
-                  </div>
-                </fieldset>
+            <div className="rfq-actions">
+              <button type="submit" className="btn btn--gold">
+                {t('rfq.btn.preview')}
+              </button>
+            </div>
+            <p className="rfq-foot">{t('rfq.aside.foot')}</p>
+          </form>
+        )}
 
-                <div className="field">
-                  <label className="checkbox-row" htmlFor="rfq-consent">
-                    <input
-                      id="rfq-consent"
-                      type="checkbox"
-                      checked={form.consent}
-                      onChange={(event) => setField('consent', event.target.checked)}
-                      onBlur={() => blur('consent')}
-                      aria-invalid={showError('consent') ? 'true' : undefined}
-                      aria-describedby={showError('consent') ? 'err-consent' : undefined}
-                    />
-                    <span>Prototype only — data is not sent. I understand nothing is transmitted or stored.</span>
-                  </label>
-                  {showError('consent') && (
-                    <p className="field-error" id="err-consent" role="alert">
-                      {errors.consent}
-                    </p>
-                  )}
-                </div>
-
-                <div className="rfq-form__actions">
-                  <button type="submit" className="btn btn--primary">
-                    Preview request
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn--outline-dark"
-                    onClick={() => {
-                      setSelected([]);
-                      clear();
-                    }}
-                  >
-                    Clear selected products
-                  </button>
-                </div>
-                <p className="rfq-form__foot">Prototype: this request is not sent, e-mailed or stored.</p>
-              </form>
-            )}
+        <aside className="rfq-side">
+          {!snapshot && (
+            <div className="rfq-card" data-component="rfq-summary" aria-live="polite">
+              <p className="kicker kicker--dark kicker--plain">{t('rfq.summary.eyebrow')}</p>
+              <h2 className="rfq-card__title">{t('rfq.summary.title')}</h2>
+              <dl className="rfq-card__rows">
+                <SummaryRows v={v} items={items} t={t} isAr={isAr} />
+              </dl>
+              <ul className="rfq-card__notes">
+                <li>{t('rfq.notes.one')}</li>
+                <li>{t('rfq.notes.two')}</li>
+                <li>{t('rfq.notes.three')}</li>
+              </ul>
+            </div>
+          )}
+          <div className="rfq-aside">
+            <h3>{t('rfq.aside.title')}</h3>
+            <ul>
+              <li>{t('rfq.aside.one')}</li>
+              <li>{t('rfq.aside.two')}</li>
+              <li>{t('rfq.aside.three')}</li>
+            </ul>
+            <p className="rfq-aside__foot">{t('rfq.aside.foot')}</p>
           </div>
-
-          <div className="rfq-summary-col">
-            <SummaryCard live={!showSummary} />
-          </div>
-        </div>
-      </section>
-    </div>
+        </aside>
+      </div>
+    </>
   );
 }

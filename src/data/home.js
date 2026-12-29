@@ -1,0 +1,311 @@
+// Homepage copy — English and Arabic (Version 2).
+
+export const HOME = {
+  en: {
+    hero: {
+      eyebrow: 'Iranian food · Trading & export',
+      titleA: 'From the roof of Iran,',
+      titleB: 'to the world’s tables.',
+      sub: 'Mahoor Food is a food trading and export house in Shahrekord, in the Zagros highlands. We present five divisions of Iranian produce — frozen fish, caviar and shrimp, nuts and dried fruits, saffron and specialities, pantry staples and juices — to importers, distributors and private-label brands.',
+      cta1: 'Request a quotation',
+      cta2: 'Explore the catalogue',
+      sealTop: 'Five divisions',
+      sealMid: '63 lines',
+      sealBottom: 'in the catalogue',
+      scroll: 'Scroll to discover',
+    },
+    ribbon: [
+      'Frozen fish',
+      'Caviar & sturgeon',
+      'Vannamei shrimp',
+      'Mamai almonds',
+      'Akbari pistachios',
+      'Estahban figs',
+      'Qain saffron',
+      'Barberry',
+      'Sun-dried apricots',
+      'Tomato paste',
+      'Pomegranate paste',
+      'Honey',
+      'Juices & nectars',
+    ],
+    intro: {
+      eyebrow: 'The house',
+      title: 'A trading house built on the Iranian table.',
+      lead: 'Mahoor Food brings together the foods Iran is known for — the seafood of the Caspian and the mountain farms, the nuts and dried fruits of the orchards, the saffron of Qain — and does the quiet work of export: sourcing, consolidating, documenting and presenting them to buyers abroad.',
+      body: 'We work in two ways: as a portfolio house whose five divisions cover the Iranian pantry from freezer to shelf, and as a private-label partner that puts a buyer’s own name on the same products. Two printed catalogues — Fisheries, and Dried Fruits & Saffron — carry the brand to trade desks in several languages. This website is their digital home.',
+      pillars: [
+        {
+          k: '01',
+          t: 'Rooted in the highlands',
+          d: 'Headquartered in Shahrekord, Chaharmahal and Bakhtiari — the spring-fed highlands Iranians call the roof of Iran.',
+        },
+        {
+          k: '02',
+          t: 'A wide, curated pantry',
+          d: 'Five divisions and nine families: seafood, nuts, dried fruits, saffron, pantry staples and juices — each line with its own page.',
+        },
+        {
+          k: '03',
+          t: 'Made for B2B',
+          d: 'No cart, no checkout. A single quotation list for many products, prepared line by line for importers and distributors.',
+        },
+      ],
+    },
+    divisions: {
+      eyebrow: 'The portfolio',
+      title: 'Five divisions, one export house.',
+      lead: 'Each division has its own character, its own page and its own place in the Mahoor catalogues. Start with the one that matches your shelves.',
+    },
+    featured: {
+      eyebrow: 'Selected lines',
+      title: 'A first look at the collection.',
+      lead: 'Eight lines to begin with — from Caspian caviar to the tomato paste of the pantry shelf. Every product page carries the full description, characteristics and applications.',
+      all: 'View all 63 products',
+    },
+    capabilities: {
+      eyebrow: 'Export & supply',
+      title: 'What we handle between harvest and handover.',
+      lead: 'Scope is agreed per shipment and confirmed in the quotation. These are the four areas we work through with every buyer.',
+      items: [
+        {
+          n: '01',
+          t: 'Export documentation',
+          d: 'Commercial invoices, packing lists, certificates of origin and health documentation are prepared for each shipment in the form your customs authority requires. The exact set is confirmed with the quotation.',
+        },
+        {
+          n: '02',
+          t: 'Cold chain & consolidation',
+          d: 'Frozen and chilled seafood moves under an unbroken cold chain, and ambient lines such as saffron, nuts or juices can be consolidated with it when a mixed load makes sense for the buyer.',
+        },
+        {
+          n: '03',
+          t: 'Specification & sampling',
+          d: 'Specifications, grades and packaging are fixed line by line before production or dispatch. Technical data sheets and samples are shared so your team can approve before the order is placed.',
+        },
+        {
+          n: '04',
+          t: 'Private label & OEM',
+          d: 'Your brand on Iranian provenance: artwork, labelling and pack formats agreed with the factory, with white-label supply as the simpler alternative.',
+        },
+      ],
+      note: 'Scope of each service is confirmed per shipment in the quotation.',
+    },
+    quality: {
+      eyebrow: 'Quality & documentation',
+      title: 'Quality is documented, not decorated.',
+      body: 'We do not publish badges we cannot evidence. Every line is supplied against a written specification — raw material, processing, storage and packaging — and the certificates, test reports and analyses that exist for the specific product and lot are shared with the quotation. Where your market requires a particular certification, tell us at the enquiry stage and we will confirm whether it can be met.',
+      points: [
+        'Specification agreed line by line before dispatch',
+        'Documents matched to the destination market’s requirements',
+        'Data sheets and samples before the order is placed',
+      ],
+      cta: 'How we manage quality',
+    },
+    privateLabel: {
+      eyebrow: 'Private label & OEM',
+      title: 'Your label on Iranian provenance.',
+      body: 'For importers and retail chains we supply the same products under the buyer’s own brand — from artwork and label copy through to the pack formats your shelves need. Private label is scoped product by product; the simplest route is to name the lines you are interested in on your RFQ.',
+      bullets: [
+        'Buyer’s artwork, label copy and barcode',
+        'Retail, food-service or bulk formats',
+        'White-label supply as a simpler alternative',
+        'Label language matched to your market',
+      ],
+      cta: 'Explore private label',
+      caption: 'Illustrative image — unbranded packaging concept, not a Mahoor product',
+    },
+    origin: {
+      eyebrow: 'The house',
+      title: 'From the roof of Iran.',
+      body1:
+        'Mahoor Food is based in Shahrekord, the capital of Chaharmahal and Bakhtiari — a province of mountain springs and high pastures in the Zagros range, known across Iran as the roof of the country. From here the company trades and exports the Iranian pantry.',
+      body2:
+        'Two printed catalogues tell the story in full: Fisheries, covering frozen fish, shrimp, caviar and sturgeon; and Dried Fruits & Saffron, covering nuts, dried fruits, saffron and specialities. Both can be read on this site.',
+      facts: [
+        { v: 'Shahrekord', l: 'Headquarters, Chaharmahal and Bakhtiari' },
+        { v: 'Five', l: 'Product divisions in the portfolio' },
+        { v: 'Two', l: 'Printed catalogues: Fisheries · Dried Fruits & Saffron' },
+      ],
+      cta: 'About Mahoor Food',
+    },
+    catalogues: {
+      eyebrow: 'The Mahoor catalogues',
+      title: 'Read the source.',
+      lead: 'This website follows the design language of our two printed catalogues. Open either edition — Fisheries, or Dried Fruits & Saffron — in its original page-turning form.',
+      cta: 'All catalogues',
+    },
+    rfq: {
+      eyebrow: 'Wholesale enquiries',
+      title: 'Request a quotation.',
+      text: 'One list for many products. Add lines from any division as you browse, then send a single request with your destination, volume and packaging preferences.',
+      cta1: 'Start an RFQ',
+      cta2: 'Talk to us',
+    },
+    contact: {
+      eyebrow: 'Contact',
+      title: 'Talk to the trade desk.',
+      text: 'The Mahoor trade desk corresponds in English, Arabic, Russian and Turkish. Quotations are prepared from the RFQ form; catalogues and technical documents are available on request.',
+      items: [
+        { t: 'Quotations', d: 'Use the RFQ form — one request can cover several products and divisions.' },
+        { t: 'Catalogues', d: 'Both catalogues can be read online; a PDF copy can be requested from the desk.' },
+        { t: 'Documents', d: 'Technical data sheets, certificates and test reports on request, per product and lot.' },
+      ],
+      cta: 'Contact the trade desk',
+    },
+  },
+
+  ar: {
+    hero: {
+      eyebrow: 'أغذية إيرانية · تجارة وتصدير',
+      titleA: 'من سقف إيران،',
+      titleB: 'إلى موائد العالم.',
+      sub: 'ماهور فود شركة تجارة وتصدير أغذية مقرّها مدينة شهركرد في مرتفعات زاغروس. نقدّم خمسة أقسام من المنتجات الإيرانية — الأسماك المجمّدة، والكافيار والروبيان، والمكسرات والفواكه المجفّفة، والزعفران والمنتجات الخاصة، ومؤن المطبخ والعصائر — إلى المستوردين والموزّعين وأصحاب العلامات الخاصة.',
+      cta1: 'اطلب عرض سعر',
+      cta2: 'استعرض الكتالوج',
+      sealTop: 'خمسة أقسام',
+      sealMid: '63 منتجاً',
+      sealBottom: 'في الكتالوج',
+      scroll: 'مرّر للاستكشاف',
+    },
+    ribbon: [
+      'أسماك مجمّدة',
+      'كافيار وحفش',
+      'روبيان فانامي',
+      'لوز مامائي',
+      'فستق أكبري',
+      'تين أستهبان',
+      'زعفران قائن',
+      'زرشك',
+      'مشمش مجفّف',
+      'معجون الطماطم',
+      'دبس الرمان',
+      'عسل',
+      'عصائر ورحيق',
+    ],
+    intro: {
+      eyebrow: 'الدار',
+      title: 'بيت تجاري قائم على المائدة الإيرانية.',
+      lead: 'تجمع ماهور فود الأطعمة التي تُعرف بها إيران — ثمار بحر قزوين والمزارع الجبلية، ومكسرات البساتين وفواكهها المجفّفة، وزعفران قائن — وتقوم بعمل التصدير الهادئ: التوريد، والتجميع، والتوثيق، وتقديمها إلى المشترين في الخارج.',
+      body: 'نعمل على وجهين: دار تشكيلة تغطي أقسامها الخمسة مؤونة المطبخ الإيراني من المجمّدات إلى الرفوف، وشريك في العلامة الخاصة يضع اسم المشتري على المنتجات ذاتها. وكتالوجان مطبوعان — الأسماك، والفواكه المجفّفة والزعفران — يحملان العلامة إلى مكاتب تجارية بعدة لغات. وهذا الموقع هو بيتهما الرقمي.',
+      pillars: [
+        {
+          k: '01',
+          t: 'متجذّرون في المرتفعات',
+          d: 'المقر في شهركرد، محافظة تشهارمحال وبختياري — مرتفعات الينابيع التي يسمّيها الإيرانيون سقف إيران.',
+        },
+        {
+          k: '02',
+          t: 'مؤونة واسعة ومنتقاة',
+          d: 'خمسة أقسام وتسع عائلات: ثمار البحر، والمكسرات، والفواكه المجفّفة، والزعفران، ومؤن المطبخ، والعصائر — ولكل منتج صفحته الخاصة.',
+        },
+        {
+          k: '03',
+          t: 'مصمَّم للأعمال',
+          d: 'لا سلة تسوّق ولا دفع إلكتروني. قائمة عرض سعر واحدة لعدة منتجات، تُعدّ سطراً بسطر للمستوردين والموزّعين.',
+        },
+      ],
+    },
+    divisions: {
+      eyebrow: 'التشكيلة',
+      title: 'خمسة أقسام، ودار تصدير واحدة.',
+      lead: 'لكل قسم طابعه وصفحته ومكانته في كتالوجات ماهور. ابدأ بالقسم الذي يناسب رفوفك.',
+    },
+    featured: {
+      eyebrow: 'منتجات مختارة',
+      title: 'لمحة أولى عن التشكيلة.',
+      lead: 'ثمانية منتجات للبداية — من كافيار بحر قزوين إلى معجون الطماطم على رف المؤونة. ولكل صفحة منتج وصف كامل وخصائص واستخدامات.',
+      all: 'عرض جميع المنتجات (63)',
+    },
+    capabilities: {
+      eyebrow: 'التصدير والتوريد',
+      title: 'ما نتولّاه بين الحصاد والتسليم.',
+      lead: 'يُتفق على النطاق لكل شحنة ويُؤكَّد في عرض السعر. وهذه المجالات الأربعة التي نعمل عليها مع كل مشترٍ.',
+      items: [
+        {
+          n: '01',
+          t: 'وثائق التصدير',
+          d: 'تُعدّ الفواتير التجارية وقوائم التعبئة وشهادات المنشأ والوثائق الصحية لكل شحنة بالشكل الذي تطلبه سلطات الجمارك لديكم. وتُؤكَّد المجموعة الدقيقة مع عرض السعر.',
+        },
+        {
+          n: '02',
+          t: 'سلسلة التبريد والتجميع',
+          d: 'تنتقل ثمار البحر المجمّدة والمبرّدة ضمن سلسلة تبريد متصلة، ويمكن تجميع المنتجات العادية كالزعفران والمكسرات والعصائر معها حين تكون الشحنة المختلطة مجدية للمشتري.',
+        },
+        {
+          n: '03',
+          t: 'المواصفات والعيّنات',
+          d: 'تُحدَّد المواصفات والدرجات والتعبئة سطراً بسطر قبل الإنتاج أو الشحن. وتُشارَك البطاقات الفنية والعيّنات ليعتمد فريقكم قبل وضع الطلب.',
+        },
+        {
+          n: '04',
+          t: 'العلامة الخاصة والتصنيع لحساب الغير',
+          d: 'علامتكم على منشأ إيراني: يُتفق على التصميم والملصق وشكل العبوة مع المصنع، مع التوريد بعلامة بيضاء كبديل أبسط.',
+        },
+      ],
+      note: 'يُؤكَّد نطاق كل خدمة لكل شحنة في عرض السعر.',
+    },
+    quality: {
+      eyebrow: 'الجودة والوثائق',
+      title: 'الجودة تُوثَّق ولا تُزيَّن.',
+      body: 'لا ننشر شعارات لا نملك دليلها. يُورَّد كل منتج وفق مواصفات مكتوبة — المادة الخام والمعالجة والتخزين والتعبئة — وتُشارَك الشهادات وتقارير الاختبار والتحاليل المتوفرة للمنتج والدفعة مع عرض السعر. وإذا كان سوقكم يتطلب شهادة معيّنة فأخبرونا عند الاستفسار وسنؤكد ما إذا كان يمكن تلبيتها.',
+      points: [
+        'مواصفات يُتفق عليها سطراً بسطر قبل الشحن',
+        'وثائق مطابقة لمتطلبات سوق الوجهة',
+        'بطاقات فنية وعيّنات قبل وضع الطلب',
+      ],
+      cta: 'كيف ندير الجودة',
+    },
+    privateLabel: {
+      eyebrow: 'العلامة الخاصة والتصنيع لحساب الغير',
+      title: 'علامتكم على منشأ إيراني.',
+      body: 'نورّد للمستوردين وسلاسل التجزئة المنتجات ذاتها تحت علامة المشتري — من التصميم ونصوص الملصق إلى أشكال العبوات التي تحتاجها رفوفكم. يُقدَّر نطاق العلامة الخاصة منتجاً بمنتج؛ وأبسط الطرق أن تذكروا المنتجات التي تهمّكم في طلب عرض السعر.',
+      bullets: [
+        'تصميم المشتري ونصوص الملصق والباركود',
+        'أشكال للتجزئة أو خدمات الطعام أو البيع السائب',
+        'التوريد بعلامة بيضاء كبديل أبسط',
+        'لغة الملصق مطابقة لسوقكم',
+      ],
+      cta: 'استكشف العلامة الخاصة',
+      caption: 'صورة توضيحية — تصميم عبوات دون علامة تجارية، وليست منتجاً لماهور',
+    },
+    origin: {
+      eyebrow: 'الدار',
+      title: 'من سقف إيران.',
+      body1:
+        'يقع مقر ماهور فود في شهركرد، عاصمة تشهارمحال وبختياري — محافظة الينابيع الجبلية والمراعي العالية في سلسلة زاغروس، التي تُعرف في إيران بسقف البلاد. ومن هنا تتاجر الشركة بمؤونة المطبخ الإيراني وتصدّرها.',
+      body2:
+        'يحكي كتالوجان مطبوعان القصة كاملة: الأسماك، ويغطي الأسماك المجمّدة والروبيان والكافيار والحفش؛ والفواكه المجفّفة والزعفران، ويغطي المكسرات والفواكه المجفّفة والزعفران والمنتجات الخاصة. ويمكن قراءة الكتالوجين على هذا الموقع.',
+      facts: [
+        { v: 'شهركرد', l: 'المقر، تشهارمحال وبختياري' },
+        { v: 'خمسة', l: 'أقسام للمنتجات في التشكيلة' },
+        { v: 'كتالوجان', l: 'الأسماك · الفواكه المجفّفة والزعفران' },
+      ],
+      cta: 'عن ماهور فود',
+    },
+    catalogues: {
+      eyebrow: 'كتالوجات ماهور',
+      title: 'اقرأ المصدر.',
+      lead: 'يتبع هذا الموقع اللغة البصرية لكتالوجينا المطبوعين. افتح أيّهما — الأسماك، أو الفواكه المجفّفة والزعفران — بنسخته الأصلية القابلة لتقليب الصفحات.',
+      cta: 'جميع الكتالوجات',
+    },
+    rfq: {
+      eyebrow: 'استفسارات الجملة',
+      title: 'اطلب عرض سعر.',
+      text: 'قائمة واحدة لمنتجات كثيرة. أضف منتجات من أي قسم أثناء تصفّحك، ثم أرسل طلباً واحداً ببلد الوجهة والكمية وتفضيلات التعبئة.',
+      cta1: 'ابدأ طلب عرض السعر',
+      cta2: 'تواصل معنا',
+    },
+    contact: {
+      eyebrow: 'اتصل بنا',
+      title: 'تواصل مع مكتب التجارة.',
+      text: 'يتواصل مكتب ماهور التجاري باللغات الإنجليزية والعربية والروسية والتركية. تُعدّ عروض الأسعار انطلاقاً من نموذج طلب العرض، وتتوفر الكتالوجات والوثائق الفنية عند الطلب.',
+      items: [
+        { t: 'عروض الأسعار', d: 'استخدم نموذج طلب العرض — يمكن أن يغطي الطلب الواحد عدة منتجات وأقسام.' },
+        { t: 'الكتالوجات', d: 'يمكن قراءة الكتالوجين عبر الموقع، ويمكن طلب نسخة PDF من المكتب.' },
+        { t: 'الوثائق', d: 'بطاقات فنية وشهادات وتقارير اختبار عند الطلب، لكل منتج ودفعة.' },
+      ],
+      cta: 'تواصل مع مكتب التجارة',
+    },
+  },
+};

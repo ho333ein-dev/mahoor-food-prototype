@@ -1,292 +1,254 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
-import { DIVISIONS, countByDivision } from '../../data/products';
-import { COPY } from '../../data/copy';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { useLocale } from '../../lib/locale';
+import { DIVISIONS, PRODUCTS, countByDivision } from '../../data/products';
 
-/**
- * Fixed header: transparent over the homepage hero, solid navy after scroll or on inner pages.
- * Desktop: full nav with a Catalog dropdown. Mobile: drawer with divisions, language pill and RFQ CTA.
- */
-export default function Header({ lang = 'en', overlay = false }) {
-  const t = COPY[lang];
-  const location = useLocation();
-  const [scrolled, setScrolled] = useState(false);
-  const [catalogOpen, setCatalogOpen] = useState(false);
+const norm = (s) => (s || '/').replace(/\/+$/, '') || '/';
+
+const NAV = [
+  ['/services/', 'nav.services'],
+  ['/quality/', 'nav.quality'],
+  ['/private-label/', 'nav.privateLabel'],
+  ['/catalogues/', 'nav.catalogues'],
+  ['/about/', 'nav.about'],
+  ['/contact/', 'nav.contact'],
+];
+
+export default function Header() {
+  const { isAr, href, t, switchTo } = useLocale();
+  const { pathname } = useLocation();
+  const [dropOpen, setDropOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [mobileCatalogOpen, setMobileCatalogOpen] = useState(false);
-  const dropdownRef = useRef(null);
-  const menuButtonRef = useRef(null);
+  const [subOpen, setSubOpen] = useState(false);
+  const dropRef = useRef(null);
   const drawerRef = useRef(null);
-  const drawerCloseRef = useRef(null);
-
-  const homeBase = lang === 'ar' ? '/ar/' : '/';
+  const menuBtnRef = useRef(null);
+  const closeBtnRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const closeDrawer = useCallback(() => {
+    setDropOpen(false);
     setDrawerOpen(false);
-    if (menuButtonRef.current) menuButtonRef.current.focus();
-  }, []);
+    setSubOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
-    setCatalogOpen(false);
-    setDrawerOpen(false);
-    setMobileCatalogOpen(false);
-  }, [location.pathname, location.hash]);
-
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        if (catalogOpen) {
-          setCatalogOpen(false);
-          return;
-        }
-        if (drawerOpen) closeDrawer();
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setDropOpen(false);
+        setDrawerOpen(false);
       }
     };
-    const onPointerDown = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) setCatalogOpen(false);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    if (!dropOpen) return undefined;
+    const onClick = (e) => {
+      if (dropRef.current && !dropRef.current.contains(e.target)) setDropOpen(false);
     };
-    document.addEventListener('keydown', onKeyDown);
-    document.addEventListener('pointerdown', onPointerDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.removeEventListener('pointerdown', onPointerDown);
-    };
-  }, [catalogOpen, drawerOpen, closeDrawer]);
+    document.addEventListener('mousedown', onClick);
+    return () => document.removeEventListener('mousedown', onClick);
+  }, [dropOpen]);
 
   useEffect(() => {
     if (!drawerOpen) return undefined;
-    const previousOverflow = document.body.style.overflow;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    if (drawerCloseRef.current) drawerCloseRef.current.focus();
-    const onKeyDown = (event) => {
-      if (event.key !== 'Tab' || !drawerRef.current) return;
-      const focusable = drawerRef.current.querySelectorAll(
-        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
-      );
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
+    const timer = window.setTimeout(() => closeBtnRef.current?.focus(), 30);
+    const onKey = (e) => {
+      if (e.key !== 'Tab' || !drawerRef.current) return;
+      const nodes = drawerRef.current.querySelectorAll('a[href], button:not([disabled])');
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
         first.focus();
       }
     };
-    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      window.clearTimeout(timer);
+      document.removeEventListener('keydown', onKey);
     };
   }, [drawerOpen]);
 
-  const isActive = (path) => location.pathname === path || location.pathname === `${path}/`;
-  const solid = !overlay || scrolled || drawerOpen;
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+    window.setTimeout(() => menuBtnRef.current?.focus(), 20);
+  };
+
+  const cur = norm(pathname);
+  const isActive = (p) => cur === norm(href(p));
+  const catalogActive = cur === norm(href('/catalog/')) || cur.startsWith(`${norm(href('/catalog/'))}/`);
+  const enPath = isAr ? switchTo(pathname) : pathname;
+  const arPath = isAr ? pathname : switchTo(pathname);
+  const total = PRODUCTS.length;
 
   return (
-    <header
-      className={`site-header${solid ? ' is-solid' : ' is-transparent'}`}
-      data-component="site-header"
-    >
-      <div className="container site-header__inner">
-        <Link to={homeBase} className="brand" aria-label={lang === 'ar' ? 'ماهور فود — الرئيسية' : 'Mahoor Food — home'}>
-          <span className="brand__word" lang="en">
-            {t.wordmark}
+    <div className="site-top">
+      <div className="topbar">
+        <div className="container topbar__inner">
+          <span className="topbar__left">
+            <span className="topbar__dot" aria-hidden="true" />
+            {t('brand.tag')}
           </span>
-          <span className="brand__tag">{t.tagline}</span>
-        </Link>
-
-        <nav className="site-nav" aria-label={t.nav.primary}>
-          <NavLink to={homeBase} end className={`nav-link${isActive(homeBase) ? ' is-active' : ''}`}>
-            {t.nav.home}
-          </NavLink>
-
-          <div
-            className="nav-drop-wrap"
-            ref={dropdownRef}
-            onMouseEnter={() => setCatalogOpen(true)}
-            onMouseLeave={() => setCatalogOpen(false)}
-          >
-            <button
-              type="button"
-              className={`nav-link nav-drop-trigger${catalogOpen ? ' is-open' : ''}`}
-              aria-expanded={catalogOpen}
-              aria-haspopup="true"
-              aria-controls="catalog-menu"
-              onClick={() => setCatalogOpen((open) => !open)}
-            >
-              {t.nav.catalog}
-              <ChevronDown size={16} aria-hidden="true" />
-            </button>
-            {catalogOpen && (
-              <div className="nav-dropdown" id="catalog-menu">
-                {DIVISIONS.map((division) => (
-                  <Link key={division.slug} to={`/catalog/${division.slug}/`} className="nav-dropdown__item">
-                    <span>{lang === 'ar' ? division.nameAr : division.name}</span>
-                    <span className="nav-dropdown__count">{countByDivision(division.slug)}</span>
-                  </Link>
-                ))}
-                <Link to="/catalog/" className="nav-dropdown__all">
-                  {t.nav.viewAll}
-                  <ArrowRight size={16} className="arrow" aria-hidden="true" />
-                </Link>
-              </div>
-            )}
-          </div>
-
-          <Link to={`${homeBase}#services`} className="nav-link">
-            {t.nav.services}
-          </Link>
-          <Link to={`${homeBase}#quality`} className="nav-link">
-            {t.nav.quality}
-          </Link>
-          <Link to={`${homeBase}#story`} className="nav-link">
-            {t.nav.about}
-          </Link>
-        </nav>
-
-        <div className="site-header__actions">
-          <div className="lang-pill" role="group" aria-label="Language">
-            <Link
-              to="/"
-              className={`lang-pill__seg${lang === 'en' ? ' is-active' : ''}`}
-              lang="en"
-              hrefLang="en"
-              aria-current={lang === 'en' ? 'true' : undefined}
-            >
-              EN
-            </Link>
-            <Link
-              to="/ar/"
-              className={`lang-pill__seg${lang === 'ar' ? ' is-active' : ''}`}
-              lang="ar"
-              hrefLang="ar"
-              aria-current={lang === 'ar' ? 'true' : undefined}
-            >
-              AR
-            </Link>
-          </div>
-          <Link to="/rfq/" className="btn btn--primary site-header__cta">
-            {t.nav.rfq}
-          </Link>
-          <button
-            type="button"
-            className="icon-btn site-header__menu"
-            ref={menuButtonRef}
-            aria-label={t.nav.menu}
-            aria-expanded={drawerOpen}
-            aria-controls="mobile-drawer"
-            onClick={() => setDrawerOpen(true)}
-          >
-            <Menu size={22} aria-hidden="true" />
-          </button>
+          <span className="topbar__right">
+            <Link to={href('/catalogues/')}>{t('nav.catalogues')}</Link>
+            <Link to={href('/quality/')}>{t('nav.quality')}</Link>
+            <Link to={href('/contact/')}>{t('nav.contact')}</Link>
+          </span>
         </div>
       </div>
 
-      {drawerOpen && (
-        <div className="drawer-root">
-          <div className="drawer-scrim" aria-hidden="true" onClick={closeDrawer} />
-          <aside
-            id="mobile-drawer"
-            className="drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t.nav.menu}
-            ref={drawerRef}
-          >
-            <div className="drawer__head">
-              <span className="brand__word" lang="en">
-                {t.wordmark}
-              </span>
-              <button
-                type="button"
-                className="icon-btn"
-                ref={drawerCloseRef}
-                aria-label={t.nav.close}
-                onClick={closeDrawer}
-              >
-                <X size={22} aria-hidden="true" />
-              </button>
-            </div>
+      <header className="site-header">
+        <div className="container site-header__inner">
+          <Link to={href('/')} className="brand" aria-label="Mahoor Food — home">
+            <span className="brand__word" lang="en">
+              MAHOOR <i>FOOD</i>
+            </span>
+            <span className="brand__tag">{t('brand.tag')}</span>
+          </Link>
 
-            <nav className="drawer__nav" aria-label={t.nav.primary}>
-              <Link className="drawer__link" to={homeBase} onClick={closeDrawer}>
-                {t.nav.home}
-              </Link>
+          <nav className="site-nav" aria-label={isAr ? 'التنقل الرئيسي' : 'Primary'}>
+            <div
+              className="nav-drop-wrap"
+              ref={dropRef}
+              onMouseEnter={() => setDropOpen(true)}
+              onMouseLeave={() => setDropOpen(false)}
+            >
               <button
                 type="button"
-                className={`drawer__link drawer__toggle${mobileCatalogOpen ? ' is-open' : ''}`}
-                aria-expanded={mobileCatalogOpen}
-                onClick={() => setMobileCatalogOpen((open) => !open)}
+                className={`nav-link nav-drop-trigger${dropOpen ? ' is-open' : ''}${catalogActive ? ' is-active' : ''}`}
+                aria-expanded={dropOpen}
+                aria-haspopup="true"
+                aria-controls="catalog-menu"
+                onClick={() => setDropOpen((v) => !v)}
               >
-                {t.nav.catalog}
-                <ChevronDown size={20} aria-hidden="true" />
+                {t('nav.catalog')}
+                <ChevronDown size={14} aria-hidden="true" />
               </button>
-              {mobileCatalogOpen && (
-                <div className="drawer__sub">
-                  {DIVISIONS.map((division) => (
-                    <Link
-                      key={division.slug}
-                      to={`/catalog/${division.slug}/`}
-                      className="drawer__sublink"
-                      onClick={closeDrawer}
-                    >
-                      {lang === 'ar' ? division.nameAr : division.name}
+              {dropOpen && (
+                <div className="nav-dropdown" id="catalog-menu">
+                  {DIVISIONS.map((d) => (
+                    <Link key={d.slug} to={href(`/catalog/${d.slug}/`)} className="nav-dropdown__item">
+                      <span>
+                        <span className="nav-dropdown__name">{isAr ? d.nameAr : d.name}</span>
+                        <span className="nav-dropdown__sub">{(isAr ? d.familiesAr : d.families).join(' · ')}</span>
+                      </span>
+                      <span className="nav-dropdown__count">{countByDivision(d.slug)}</span>
                     </Link>
                   ))}
-                  <Link to="/catalog/" className="drawer__sublink" onClick={closeDrawer}>
-                    {t.nav.viewAll}
+                  <Link to={href('/catalog/')} className="nav-dropdown__all">
+                    {t('nav.viewAll', { n: total })}
+                    <span aria-hidden="true">→</span>
                   </Link>
                 </div>
               )}
-              <Link className="drawer__link" to={`${homeBase}#services`} onClick={closeDrawer}>
-                {t.nav.services}
+            </div>
+
+            {NAV.map(([p, k]) => (
+              <Link key={p} to={href(p)} className={`nav-link${isActive(p) ? ' is-active' : ''}`}>
+                {t(k)}
               </Link>
-              <Link className="drawer__link" to={`${homeBase}#quality`} onClick={closeDrawer}>
-                {t.nav.quality}
+            ))}
+          </nav>
+
+          <div className="site-header__actions">
+            <nav className="lang" aria-label={t('nav.langLabel')}>
+              <Link to={enPath} className={`lang__seg${!isAr ? ' is-active' : ''}`} lang="en" hrefLang="en" aria-label="English">
+                EN
               </Link>
-              <Link className="drawer__link" to={`${homeBase}#story`} onClick={closeDrawer}>
-                {t.nav.about}
+              <Link to={arPath} className={`lang__seg${isAr ? ' is-active' : ''}`} lang="ar" hrefLang="ar" aria-label="العربية">
+                {t('lang.ar')}
               </Link>
+            </nav>
+            <Link to={href('/rfq/')} className="btn btn--gold header-cta">
+              {t('cta.quote')}
+            </Link>
+            <button
+              type="button"
+              ref={menuBtnRef}
+              className="menu-btn"
+              aria-label={t('nav.menu')}
+              aria-expanded={drawerOpen}
+              onClick={() => setDrawerOpen(true)}
+            >
+              <Menu size={20} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {drawerOpen && (
+        <div className="drawer-root" role="dialog" aria-modal="true" aria-label={t('nav.menu')}>
+          <button type="button" className="drawer-scrim" aria-label={t('nav.close')} tabIndex={-1} onClick={closeDrawer} />
+          <div className="drawer" ref={drawerRef}>
+            <div className="drawer__head">
+              <span className="brand__word" lang="en">
+                MAHOOR <i>FOOD</i>
+              </span>
+              <button type="button" ref={closeBtnRef} className="menu-btn" aria-label={t('nav.close')} onClick={closeDrawer}>
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav className="drawer__nav" aria-label={isAr ? 'قائمة الجوال' : 'Mobile'}>
+              <Link to={href('/')} className="drawer__link" onClick={closeDrawer}>
+                {t('common.home')}
+              </Link>
+              <button
+                type="button"
+                className={`drawer__link drawer__toggle${subOpen ? ' is-open' : ''}`}
+                aria-expanded={subOpen}
+                onClick={() => setSubOpen((v) => !v)}
+              >
+                {t('nav.catalog')}
+                <ChevronDown size={20} aria-hidden="true" />
+              </button>
+              {subOpen && (
+                <div className="drawer__sub">
+                  {DIVISIONS.map((d) => (
+                    <Link key={d.slug} to={href(`/catalog/${d.slug}/`)} className="drawer__sublink" onClick={closeDrawer}>
+                      {isAr ? d.nameAr : d.name}
+                      <span>{countByDivision(d.slug)}</span>
+                    </Link>
+                  ))}
+                  <Link to={href('/catalog/')} className="drawer__sublink" onClick={closeDrawer}>
+                    {t('nav.viewAll', { n: total })}
+                    <span>{total}</span>
+                  </Link>
+                </div>
+              )}
+              {NAV.map(([p, k]) => (
+                <Link key={p} to={href(p)} className="drawer__link" onClick={closeDrawer}>
+                  {t(k)}
+                </Link>
+              ))}
             </nav>
 
             <div className="drawer__foot">
-              <div className="lang-pill lang-pill--drawer" role="group" aria-label="Language">
-                <Link
-                  to="/"
-                  className={`lang-pill__seg${lang === 'en' ? ' is-active' : ''}`}
-                  lang="en"
-                  hrefLang="en"
-                  onClick={closeDrawer}
-                >
+              <Link to={href('/rfq/')} className="btn btn--gold" onClick={closeDrawer}>
+                {t('cta.quote')}
+              </Link>
+              <nav className="lang drawer__lang" aria-label={t('nav.langLabel')}>
+                <Link to={enPath} className={`lang__seg${!isAr ? ' is-active' : ''}`} lang="en" onClick={closeDrawer}>
                   EN
                 </Link>
-                <Link
-                  to="/ar/"
-                  className={`lang-pill__seg${lang === 'ar' ? ' is-active' : ''}`}
-                  lang="ar"
-                  hrefLang="ar"
-                  onClick={closeDrawer}
-                >
-                  AR
+                <Link to={arPath} className={`lang__seg${isAr ? ' is-active' : ''}`} lang="ar" onClick={closeDrawer}>
+                  {t('lang.ar')}
                 </Link>
-              </div>
-              <Link to="/rfq/" className="btn btn--primary drawer__cta" onClick={closeDrawer}>
-                {t.nav.rfq}
-              </Link>
+              </nav>
             </div>
-          </aside>
+          </div>
         </div>
       )}
-    </header>
+    </div>
   );
 }

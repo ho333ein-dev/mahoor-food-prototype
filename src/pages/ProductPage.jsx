@@ -1,82 +1,93 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
-import { DIVISIONS, PRODUCTS, productBySlug } from '../data/products';
-import { useRfq } from '../context/RfqContext';
-import ProductCard from '../components/products/ProductCard';
-import InternalChip from '../components/common/InternalChip';
+import { ChevronLeft, ChevronRight, Check, Plus } from 'lucide-react';
 import Reveal from '../components/common/Reveal';
+import ProductCard from '../components/product/ProductCard';
+import { Arrow } from '../components/common/Arrow';
+import { useRfq } from '../context/RfqContext';
+import { useLocale } from '../lib/locale';
+import { asset, breadcrumbSchema, productSchema, truncate, useSeo } from '../lib/site';
+import { divisionBySlug, productBySlug, productsByDivision } from '../data/products';
 import NotFoundPage from './NotFoundPage';
 
-// Only copy that the current website states is used here.
-const OVERVIEWS = {
-  'beluga-caviar-red-caviar': [
-    'Beluga caviar and red caviar supplied together as one range for wholesale and food-service buyers.',
-    'On the current website the caviar is described as sourced from salmon and beluga and presented as a gourmet ingredient for the table. Grades, sizes, packaging and origin statements are still being confirmed for this prototype.',
-  ],
-};
-
-const SPEC_ROWS = ['Grade', 'Size', 'Origin', 'Processing', 'Shelf life', 'Storage'];
-const PACKAGING_ROWS = ['Net weight', 'Carton', 'Private label'];
-
-/**
- * Product detail template. Unverified values render as the internal NEEDS CLIENT CONFIRMATION chip.
- */
 export default function ProductPage() {
   const { slug } = useParams();
-  const product = productBySlug(slug);
+  const { lang, isAr, href, t } = useLocale();
   const { has, toggle } = useRfq();
-  const [active, setActive] = useState(0);
   const galleryRef = useRef(null);
+  const [active, setActive] = useState(0);
+
+  const product = productBySlug(slug);
+  const division = product ? divisionBySlug(product.divisionSlug) : null;
+  const images = product ? (product.images?.length ? product.images : [product.fallbackImage]) : [];
+  const path = product ? (isAr ? `/ar/product/${product.slug}/` : `/product/${product.slug}/`) : isAr ? '/ar/' : '/';
+  const name = product ? (isAr ? product.name.ar : product.name.en) : '';
+  const intro = product ? (isAr ? product.intro.ar : product.intro.en) : '';
+
+  useSeo({
+    lang,
+    title: product ? `${name} — ${isAr ? division.nameAr : division.name} | Mahoor Food` : 'Mahoor Food',
+    description: truncate(intro, 158),
+    path,
+    image: images[0],
+    type: 'product',
+    jsonLd: product
+      ? {
+          '@graph': [
+            productSchema({ lang, product, path, description: intro }),
+            breadcrumbSchema([
+              { name: isAr ? 'الرئيسية' : 'Home', path: isAr ? '/ar/' : '/' },
+              { name: isAr ? 'الكتالوج' : 'Catalogue', path: isAr ? '/ar/catalog/' : '/catalog/' },
+              { name: isAr ? division.nameAr : division.name, path: isAr ? `/ar/catalog/${division.slug}/` : `/catalog/${division.slug}/` },
+              { name, path },
+            ]),
+          ],
+        }
+      : undefined,
+  });
 
   useEffect(() => {
     setActive(0);
   }, [slug]);
 
+  const related = useMemo(
+    () => (product ? productsByDivision(product.divisionSlug).filter((p) => p.slug !== product.slug).slice(0, 4) : []),
+    [product],
+  );
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (!galleryRef.current || !galleryRef.current.contains(document.activeElement) || images.length < 2) return;
+      const forward = isAr ? e.key === 'ArrowLeft' : e.key === 'ArrowRight';
+      const back = isAr ? e.key === 'ArrowRight' : e.key === 'ArrowLeft';
+      if (forward) setActive((i) => (i + 1) % images.length);
+      if (back) setActive((i) => (i - 1 + images.length) % images.length);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [images.length, isAr]);
+
   if (!product) return <NotFoundPage />;
 
-  const selected = has(product.slug);
-  const images = product.images;
-  const current = Math.min(active, Math.max(images.length - 1, 0));
-  const division = DIVISIONS.find((entry) => entry.slug === product.divisionSlug);
-  const isCatalogue = product.source === 'catalogue';
-  const overview = OVERVIEWS[product.slug] || [
-    `Part of the ${product.family} family within ${product.division}.`,
-    'A product-specific overview is being written with the client. Specifications, packaging and origin below are marked for confirmation.',
-  ];
-
-  const related = PRODUCTS.filter((entry) => entry.divisionSlug === product.divisionSlug && entry.slug !== product.slug)
-    .sort((a, b) => (b.images.length > 0 ? 1 : 0) - (a.images.length > 0 ? 1 : 0))
-    .slice(0, 3);
-
-  const go = (delta) => {
-    if (images.length < 2) return;
-    setActive((index) => (index + delta + images.length) % images.length);
+  const value = (x) => (isAr ? x?.ar : x?.en);
+  const filled = (x) => {
+    const v = value(x);
+    return Array.isArray(v) ? v.length > 0 : Boolean(v);
   };
-
-  const onGalleryKey = (event) => {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      go(1);
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      go(-1);
-    }
-  };
+  const on = has(product.slug);
+  const step = (delta) => setActive((i) => (i + delta + images.length) % images.length);
 
   return (
-    <div className="page page--inner" data-component="product-page">
+    <div className="pdp" data-mood={division.mood}>
       <div className="container">
-        <div className="notice-bar" role="note">
-          <span>Prototype draft · unverified values are marked</span> <InternalChip />
-        </div>
-
-        <nav className="breadcrumb" aria-label="Breadcrumb">
-          <Link to="/catalog/">Catalogue</Link>
-          <span aria-hidden="true">/</span>
-          <Link to={`/catalog/${division.slug}/`}>{division.name}</Link>
-          <span aria-hidden="true">/</span>
-          <span className="breadcrumb__current">{product.name}</span>
+        <nav className="crumbs crumbs--pad" aria-label={isAr ? 'مسار التنقل' : 'Breadcrumb'}>
+          <Link to={href('/')}>{t('common.home')}</Link>
+          <span className="crumbs__sep" aria-hidden="true">/</span>
+          <Link to={href('/catalog/')}>{t('product.breadcrumbCatalog')}</Link>
+          <span className="crumbs__sep" aria-hidden="true">/</span>
+          <Link to={href(`/catalog/${product.divisionSlug}/`)}>{isAr ? division.nameAr : division.name}</Link>
+          <span className="crumbs__sep" aria-hidden="true">/</span>
+          <span className="crumbs__current" aria-current="page">{name}</span>
         </nav>
 
         <div className="pdp__top">
@@ -85,194 +96,200 @@ export default function ProductPage() {
             ref={galleryRef}
             tabIndex={0}
             role="group"
-            aria-label={`${product.name} image gallery`}
-            onKeyDown={onGalleryKey}
+            aria-label={t('product.imageOf', { n: active + 1, total: images.length })}
           >
-            <div className="gallery-main">
-              {images.length > 0 ? (
-                <img
-                  src={images[current]}
-                  alt={`${product.name} — image ${current + 1} of ${images.length}`}
-                  width="800"
-                  height="1000"
-                />
-              ) : (
-                <span className="gallery-main__monogram" aria-hidden="true">
-                  {product.name.trim().charAt(0)}
-                </span>
-              )}
-
+            <div className="gallery__main">
+              <img
+                src={asset(images[active])}
+                alt={`${name} — ${t('product.imageOf', { n: active + 1, total: images.length })}`}
+                width="900"
+                height="900"
+              />
               {images.length > 1 && (
                 <>
-                  <button
-                    type="button"
-                    className="gallery-nav gallery-nav--prev"
-                    aria-label="Previous image"
-                    onClick={() => go(-1)}
-                  >
-                    <ChevronLeft size={22} aria-hidden="true" />
+                  <button type="button" className="gallery__nav gallery__nav--prev" onClick={() => step(isAr ? 1 : -1)} aria-label={t('product.galleryPrev')}>
+                    <ChevronLeft size={21} aria-hidden="true" />
                   </button>
-                  <button
-                    type="button"
-                    className="gallery-nav gallery-nav--next"
-                    aria-label="Next image"
-                    onClick={() => go(1)}
-                  >
-                    <ChevronRight size={22} aria-hidden="true" />
+                  <button type="button" className="gallery__nav gallery__nav--next" onClick={() => step(isAr ? -1 : 1)} aria-label={t('product.galleryNext')}>
+                    <ChevronRight size={21} aria-hidden="true" />
                   </button>
                 </>
               )}
-
-              {images.length > 0 && (
-                <span className="gallery-counter" aria-hidden="true">
-                  {current + 1} / {images.length}
-                </span>
-              )}
+              <span className="gallery__count" aria-live="polite">
+                {active + 1} / {images.length}
+              </span>
             </div>
-
             {images.length > 1 && (
-              <div className="gallery-thumbs">
-                {images.map((src, index) => (
+              <div className="gallery__thumbs" role="group" aria-label={isAr ? 'صور المنتج' : 'Product images'}>
+                {images.map((src, i) => (
                   <button
-                    key={src}
                     type="button"
-                    className={`gallery-thumb${index === current ? ' is-active' : ''}`}
-                    aria-label={`Show image ${index + 1}`}
-                    aria-current={index === current ? 'true' : undefined}
-                    onClick={() => setActive(index)}
+                    key={src}
+                    className={`gallery__thumb${i === active ? ' is-on' : ''}`}
+                    onClick={() => setActive(i)}
+                    aria-label={t('product.imageOf', { n: i + 1, total: images.length })}
+                    aria-pressed={i === active}
                   >
-                    <img src={src} alt="" width="144" height="180" />
+                    <img src={asset(src)} alt="" width="100" height="100" />
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          <div className="pdp__buy">
+          <div className="pdp__info">
             <div className="pdp__chips">
-              <span className="chip chip--family">{product.family}</span>
-              {isCatalogue && <span className="chip chip--catalogue">Catalogue item</span>}
+              <span className="chip chip--family">{isAr ? product.familyAr : product.family}</span>
+              <span className="chip chip--mood" data-mood={division.mood}>
+                {isAr ? division.nameAr : division.name}
+              </span>
             </div>
-            <h1 className="pdp__title">{product.name}</h1>
-            <p className="pdp__lead">{overview[0]}</p>
+            <h1 className="pdp__title">{name}</h1>
+            <p className="pdp__tagline">{isAr ? product.tagline.ar : product.tagline.en}</p>
+            <p className="pdp__intro">{intro}</p>
 
             <div className="pdp__actions">
               <button
                 type="button"
-                className={`btn ${selected ? 'btn--primary' : 'btn--outline-dark'}`}
-                aria-pressed={selected}
+                className={`btn ${on ? 'btn--selected' : 'btn--gold'}`}
+                aria-pressed={on}
                 onClick={() => toggle(product.slug)}
               >
-                {selected ? (
-                  <>
-                    <Check size={18} aria-hidden="true" /> In RFQ list
-                  </>
-                ) : (
-                  'Add to RFQ'
-                )}
+                {on ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
+                {on ? t('cta.inRfq') : t('cta.addRfq')}
               </button>
-              <Link to={`/rfq/?product=${product.slug}`} className="btn btn--primary">
-                Request a quotation
+              <Link to={href('/rfq/')} className="btn btn--outline-dark">
+                {t('cta.quote')} <Arrow size={15} />
               </Link>
             </div>
 
-            <p className="pdp__note">
-              No prices are shown — quotations are prepared per request. Add this product to a list and send one request
-              for several items.
-            </p>
+            <dl className="pdp__facts">
+              <div className="pdp__fact">
+                <dt>{t('product.family')}</dt>
+                <dd>{isAr ? product.familyAr : product.family}</dd>
+              </div>
+              <div className="pdp__fact">
+                <dt>{t('product.division')}</dt>
+                <dd>{isAr ? division.nameAr : division.name}</dd>
+              </div>
+              {filled(product.origin) && (
+                <div className="pdp__fact">
+                  <dt>{t('product.origin')}</dt>
+                  <dd>{value(product.origin)}</dd>
+                </div>
+              )}
+              {filled(product.forms) && (
+                <div className="pdp__fact">
+                  <dt>{t('product.forms')}</dt>
+                  <dd>{value(product.forms).join(' · ')}</dd>
+                </div>
+              )}
+            </dl>
           </div>
         </div>
 
-        <div className="pdp__sections">
-          <Reveal as="section" className="pdp-section">
-            <h2>Overview</h2>
-            {overview.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-            ))}
+        <div className="pdp-body">
+          <Reveal as="section" className="pdp-sec">
+            <h2>{t('product.overview')}</h2>
+            <div>
+              <p>{value(product.overview)}</p>
+            </div>
           </Reveal>
 
-          <Reveal as="section" className="pdp-section">
-            <h2>Specifications</h2>
-            <dl className="spec-table">
-              {SPEC_ROWS.map((label) => (
-                <div className="spec-row" key={label}>
-                  <dt>{label}</dt>
-                  <dd>
-                    <InternalChip />
-                  </dd>
-                </div>
+          <Reveal as="section" className="pdp-sec" delay={30}>
+            <h2>{t('product.characteristics')}</h2>
+            <ul className="feature-grid">
+              {value(product.characteristics)?.map((x) => (
+                <li key={x}>{x}</li>
               ))}
-            </dl>
-            <p className="pdp-section__foot">Values are supplied per product by the client before publication.</p>
+            </ul>
           </Reveal>
 
-          <Reveal as="section" className="pdp-section">
-            <h2>Packaging</h2>
-            <dl className="spec-table">
-              {PACKAGING_ROWS.map((label) => (
-                <div className="spec-row" key={label}>
-                  <dt>{label}</dt>
-                  <dd>
-                    <InternalChip />
-                  </dd>
-                </div>
+          {filled(product.forms) && (
+            <Reveal as="section" className="pdp-sec" delay={40}>
+              <h2>{t('product.forms')}</h2>
+              <ul className="form-chips">
+                {value(product.forms).map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+
+          <Reveal as="section" className="pdp-sec" delay={50}>
+            <h2>{t('product.applications')}</h2>
+            <ul className="plain-list">
+              {value(product.applications)?.map((x, i) => (
+                <li key={x}>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {x}
+                </li>
               ))}
-            </dl>
-            <p className="pdp-section__foot">Private-label formats are discussed per product in the quotation.</p>
+            </ul>
           </Reveal>
 
-          <Reveal as="section" className="pdp-section">
-            <h2>Origin</h2>
-            <p>
-              Iran. The exact origin statement for this product — region, water body or production site — is under
-              confirmation with the client.
-            </p>
-            <p>
-              <InternalChip />
-            </p>
-          </Reveal>
+          {filled(product.processing) && (
+            <Reveal as="section" className="pdp-sec" delay={60}>
+              <h2>{t('product.processing')}</h2>
+              <div>
+                <p>{value(product.processing)}</p>
+              </div>
+            </Reveal>
+          )}
 
-          <Reveal as="section" className="pdp-section">
-            <h2>Certificates</h2>
-            <p>
-              No certificates are displayed for this product. The certification register is being verified before
-              publication; a document will appear here only once issuer, number, scope and validity are confirmed.
-            </p>
-            <p>
-              <InternalChip />
-            </p>
+          {filled(product.packaging) && (
+            <Reveal as="section" className="pdp-sec" delay={70}>
+              <h2>{t('product.packaging')}</h2>
+              <div>
+                <p>{value(product.packaging)}</p>
+              </div>
+            </Reveal>
+          )}
+
+          {filled(product.storage) && (
+            <Reveal as="section" className="pdp-sec" delay={80}>
+              <h2>{t('product.storage')}</h2>
+              <div>
+                <p>{value(product.storage)}</p>
+              </div>
+            </Reveal>
+          )}
+
+          <Reveal as="section" className="pdp-sec" delay={90}>
+            <h2>{t('product.docsTitle')}</h2>
+            <div>
+              <div className="tds">
+                <p>{t('product.docsText')}</p>
+                <Link to={href(`/rfq/?product=${product.slug}`)} className="btn btn--gold">
+                  {t('product.docsCta')} <Arrow size={15} />
+                </Link>
+              </div>
+            </div>
           </Reveal>
         </div>
 
-        {related.length > 0 && (
-          <section className="pdp-related" aria-labelledby="related-title">
-            <div className="section-head section-head--row">
-              <h2 id="related-title" className="section-title">
-                More from {division.name}
-              </h2>
-              <Link to={`/catalog/${division.slug}/`} className="text-link">
-                View division
-                <ArrowRight size={16} className="arrow" aria-hidden="true" />
-              </Link>
+        <section className="pdp-related" data-component="related">
+          <div className="section-head">
+            <div className="section-head__copy">
+              <p className="kicker">{t('product.related', { division: isAr ? division.nameAr : division.name })}</p>
+              <h2 className="h2">{t('product.relatedCta')}</h2>
             </div>
-            <div className="product-grid product-grid--related">
-              {related.map((entry) => (
-                <ProductCard key={entry.slug} product={entry} />
-              ))}
-            </div>
-          </section>
-        )}
+            <Link to={href(`/catalog/${division.slug}/`)} className="tlink section-head__link">
+              {t('cta.viewDivision')} <Arrow size={15} />
+            </Link>
+          </div>
+          <div className="product-grid">
+            {related.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+        </section>
       </div>
 
-      <div className="sticky-bar" data-component="sticky-rfq-bar">
-        <span className="sticky-bar__name">{product.name}</span>
-        <button
-          type="button"
-          className={`btn ${selected ? 'btn--outline-light' : 'btn--primary'} btn--sm`}
-          aria-pressed={selected}
-          onClick={() => toggle(product.slug)}
-        >
-          {selected ? 'In RFQ list' : 'Add to RFQ'}
+      <div className="pdp-bar">
+        <span className="pdp-bar__name">{name}</span>
+        <button type="button" className={`btn btn--sm ${on ? 'btn--outline-light' : 'btn--gold'}`} aria-pressed={on} onClick={() => toggle(product.slug)}>
+          {on ? t('cta.inRfq') : t('cta.addRfq')}
         </button>
       </div>
     </div>

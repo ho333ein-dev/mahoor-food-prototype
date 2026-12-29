@@ -1,844 +1,4854 @@
-// Generated from work/prototype_products.json — 63 items (43 shop products with client photography, 20 catalogue-only).
-// Image paths resolve to /public/assets/images/products.
-
-export const PRODUCTS = [
-  {
-    "slug": "beluga",
-    "name": "Beluga",
-    "nameAr": "بلوگا (تاس ماهی)",
-    "division": "Fisheries & Caviar",
-    "divisionSlug": "fisheries-caviar",
-    "family": "Frozen Fish",
-    "familyAr": "أسماك مجمّدة",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/beluga-01.png",
-      "/assets/images/products/beluga-caviar-red-caviar-01.png",
-      "/assets/images/products/beluga-caviar-red-caviar-02.png",
-      "/assets/images/products/beluga-caviar-red-caviar-03.jpeg",
-      "/assets/images/products/beluga-caviar-red-caviar-04.jpg"
-    ]
-  },
-  {
-    "slug": "tomato-paste",
-    "name": "Tomato Paste",
-    "nameAr": "رب گوجه‌فرنگی",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/tomato-paste-01.png"
-    ]
-  },
-  {
-    "slug": "creamy-biscuit",
-    "name": "Creamy Biscuit",
-    "nameAr": "بیسکویت کرم‌دار",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/creamy-biscuit-01.png"
-    ]
-  },
-  {
-    "slug": "canned-tuna",
-    "name": "Canned Tuna",
-    "nameAr": "تن ماهی",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/canned-tuna-01.png"
-    ]
-  },
-  {
-    "slug": "mamai-almonds",
-    "name": "Mamai Almonds",
-    "nameAr": "بادام مامایی",
-    "division": "Dried Fruits & Nuts",
-    "divisionSlug": "dried-fruits-nuts",
-    "family": "Nuts",
-    "familyAr": "مكسرات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/mamai-almonds-01.png"
-    ]
-  },
-  {
-    "slug": "pomegranate-paste",
-    "name": "Pomegranate Paste",
-    "nameAr": "معجون الرمان",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/pomegranate-paste-01.png"
-    ]
-  },
-  {
-    "slug": "salmon",
-    "name": "Salmon",
-    "nameAr": "ماهی سالمون",
-    "division": "Fisheries & Caviar",
-    "divisionSlug": "fisheries-caviar",
-    "family": "Frozen Fish",
-    "familyAr": "أسماك مجمّدة",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/salmon-01.png"
-    ]
-  },
-  {
-    "slug": "persian-gaz",
-    "name": "Persian Gaz",
-    "nameAr": "بستنی گز",
-    "division": "Saffron & Speciality",
-    "divisionSlug": "saffron-speciality",
-    "family": "Specialities",
-    "familyAr": "منتجات خاصة",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/persian-gaz-01.png"
-    ]
-  },
-  {
-    "slug": "vannamei-shrimp",
-    "name": "Vannamei Shrimp",
-    "nameAr": "میگوی وانامی",
-    "division": "Fisheries & Caviar",
-    "divisionSlug": "fisheries-caviar",
-    "family": "Shrimp",
-    "familyAr": "روبيان",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/vannamei-shrimp-01.png"
-    ]
-  },
-  {
-    "slug": "beans-with-mushroom",
-    "name": "Beans with Mushroom",
-    "nameAr": "لوبیا با قارچ",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/beans-with-mushroom-01.png"
-    ]
-  },
-  {
-    "slug": "mixed-vegetables",
-    "name": "Mixed Vegetables",
-    "nameAr": "سبزیجات مخلوط",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/mixed-vegetables-01.png"
-    ]
-  },
-  {
-    "slug": "canned-peas",
-    "name": "Canned Peas",
-    "nameAr": "نخود فرنگی",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/canned-peas-01.png"
-    ]
-  },
-  {
-    "slug": "pickles-cucumber",
-    "name": "Pickles Cucumber",
-    "nameAr": "خيار مخلل",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/pickles-cucumber-01.png"
-    ]
-  },
-  {
-    "slug": "pickles-by-the-litre",
-    "name": "Pickles by the Litre",
-    "nameAr": "مخلل بالليتر",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/pickles-by-the-litre-01.png"
-    ]
-  },
-  {
-    "slug": "mixed-pickles",
-    "name": "Mixed Pickles",
-    "nameAr": "مخلل مشكل",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/mixed-pickles-01.png"
-    ]
-  },
-  {
-    "slug": "pickled-pepper",
-    "name": "Pickled Pepper",
-    "nameAr": "فلفل مخلل",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/pickled-pepper-01.png"
-    ]
-  },
-  {
-    "slug": "pickled-garlic",
-    "name": "Pickled Garlic",
-    "nameAr": "الثوم المخلل",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/pickled-garlic-01.png"
-    ]
-  },
-  {
-    "slug": "honey",
-    "name": "Honey",
-    "nameAr": "عسل",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/honey-01.png"
-    ]
-  },
-  {
-    "slug": "jam",
-    "name": "Jam",
-    "nameAr": "مربى",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/jam-01.png"
-    ]
-  },
-  {
-    "slug": "wafer-biscuit",
-    "name": "Wafer Biscuit",
-    "nameAr": "بیسکویت وافل",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/wafer-biscuit-01.png"
-    ]
-  },
-  {
-    "slug": "seabass",
-    "name": "Seabass",
-    "nameAr": "سی باس",
-    "division": "Fisheries & Caviar",
-    "divisionSlug": "fisheries-caviar",
-    "family": "Frozen Fish",
-    "familyAr": "أسماك مجمّدة",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/seabass-01.png"
-    ]
-  },
-  {
-    "slug": "biscuit",
-    "name": "Biscuit",
-    "nameAr": "بیسکویت",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/biscuit-01.png"
-    ]
-  },
-  {
-    "slug": "trout",
-    "name": "Trout",
-    "nameAr": "قزل‌آلا",
-    "division": "Fisheries & Caviar",
-    "divisionSlug": "fisheries-caviar",
-    "family": "Frozen Fish",
-    "familyAr": "أسماك مجمّدة",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/trout-01.png"
-    ]
-  },
-  {
-    "slug": "beluga-caviar-red-caviar",
-    "name": "Beluga Caviar & Red Caviar",
-    "nameAr": "خاویار بلوگا و خاویار سرخ",
-    "division": "Fisheries & Caviar",
-    "divisionSlug": "fisheries-caviar",
-    "family": "Caviar & Sturgeon",
-    "familyAr": "كافيار وأسماك الحفش",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/beluga-caviar-red-caviar-01.png",
-      "/assets/images/products/beluga-caviar-red-caviar-02.png",
-      "/assets/images/products/beluga-caviar-red-caviar-03.jpeg",
-      "/assets/images/products/beluga-caviar-red-caviar-04.jpg"
-    ]
-  },
-  {
-    "slug": "peach-compote",
-    "name": "Peach Compote",
-    "nameAr": "کمپوت هلو",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/peach-compote-01.png"
-    ]
-  },
-  {
-    "slug": "cherry-compote",
-    "name": "Cherry Compote",
-    "nameAr": "کمپوت گیلاس",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/cherry-compote-01.png"
-    ]
-  },
-  {
-    "slug": "pear-compote",
-    "name": "Pear Compote",
-    "nameAr": "کمپوت گلابی",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/pear-compote-01.png"
-    ]
-  },
-  {
-    "slug": "apple-compote",
-    "name": "Apple Compote",
-    "nameAr": "کمپوت سیب",
-    "division": "Canned & Processed Foods",
-    "divisionSlug": "canned-processed-foods",
-    "family": "Canned & Preserved",
-    "familyAr": "معلبات ومحفوظات",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/apple-compote-01.png"
-    ]
-  },
-  {
-    "slug": "raspberry-juice",
-    "name": "Raspberry Juice",
-    "nameAr": "آب تمشک",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/raspberry-juice-01.png"
-    ]
-  },
-  {
-    "slug": "mango-juice",
-    "name": "Mango Juice",
-    "nameAr": "عصير المانجو",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/mango-juice-01.png"
-    ]
-  },
-  {
-    "slug": "watermelon-juice",
-    "name": "Watermelon Juice",
-    "nameAr": "آب هندوانه",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/watermelon-juice-01.png"
-    ]
-  },
-  {
-    "slug": "kiwi-juice",
-    "name": "Kiwi Juice",
-    "nameAr": "آب کیوی",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/kiwi-juice-01.png"
-    ]
-  },
-  {
-    "slug": "apple-juice",
-    "name": "Apple Juice",
-    "nameAr": "عصير التفاح",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/apple-juice-01.png"
-    ]
-  },
-  {
-    "slug": "mango-nectar",
-    "name": "Mango Nectar",
-    "nameAr": "نکتار انبه",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/mango-nectar-01.png"
-    ]
-  },
-  {
-    "slug": "apple-nectar",
-    "name": "Apple Nectar",
-    "nameAr": "نکتار سیب",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/apple-nectar-01.png"
-    ]
-  },
-  {
-    "slug": "orange-nectar",
-    "name": "Orange Nectar",
-    "nameAr": "نکتار پرتقال",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/orange-nectar-01.png"
-    ]
-  },
-  {
-    "slug": "grape-nectar",
-    "name": "Grape Nectar",
-    "nameAr": "نکتار انگور",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/grape-nectar-01.png"
-    ]
-  },
-  {
-    "slug": "cherry-nectar",
-    "name": "Cherry Nectar",
-    "nameAr": "نکتار گیلاس",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/cherry-nectar-01.png"
-    ]
-  },
-  {
-    "slug": "lemon-nectar",
-    "name": "Lemon Nectar",
-    "nameAr": "نکتار لیمو",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/lemon-nectar-01.png"
-    ]
-  },
-  {
-    "slug": "mojito-juice",
-    "name": "Mojito Juice",
-    "nameAr": "آب موهیتو",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/mojito-juice-01.png"
-    ]
-  },
-  {
-    "slug": "strawberry-juice",
-    "name": "Strawberry Juice",
-    "nameAr": "آب توت‌فرنگی",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/strawberry-juice-01.png"
-    ]
-  },
-  {
-    "slug": "orange-juice",
-    "name": "Orange Juice",
-    "nameAr": "آب پرتقال",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/orange-juice-01.png"
-    ]
-  },
-  {
-    "slug": "pineapple-juice",
-    "name": "Pineapple Juice",
-    "nameAr": "آب آناناس",
-    "division": "Juices & Nectars",
-    "divisionSlug": "juices-nectars",
-    "family": "Juices & Nectars",
-    "familyAr": "عصائر ورحيق",
-    "source": "shop",
-    "images": [
-      "/assets/images/products/pineapple-juice-01.png"
-    ]
-  },
-  {
-    "slug": "pistachio-akbari",
-    "name": "Pistachio – Akbari",
-    "nameAr": "پسته اکبری",
-    "division": "Dried Fruits & Nuts",
-    "divisionSlug": "dried-fruits-nuts",
-    "family": "Nuts",
-    "familyAr": "مكسرات",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "pistachio-ahmad-aghaei",
-    "name": "Pistachio – Ahmad Aghaei",
-    "nameAr": "پسته احمدآقایی",
-    "division": "Dried Fruits & Nuts",
-    "divisionSlug": "dried-fruits-nuts",
-    "family": "Nuts",
-    "familyAr": "مكسرات",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "pistachio-kole-kochi-kaleh-ghouchi",
-    "name": "Pistachio – Kole Kochi (Kaleh Ghouchi)",
-    "nameAr": "پسته کله‌قوچی",
-    "division": "Dried Fruits & Nuts",
-    "divisionSlug": "dried-fruits-nuts",
-    "family": "Nuts",
-    "familyAr": "مكسرات",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "pistachio-fandoghi",
-    "name": "Pistachio – Fandoghi",
-    "nameAr": "پسته فندقی",
-    "division": "Dried Fruits & Nuts",
-    "divisionSlug": "dried-fruits-nuts",
-    "family": "Nuts",
-    "familyAr": "مكسرات",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "qain-saffron-super-negin",
-    "name": "Qain Saffron – Super Negin",
-    "nameAr": "زعفران قائنات سوپر نگین",
-    "division": "Saffron & Speciality",
-    "divisionSlug": "saffron-speciality",
-    "family": "Saffron",
-    "familyAr": "زعفران",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "qain-saffron-negin",
-    "name": "Qain Saffron – Negin",
-    "nameAr": "زعفران نگین",
-    "division": "Saffron & Speciality",
-    "divisionSlug": "saffron-speciality",
-    "family": "Saffron",
-    "familyAr": "زعفران",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "qain-saffron-pushal",
-    "name": "Qain Saffron – Pushal",
-    "nameAr": "زعفران پوشال",
-    "division": "Saffron & Speciality",
-    "divisionSlug": "saffron-speciality",
-    "family": "Saffron",
-    "familyAr": "زعفران",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "qain-saffron-bunch-dasteh",
-    "name": "Qain Saffron – Bunch (Dasteh)",
-    "nameAr": "زعفران دسته",
-    "division": "Saffron & Speciality",
-    "divisionSlug": "saffron-speciality",
-    "family": "Saffron",
-    "familyAr": "زعفران",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "organic-saffron",
-    "name": "Organic Saffron",
-    "nameAr": "زعفران ارگانیک",
-    "division": "Saffron & Speciality",
-    "divisionSlug": "saffron-speciality",
-    "family": "Saffron",
-    "familyAr": "زعفران",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "barberry-puffy-pofaki",
-    "name": "Barberry – Puffy (Pofaki)",
-    "nameAr": "زرشک پفکی",
-    "division": "Saffron & Speciality",
-    "divisionSlug": "saffron-speciality",
-    "family": "Specialities",
-    "familyAr": "منتجات خاصة",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "barberry-shiny-red-anari",
-    "name": "Barberry – Shiny Red (Anari)",
-    "nameAr": "زرشک اناری",
-    "division": "Saffron & Speciality",
-    "divisionSlug": "saffron-speciality",
-    "family": "Specialities",
-    "familyAr": "منتجات خاصة",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "estahban-dried-figs-black",
-    "name": "Estahban Dried Figs – Black",
-    "nameAr": "انجیر خشک استهبان سیاه",
-    "division": "Dried Fruits & Nuts",
-    "divisionSlug": "dried-fruits-nuts",
-    "family": "Dried Fruits",
-    "familyAr": "فواكه مجففة",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "estahban-dried-figs-three-season-yellow",
-    "name": "Estahban Dried Figs – Three-season Yellow",
-    "nameAr": "انجیر خشک استهبان زرد سه‌فصله",
-    "division": "Dried Fruits & Nuts",
-    "divisionSlug": "dried-fruits-nuts",
-    "family": "Dried Fruits",
-    "familyAr": "فواكه مجففة",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "estahban-dried-figs-pear",
-    "name": "Estahban Dried Figs – Pear",
-    "nameAr": "انجیر خشک استهبان گلابی",
-    "division": "Dried Fruits & Nuts",
-    "divisionSlug": "dried-fruits-nuts",
-    "family": "Dried Fruits",
-    "familyAr": "فواكه مجففة",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "dried-apricots",
-    "name": "Dried Apricots",
-    "nameAr": "برگه زردآلو",
-    "division": "Dried Fruits & Nuts",
-    "divisionSlug": "dried-fruits-nuts",
-    "family": "Dried Fruits",
-    "familyAr": "فواكه مجففة",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "freeze-dried-fruit-incl-dried-kiwi",
-    "name": "Freeze-Dried Fruit (incl. dried kiwi)",
-    "nameAr": "میوه خشک شده با روش فریز درای",
-    "division": "Dried Fruits & Nuts",
-    "divisionSlug": "dried-fruits-nuts",
-    "family": "Dried Fruits",
-    "familyAr": "فواكه مجففة",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "sturgeon-meat",
-    "name": "Sturgeon Meat",
-    "nameAr": "گوشت تاس‌ماهی",
-    "division": "Fisheries & Caviar",
-    "divisionSlug": "fisheries-caviar",
-    "family": "Caviar & Sturgeon",
-    "familyAr": "كافيار وأسماك الحفش",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "caviar-tiger-sevruga",
-    "name": "Caviar – Tiger (Sevruga)",
-    "nameAr": "خاویار تیگر (سوروگا)",
-    "division": "Fisheries & Caviar",
-    "divisionSlug": "fisheries-caviar",
-    "family": "Caviar & Sturgeon",
-    "familyAr": "كافيار وأسماك الحفش",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "caviar-siberian",
-    "name": "Caviar – Siberian",
-    "nameAr": "خاویار سیبری",
-    "division": "Fisheries & Caviar",
-    "divisionSlug": "fisheries-caviar",
-    "family": "Caviar & Sturgeon",
-    "familyAr": "كافيار وأسماك الحفش",
-    "source": "catalogue",
-    "images": []
-  },
-  {
-    "slug": "caviar-ozonbrun",
-    "name": "Caviar – Ozonbrun",
-    "nameAr": "خاویار اوزون‌برون",
-    "division": "Fisheries & Caviar",
-    "divisionSlug": "fisheries-caviar",
-    "family": "Caviar & Sturgeon",
-    "familyAr": "كافيار وأسماك الحفش",
-    "source": "catalogue",
-    "images": []
-  }
-];
+// AUTO-GENERATED by work/gen_v2_data.py from work/v2_content_pack.json + work/prototype_products.json.
+// Do not edit by hand — edit the content pack and re-run the generator.
+// Public image paths are written root-relative ("/assets/..."); when the app is served from a
+// sub-path (import.meta.env.BASE_URL !== "/") every path is prefixed at module load (bottom of file).
 
 export const DIVISIONS = [
   {
     "slug": "fisheries-caviar",
+    "ordinal": "01",
+    "mood": "deep",
     "name": "Fisheries & Caviar",
     "nameAr": "الأسماك والكافيار",
+    "intro": "Mahoor Food's fisheries range covers frozen farmed fish, Vannamei shrimp and a caviar and sturgeon line. The fish are raised in Iranian farms and waters, from the mountain springs of Chaharmahal and Bakhtiari to the Caspian coast and the Persian Gulf. Buyers can order whole fish, ready-to-cook cuts, cleaned shrimp and several caviar types.",
+    "introAr": "تغطي تشكيلة المصايد لدى ماهور فود الأسماك المستزرعة المجمدة، وروبيان الفانامي، وخط الكافيار والحفش. وتُربى الأسماك في مزارع ومياه إيرانية، من ينابيع تشهارمحال وبختياري الجبلية إلى ساحل بحر قزوين والخليج العربي. ويمكن للمشترين طلب الأسماك كاملة أو مهيأة للطهي، وروبيان منظف، وعدة أنواع من الكافيار.",
     "families": [
       "Frozen Fish",
       "Shrimp",
       "Caviar & Sturgeon"
     ],
-    "image": "/assets/images/atmosphere/division_fisheries_caviar.webp"
+    "familiesAr": [
+      "الأسماك المجمّدة",
+      "الروبيان",
+      "الكافيار والحفش"
+    ],
+    "image": "/assets/images/divisions/fisheries-caviar.webp"
   },
   {
     "slug": "dried-fruits-nuts",
+    "ordinal": "02",
+    "mood": "harvest",
     "name": "Dried Fruits & Nuts",
     "nameAr": "الفواكه المجففة والمكسرات",
+    "intro": "The dried fruit and nut division covers Iranian pistachios in four named varieties, Maami almonds, Estahban dried figs in three types, dried apricots and freeze-dried fruit. The products come from named Iranian growing regions and are prepared for export packing. Buyers can build a range that combines nuts and dried fruit from a single supplier.",
+    "introAr": "تغطي فئة الفواكه المجففة والمكسرات الفستق الحلبي الإيراني بأربعة أصناف مسمّاة، ولوز الماماي، والتين المجفف من استهبان بثلاثة أنواع، والمشمش المجفف، والفواكه المجففة بالتجميد. وتأتي المنتجات من مناطق زراعة إيرانية معروفة وتُعدّ للتعبئة التصديرية. ويمكن للمشترين بناء تشكيلة تجمع المكسرات والفواكه المجففة من مورّد واحد.",
     "families": [
       "Nuts",
       "Dried Fruits"
     ],
-    "image": "/assets/images/atmosphere/division_dried_fruits_nuts.webp"
+    "familiesAr": [
+      "المكسرات",
+      "الفواكه المجفّفة"
+    ],
+    "image": "/assets/images/divisions/dried-fruits-nuts.webp"
   },
   {
     "slug": "saffron-speciality",
+    "ordinal": "03",
+    "mood": "saffron",
     "name": "Saffron & Speciality",
     "nameAr": "الزعفران والمنتجات الخاصة",
+    "intro": "This division covers Qain saffron in named grades, from Super Negin to the traditional bunch, together with two specialities: Iranian barberry in its puffy and shiny red types, and Persian gaz. The saffron is hand-picked and graded by stigma type, while the barberry and gaz represent the traditional Iranian pantry. It is the division for buyers building a premium or speciality range.",
+    "introAr": "تغطي هذه الفئة زعفران قائن بدرجاته المسمّاة، من سوبر نيجين إلى الحزمة التقليدية، إلى جانب منتجين خاصين: الزرشك البري الإيراني بنوعيه المنتفخ والأحمر اللامع، والغز الفارسي. ويُقطف الزعفران يدوياً ويُصنَّف حسب نوع الميسم، بينما يمثل الزرشك والغز مؤونة المطبخ الإيراني التقليدي. وهي الفئة التي تستهدف المشترين الذين يبنون تشكيلة راقية أو متخصصة.",
     "families": [
       "Saffron",
       "Specialities"
     ],
-    "image": "/assets/images/atmosphere/division_saffron_speciality.webp"
+    "familiesAr": [
+      "الزعفران",
+      "المنتجات الخاصة"
+    ],
+    "image": "/assets/images/divisions/saffron-speciality.webp"
   },
   {
     "slug": "canned-processed-foods",
+    "ordinal": "04",
+    "mood": "pantry",
     "name": "Canned & Processed Foods",
-    "nameAr": "الأغذية المعلبة والمصنّعة",
+    "nameAr": "الأغذية المعلبة والمصنعة",
+    "intro": "This division brings together the shelf-stable part of the Mahoor Food range: canned vegetables and prepared dishes, pickles, tomato and pomegranate pastes, honey, jams, biscuits and canned fruit compotes. The products are made for retail shelves, catering and food-service buyers who need convenient items that keep on the shelf. Each line is presented with the flavour options documented in the company's own descriptions.",
+    "introAr": "تجمع هذه الفئة الجزء الثابت على الرف من تشكيلة ماهور فود: الخضار المعلبة والأطباق الجاهزة، والمخللات، ومعجون الطماطم والرمان، والعسل، والمربى، والبسكويت، والكمبوت المعلب. وتُصنع المنتجات لرفوف التجزئة وشركات الإعاش ومشتري خدمات الطعام الذين يحتاجون منتجات عملية تبقى على الرف. ويُعرض كل خط بخيارات النكهات الموثقة في أوصاف الشركة نفسها.",
     "families": [
       "Canned & Preserved"
     ],
-    "image": "/assets/images/atmosphere/division_canned_processed_foods.webp"
+    "familiesAr": [
+      "المعلّبات والمحفوظات"
+    ],
+    "image": "/assets/images/divisions/canned-processed-foods.webp"
   },
   {
     "slug": "juices-nectars",
+    "ordinal": "05",
+    "mood": "orchard",
     "name": "Juices & Nectars",
-    "nameAr": "العصائر والرحيق",
+    "nameAr": "العصائر والنكتارات",
+    "intro": "The juices and nectars division covers fruit drinks in two families: juices, pressed from the fruit, and nectars, the lighter drinks made with fruit pulp and water. Flavours range from apple, orange, mango and pineapple to cherry, raspberry, strawberry, kiwi, watermelon, grape and lemon, plus a mojito-style blend. The range is supplied for retail, cafés and food service.",
+    "introAr": "تغطي فئة العصائر والنكتارات مشروبات الفاكهة في عائلتين: العصائر المعصورة من الفاكهة، والنكتارات وهي المشروبات الأخف المصنوعة من لب الفاكهة والماء. وتتنوع النكهات بين التفاح والبرتقال والمانجو والأناناس والكرز والتوت الأحمر والفراولة والكيوي والبطيخ والعنب والليمون، إضافة إلى خلطة على طريقة الموهيتو. وتُورَّد التشكيلة للتجزئة والمقاهي وخدمات الطعام.",
     "families": [
       "Juices & Nectars"
     ],
-    "image": "/assets/images/atmosphere/division_juices_nectars.webp"
+    "familiesAr": [
+      "العصائر والرحيق"
+    ],
+    "image": "/assets/images/divisions/juices-nectars.webp"
+  }
+];
+
+export const PRODUCTS = [
+  {
+    "slug": "beluga",
+    "divisionSlug": "fisheries-caviar",
+    "family": "Frozen Fish",
+    "familyAr": "الأسماك المجمّدة",
+    "name": {
+      "en": "Beluga",
+      "ar": "سمك البلوغا (الحفش)"
+    },
+    "tagline": {
+      "en": "Rich farmed sturgeon for the grill",
+      "ar": "حفش مستزرع غني للشواء"
+    },
+    "intro": {
+      "en": "Beluga is the large, fatty farmed sturgeon that Mahoor Food supplies as a whole frozen fish. It is raised in the Caspian Sea area of northern Iran and is valued by buyers for its rich flesh and its suitability for grilling. Orders can be taken as whole fish or as a ready-to-cook fish.",
+      "ar": "بلوغا هو سمك الحفش الكبير الغني بالدهن الذي تورده ماهور فود سمكةً كاملة مجمدة. يُستزرع في منطقة بحر قزوين شمال إيران، ويُقدَّر لدى المشترين للحمه الغني وملاءمته للشواء. ويمكن طلبه سمكة كاملة أو سمكة مهيأة للطهي."
+    },
+    "overview": {
+      "en": "Beluga belongs to the sturgeon family and is farmed in the north of Iran, where the fish grows large and develops a rich, fatty flesh. Mahoor Food supplies it frozen, either whole or gutted and trimmed as a ready-to-cook fish without head and tail. Because the flesh is firm and full-flavoured, it holds up well to grilling, baking and traditional Iranian fish dishes. Labels can be supplied plain or printed to the buyer's own design, and the technical data sheet is available on request.",
+      "ar": "ينتمي البلوغا إلى عائلة الحفش، ويُستزرع في شمال إيران حيث يبلغ السمك حجماً كبيراً ويكتسب لحماً غنياً بالدهن. وتورده ماهور فود مجمداً، إما سمكة كاملة أو منظفة من الأحشاء ومنزوعة الرأس والذيل لتكون جاهزة للطهي. ولأن لحمه متماسك وغني بالنكهة، فإنه يتحمل الشواء والتحمير والأطباق الإيرانية التقليدية للأسماك. ويمكن توريد الملصقات بيضاء أو مطبوعة بتصميم المشتري، كما تتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Farmed sturgeon from northern Iran",
+        "Rich, fatty flesh that suits grilling",
+        "Supplied whole frozen or ready to cook",
+        "Gutted, without head and tail, in the ready-to-cook form",
+        "White label or custom label options"
+      ],
+      "ar": [
+        "حفش مستزرع من شمال إيران",
+        "لحم غني بالدهن يناسب الشواء",
+        "يُورَّد سمكة كاملة مجمدة أو مهيأة للطهي",
+        "منظف من الأحشاء وبدون رأس وذيل في الشكل المهيأ للطهي",
+        "خيارات الملصق الأبيض أو الملصق المخصص"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Whole frozen",
+        "Ready-to-cook: gutted, without head and tail"
+      ],
+      "ar": [
+        "سمكة كاملة مجمدة",
+        "مهيأة للطهي: منظفة من الأحشاء وبدون رأس وذيل"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Grilling and roasting for food service",
+        "Traditional fish dishes in catering",
+        "Private-label frozen fish ranges"
+      ],
+      "ar": [
+        "الشواء والتحمير في خدمات الطعام",
+        "الأطباق التقليدية للأسماك في الإعاش",
+        "تشكيلات الأسماك المجمدة بالعلامة الخاصة"
+      ]
+    },
+    "storage": {
+      "en": "Keep frozen until use and do not refreeze once thawed.",
+      "ar": "يُحفظ مجمداً حتى الاستخدام، ولا يُعاد تجميده بعد الذوبان."
+    },
+    "origin": {
+      "en": "Caspian Sea, northern Iran",
+      "ar": "بحر قزوين، شمال إيران"
+    },
+    "processing": {
+      "en": "Gutted and prepared ready-to-cook on request before freezing.",
+      "ar": "يُنظف من الأحشاء ويُهيأ للطهي عند الطلب قبل التجميد."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/beluga-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "salmon",
+    "divisionSlug": "fisheries-caviar",
+    "family": "Frozen Fish",
+    "familyAr": "الأسماك المجمّدة",
+    "name": {
+      "en": "Salmon",
+      "ar": "سمك السلمون"
+    },
+    "tagline": {
+      "en": "Cold-water farmed salmon, whole or ready to cook",
+      "ar": "سلمون مستزرع بمياه باردة، كامل أو مهيأ للطهي"
+    },
+    "intro": {
+      "en": "Mahoor Food salmon is farmed in Chaharmahal and Bakhtiari province at the Bame-Iran site, where the fish are raised in cold spring water. It is supplied frozen, either as a whole fish or cleaned and ready to cook, and it gives buyers a dependable option through the warm months.",
+      "ar": "يُستزرع سلمون ماهور فود في محافظة تشهارمحال وبختياري في موقع بام إيران، حيث تُربى الأسماك في مياه ينابيع باردة. ويُورَّد مجمداً، إما سمكة كاملة أو منظفة وجاهزة للطهي، ليمنح المشترين خياراً موثوقاً خلال الأشهر الحارة."
+    },
+    "overview": {
+      "en": "Our salmon comes from mountain farms in Chaharmahal and Bakhtiari, a province known in Iran for salmon raising because of its cool spring water. The fish is supplied frozen, either whole or as a ready-to-cook fish that has been gutted with or without head and tail. Its rich flavour and firm flesh suit grilling, oven baking and professional kitchen preparation, and it gives buyers a dependable option when fresh sea fish is scarce. White-label and custom label options are offered, and a technical data sheet is available on request.",
+      "ar": "يأتي السلمون من مزارع جبلية في تشهارمحال وبختياري، وهي محافظة تُعرف في إيران بتربية السلمون بفضل مياه ينابيعها الباردة. ويُورَّد السمك مجمداً، إما كاملاً أو مهيأً للطهي بعد تنظيفه من الأحشاء مع الرأس والذيل أو بدونهما. ولحمه الغني المتماسك يناسب الشواء والتحمير في الفرن والتحضير في المطابخ المهنية، كما يمنح المشترين خياراً موثوقاً عند نقص أسماك البحر الطازجة. وتُتاح خيارات الملصق الأبيض أو المخصص، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Farmed at the Bame-Iran site, Chaharmahal and Bakhtiari",
+        "Raised in cold mountain spring water",
+        "Rich flavour and firm flesh",
+        "Whole frozen or ready-to-cook, gutted with or without head and tail",
+        "White label or custom label options"
+      ],
+      "ar": [
+        "مستزرع في موقع بام إيران بمحافظة تشهارمحال وبختياري",
+        "يُربى في مياه ينابيع جبلية باردة",
+        "نكهة غنية ولحم متماسك",
+        "كامل مجمد أو مهيأ للطهي، منظف من الأحشاء مع الرأس والذيل أو بدونهما",
+        "خيارات الملصق الأبيض أو المخصص"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Whole frozen",
+        "Ready-to-cook: gutted, with or without head and tail"
+      ],
+      "ar": [
+        "سمكة كاملة مجمدة",
+        "مهيأة للطهي: منظفة من الأحشاء مع الرأس والذيل أو بدونهما"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Retail frozen fish cabinets",
+        "Hotel and restaurant kitchens",
+        "Private-label seafood programmes"
+      ],
+      "ar": [
+        "رفوف الأسماك المجمدة في التجزئة",
+        "مطابخ الفنادق والمطاعم",
+        "برامج المأكولات البحرية بالعلامة الخاصة"
+      ]
+    },
+    "storage": {
+      "en": "Keep frozen until use and do not refreeze once thawed.",
+      "ar": "يُحفظ مجمداً حتى الاستخدام، ولا يُعاد تجميده بعد الذوبان."
+    },
+    "origin": {
+      "en": "Bame-Iran, Chaharmahal and Bakhtiari, Iran",
+      "ar": "بام إيران، تشهارمحال وبختياري، إيران"
+    },
+    "processing": {
+      "en": "Gutted and prepared ready-to-cook on request before freezing.",
+      "ar": "يُنظف من الأحشاء ويُهيأ للطهي عند الطلب قبل التجميد."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/salmon-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "seabass",
+    "divisionSlug": "fisheries-caviar",
+    "family": "Frozen Fish",
+    "familyAr": "الأسماك المجمّدة",
+    "name": {
+      "en": "Seabass",
+      "ar": "القاروص (السيباس)"
+    },
+    "tagline": {
+      "en": "Boneless farmed seabass with a delicate taste",
+      "ar": "قاروص مستزرع منزوع العظم بطعم لطيف"
+    },
+    "intro": {
+      "en": "Seabass from Mahoor Food is a farmed fish raised in the waters of the Persian Gulf and supplied boneless, with a clean aroma and a delicate flavour. Buyers can order it as a whole frozen fish or as a ready-to-cook fish that has been gutted, with or without head and tail.",
+      "ar": "قاروص ماهور فود سمك مستزرع يُربى في مياه الخليج العربي ويُورَّد منزوع العظم، برائحة نقية ونكهة لطيفة. ويمكن للمشترين طلبه سمكة كاملة مجمدة أو سمكة مهيأة للطهي منظفة من الأحشاء، مع الرأس والذيل أو بدونهما."
+    },
+    "overview": {
+      "en": "Seabass is a white fish with firm, boneless flesh and a mild aroma, qualities that make it a favourite in restaurant kitchens and a simple option for home cooking. Mahoor Food sources it from farms in the Persian Gulf and supplies it frozen, either whole or gutted and ready to cook with or without head and tail. It performs well grilled, baked or steamed with herbs. White label and custom label packaging are offered, and specifications are provided in a technical data sheet on request.",
+      "ar": "القاروص سمك أبيض اللحم متماسك ومنزوع العظم برائحة لطيفة، وهي صفات تجعله محبوباً في مطابخ المطاعم وخياراً سهلاً في المنزل. وتورده ماهور فود من مزارع في الخليج العربي مجمداً، إما كاملاً أو منظفاً من الأحشاء وجاهزاً للطهي مع الرأس والذيل أو بدونهما. ويناسب الشواء أو التحمير أو الطهي بالبخار مع الأعشاب. وتُتاح خيارات الملصق الأبيض أو المخصص، وتُقدَّم المواصفات في بطاقة فنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Farmed in Persian Gulf waters",
+        "Boneless white flesh",
+        "Clean aroma and delicate flavour",
+        "Whole frozen or ready-to-cook, gutted with or without head and tail",
+        "White label or custom label options"
+      ],
+      "ar": [
+        "مستزرع في مياه الخليج العربي",
+        "لحم أبيض منزوع العظم",
+        "رائحة نقية ونكهة لطيفة",
+        "كامل مجمد أو مهيأ للطهي، منظف من الأحشاء مع الرأس والذيل أو بدونهما",
+        "خيارات الملصق الأبيض أو المخصص"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Whole frozen",
+        "Ready-to-cook: gutted, with or without head and tail"
+      ],
+      "ar": [
+        "سمكة كاملة مجمدة",
+        "مهيأة للطهي: منظفة من الأحشاء مع الرأس والذيل أو بدونهما"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Restaurant and hotel menus",
+        "Retail frozen fish cabinets",
+        "Catering and banqueting"
+      ],
+      "ar": [
+        "قوائم المطاعم والفنادق",
+        "رفوف الأسماك المجمدة في التجزئة",
+        "الإعاش والولائم"
+      ]
+    },
+    "storage": {
+      "en": "Keep frozen until use and do not refreeze once thawed.",
+      "ar": "يُحفظ مجمداً حتى الاستخدام، ولا يُعاد تجميده بعد الذوبان."
+    },
+    "origin": {
+      "en": "Persian Gulf",
+      "ar": "الخليج العربي"
+    },
+    "processing": {
+      "en": "Gutted and prepared ready-to-cook on request before freezing.",
+      "ar": "يُنظف من الأحشاء ويُهيأ للطهي عند الطلب قبل التجميد."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/seabass-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "trout",
+    "divisionSlug": "fisheries-caviar",
+    "family": "Frozen Fish",
+    "familyAr": "الأسماك المجمّدة",
+    "name": {
+      "en": "Trout",
+      "ar": "سمك التروت (قزل آلا)"
+    },
+    "tagline": {
+      "en": "Spring-water trout from the Bame-Iran farms",
+      "ar": "تروت مياه الينابيع من مزارع بام إيران"
+    },
+    "intro": {
+      "en": "Trout from Mahoor Food is raised in Chaharmahal and Bakhtiari province at Bame-Iran, using spring water that gives the fish its clean flavour. It is offered frozen as a whole fish or as a ready-to-cook product, gutted with or without head and tail.",
+      "ar": "يُربى تروت ماهور فود في محافظة تشهارمحال وبختياري في موقع بام إيران، بمياه ينابيع تمنح السمكة نكهتها النقية. ويُعرض مجمداً كسمكة كاملة أو كمنتج مهيأ للطهي، منظفاً من الأحشاء مع الرأس والذيل أو بدونهما."
+    },
+    "overview": {
+      "en": "This trout is a freshwater fish grown at the Bame-Iran farms in Chaharmahal and Bakhtiari province, where cold spring water is used throughout the rearing period. Mahoor Food supplies it frozen in two presentations: whole, or gutted and trimmed for the pan with or without head and tail. The flesh is tender and mild, which makes the fish easy to sell to households and to chefs alike. White label and custom label options are available; the technical data sheet is supplied on request.",
+      "ar": "هذا التروت سمك مياه عذبة يُربى في مزارع بام إيران بمحافظة تشهارمحال وبختياري، حيث تُستخدم مياه الينابيع الباردة طوال فترة التربية. وتورده ماهور فود مجمداً في شكلين: سمكة كاملة، أو منظفة من الأحشاء ومهيأة للطهي مع الرأس والذيل أو بدونهما. ولحمه طري ولطيف، مما يسهل بيعه للأسر وللطهاة على حد سواء. وتتوفر خيارات الملصق الأبيض أو المخصص، وتُقدَّم البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Freshwater trout raised at the Bame-Iran farms",
+        "Spring-water rearing in Chaharmahal and Bakhtiari",
+        "Tender, mild flesh",
+        "Whole frozen or ready-to-cook, gutted",
+        "White label or custom label options"
+      ],
+      "ar": [
+        "تروت مياه عذبة يُربى في مزارع بام إيران",
+        "تربية بمياه الينابيع في تشهارمحال وبختياري",
+        "لحم طري ولطيف",
+        "كامل مجمد أو مهيأ للطهي بعد التنظيف",
+        "خيارات الملصق الأبيض أو المخصص"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Whole frozen",
+        "Ready-to-cook: gutted, with or without head and tail"
+      ],
+      "ar": [
+        "سمكة كاملة مجمدة",
+        "مهيأة للطهي: منظفة من الأحشاء مع الرأس والذيل أو بدونهما"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Retail frozen fish cabinets",
+        "Restaurant and catering menus",
+        "Private-label seafood programmes"
+      ],
+      "ar": [
+        "رفوف الأسماك المجمدة في التجزئة",
+        "قوائم المطاعم والإعاش",
+        "برامج المأكولات البحرية بالعلامة الخاصة"
+      ]
+    },
+    "storage": {
+      "en": "Keep frozen until use and do not refreeze once thawed.",
+      "ar": "يُحفظ مجمداً حتى الاستخدام، ولا يُعاد تجميده بعد الذوبان."
+    },
+    "origin": {
+      "en": "Bame-Iran, Chaharmahal and Bakhtiari, Iran",
+      "ar": "بام إيران، تشهارمحال وبختياري، إيران"
+    },
+    "processing": {
+      "en": "Gutted and prepared ready-to-cook on request before freezing.",
+      "ar": "يُنظف من الأحشاء ويُهيأ للطهي عند الطلب قبل التجميد."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/trout-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "vannamei-shrimp",
+    "divisionSlug": "fisheries-caviar",
+    "family": "Shrimp",
+    "familyAr": "الروبيان",
+    "name": {
+      "en": "Vannamei Shrimp",
+      "ar": "الروبيان الفانامي (الروبيان الأبيض)"
+    },
+    "tagline": {
+      "en": "Farmed white shrimp, cleaned, frozen, headless and tailless",
+      "ar": "روبيان أبيض مستزرع، منظف ومجمد بدون رأس وذيل"
+    },
+    "intro": {
+      "en": "Vannamei shrimp, known as the western white shrimp, is farmed in the Gamishan area of Golestan province in northern Iran. Mahoor Food supplies it frozen, cleaned and without head and tail, vacuum-packed to the customer's choice, for retail and food-service buyers who need a consistent farmed shrimp.",
+      "ar": "روبيان الفانامي، المعروف بالروبيان الأبيض الغربي، يُستزرع في منطقة غاميشان بمحافظة كلستان شمال إيران. وتورده ماهور فود مجمداً ومنظفاً وبدون رأس وذيل، ومعبأً بالتفريغ حسب اختيار العميل، لمشتري التجزئة وخدمات الطعام الذين يحتاجون روبياناً مستزرعاً بجودة ثابتة."
+    },
+    "overview": {
+      "en": "Vannamei, Litopenaeus vannamei, is the western white shrimp, a farmed species valued for its mild sweetness and its versatility in the kitchen. Mahoor Food works with farms in the Gamishan region of Golestan province, on Iran's northern coast, and supplies the shrimp frozen, cleaned and trimmed without head and tail. Packing is vacuum-sealed according to the buyer's requirement. The shrimp suits retail frozen cabinets, catering and further processing, and the technical data sheet with the full specification is available on request.",
+      "ar": "الفانامي، أو Litopenaeus vannamei، هو الروبيان الأبيض الغربي، وهو نوع مستزرع يُقدَّر لحلاوته اللطيفة وتعدده في المطبخ. وتتعامل ماهور فود مع مزارع في منطقة غاميشان بمحافظة كلستان على الساحل الشمالي لإيران، وتورّد الروبيان مجمداً ومنظفاً ومنزوع الرأس والذيل. ويُعبأ بالتفريغ وفق متطلبات المشتري. ويناسب الروبيان رفوف التجزئة المجمدة والإعاش والتصنيع الإضافي، وتتوفر البطاقة الفنية بالمواصفات الكاملة عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Litopenaeus vannamei, the western white shrimp",
+        "Farmed in the Gamishan region, Golestan province",
+        "Frozen, cleaned, without head and tail",
+        "Vacuum-packed to customer choice",
+        "Suited to retail, catering and further processing"
+      ],
+      "ar": [
+        "من نوع Litopenaeus vannamei، الروبيان الأبيض الغربي",
+        "مستزرع في منطقة غاميشان بمحافظة كلستان",
+        "مجمد ومنظف وبدون رأس وذيل",
+        "معبأ بالتفريغ حسب اختيار العميل",
+        "يناسب التجزئة والإعاش والتصنيع الإضافي"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Frozen, cleaned, without head and tail"
+      ],
+      "ar": [
+        "مجمد ومنظف وبدون رأس وذيل"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Retail frozen seafood cabinets",
+        "Hotel and restaurant kitchens",
+        "Further processing and ready-meal production"
+      ],
+      "ar": [
+        "رفوف المأكولات البحرية المجمدة في التجزئة",
+        "مطابخ الفنادق والمطاعم",
+        "التصنيع الإضافي وإنتاج الوجبات الجاهزة"
+      ]
+    },
+    "storage": {
+      "en": "Keep frozen until use and do not refreeze once thawed.",
+      "ar": "يُحفظ مجمداً حتى الاستخدام، ولا يُعاد تجميده بعد الذوبان."
+    },
+    "origin": {
+      "en": "Gamishan region, Golestan province, northern Iran",
+      "ar": "منطقة غاميشان، محافظة كلستان، شمال إيران"
+    },
+    "processing": {
+      "en": "Frozen, cleaned and trimmed without head and tail, then vacuum-packed according to customer choice.",
+      "ar": "يُجمَّد الروبيان بعد تنظيفه ومنزوع الرأس والذيل، ثم يُعبأ بالتفريغ حسب اختيار العميل."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/vannamei-shrimp-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "beluga-caviar-red-caviar",
+    "divisionSlug": "fisheries-caviar",
+    "family": "Caviar & Sturgeon",
+    "familyAr": "الكافيار والحفش",
+    "name": {
+      "en": "Beluga Caviar & Red Caviar",
+      "ar": "كافيار البلوغا والكافيار الأحمر"
+    },
+    "tagline": {
+      "en": "Two caviars for premium retail and hospitality",
+      "ar": "كافياران لتجزئة الضيافة الراقية"
+    },
+    "intro": {
+      "en": "This line brings together two caviars that Mahoor Food supplies to the trade: beluga caviar and red caviar. The red caviar is described as coming from salmon, while the beluga is the most prized of the sturgeon caviars. Both are offered for buyers building a premium seafood range.",
+      "ar": "تجمع هذه المجموعة نوعين من الكافيار توردهما ماهور فود إلى السوق: كافيار البلوغا والكافيار الأحمر. ويُوصف الكافيار الأحمر بأنه من سمك السلمون، أما كافيار البلوغا فهو الأكثر قيمة بين كافيار الحفش. ويُعرض النوعان على المشترين الذين يبنون تشكيلة بحرية راقية."
+    },
+    "overview": {
+      "en": "Beluga caviar is the most precious caviar in the world, known for its unique taste and eye-catching appearance, while red caviar offers a contrasting colour and character on the same shelf. Mahoor Food presents the two together as one supply line for delicatessens, hotels and distributors. The red caviar in this offer is described as sourced from raised salmon, and the beluga from sturgeon. Both are positioned for premium gifting and food-service use, and the detailed specification is available on request.",
+      "ar": "كافيار البلوغا هو أغلى أنواع الكافيار في العالم، ويُعرف بمذاقه الفريد ومظهره اللافت، أما الكافيار الأحمر فيقدم لوناً وطابعاً مختلفين على الرف نفسه. وتعرض ماهور فود النوعين معاً ضمن خط توريد واحد لدور الأطعمة الفاخرة والفنادق والموزعين. ويُوصف الكافيار الأحمر في هذا العرض بأنه من سمك السلمون المستزرع، والبلوغا من الحفش. وكلا النوعين موجهان للإهداء الراقي وخدمات الطعام، وتتوفر المواصفات التفصيلية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Beluga caviar, described as the most precious caviar",
+        "Red caviar described as sourced from raised salmon",
+        "Two caviars in one supply line",
+        "Positioned for gifting and food service"
+      ],
+      "ar": [
+        "كافيار البلوغا، ويُوصف بأنه أغلى أنواع الكافيار",
+        "كافيار أحمر يُوصف بأنه من سمك السلمون المستزرع",
+        "نوعان من الكافيار في خط توريد واحد",
+        "موجه للإهداء وخدمات الطعام"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Beluga caviar",
+        "Red caviar"
+      ],
+      "ar": [
+        "كافيار البلوغا",
+        "كافيار أحمر"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Delicatessen counters",
+        "Hotel and restaurant service",
+        "Premium gift assortments"
+      ],
+      "ar": [
+        "رفوف الأطعمة الفاخرة",
+        "خدمات الفنادق والمطاعم",
+        "علب الهدايا الراقية"
+      ]
+    },
+    "storage": {
+      "en": "Keep refrigerated, away from direct sunlight, and serve chilled.",
+      "ar": "يُحفظ مبرداً بعيداً عن أشعة الشمس المباشرة، ويُقدَّم مبرداً."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/beluga-caviar-red-caviar-01.png",
+      "/assets/images/products/beluga-caviar-red-caviar-02.png",
+      "/assets/images/products/beluga-caviar-red-caviar-03.jpeg",
+      "/assets/images/products/beluga-caviar-red-caviar-04.jpg"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "sturgeon-meat",
+    "divisionSlug": "fisheries-caviar",
+    "family": "Caviar & Sturgeon",
+    "familyAr": "الكافيار والحفش",
+    "name": {
+      "en": "Sturgeon Meat",
+      "ar": "لحم الحفش"
+    },
+    "tagline": {
+      "en": "Fresh meat from farmed sturgeon species",
+      "ar": "لحم طازج من أنواع الحفش المستزرعة"
+    },
+    "intro": {
+      "en": "Sturgeon meat is the second product of the sturgeon: fresh meat from farmed fish such as elephant fish and ozonbrun. Mahoor Food adds it to its caviar range for buyers who want to work with the whole fish, not only the roe.",
+      "ar": "لحم الحفش هو المنتج الثاني من سمك الحفش: لحم طازج من أسماك مستزرعة مثل سمك الفيل والأوزونبرون. وتضيفه ماهور فود إلى تشكيلة الكافيار لخدمة المشترين الذين يرغبون في التعامل مع السمكة كاملة لا مع البيض وحده."
+    },
+    "overview": {
+      "en": "Alongside its caviar, Mahoor Food offers fresh meat from farmed sturgeon, including elephant fish, ozonbrun and other farmed species. Sturgeon is a firm, meaty fish with a clean taste, and it is traditionally grilled, smoked or used in stews and rice dishes. The meat is supplied fresh and is aimed at restaurants, fishmongers and distributors who already handle sturgeon products. Because the range covers several species, buyers should confirm the species and cut they need; the technical data sheet is available on request.",
+      "ar": "إلى جانب الكافيار، تقدم ماهور فود لحماً طازجاً من الحفش المستزرع، بما في ذلك سمك الفيل والأوزونبرون وأنواع مستزرعة أخرى. والحفش سمك متماسك اللحم غني بالنكهة، ويُشوى تقليدياً أو يُدخَّن أو يُستخدم في اليخنات وأطباق الأرز. ويُورَّد اللحم طازجاً ويستهدف المطاعم ومحلات الأسماك والموزعين الذين يتعاملون أصلاً مع منتجات الحفش. ولأن التشكيلة تشمل عدة أنواع، فعلى المشتري تأكيد النوع والقطعة المطلوبين، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Fresh sturgeon meat",
+        "Includes elephant fish and ozonbrun among farmed species",
+        "Firm, meaty texture with a clean taste",
+        "Sold alongside the caviar range"
+      ],
+      "ar": [
+        "لحم حفش طازج",
+        "يشمل سمك الفيل والأوزونبرون من الأنواع المستزرعة",
+        "قوام متماسك غني بنكهة نقية",
+        "يُباع إلى جانب تشكيلة الكافيار"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Fresh meat from elephant fish",
+        "Fresh meat from ozonbrun",
+        "Other farmed sturgeon species"
+      ],
+      "ar": [
+        "لحم طازج من سمك الفيل",
+        "لحم طازج من الأوزونبرون",
+        "أنواع أخرى من الحفش المستزرع"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Restaurant and hotel kitchens",
+        "Fishmongers and specialty counters",
+        "Traditional grilling and smoking"
+      ],
+      "ar": [
+        "مطابخ المطاعم والفنادق",
+        "محلات الأسماك والأقسام المتخصصة",
+        "الشواء والتدخين التقليدي"
+      ]
+    },
+    "storage": {
+      "en": "Keep refrigerated, away from direct sunlight, and cook thoroughly before serving.",
+      "ar": "يُحفظ مبرداً بعيداً عن أشعة الشمس المباشرة، ويُطهى جيداً قبل التقديم."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/fisheries-caviar.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "caviar-tiger-sevruga",
+    "divisionSlug": "fisheries-caviar",
+    "family": "Caviar & Sturgeon",
+    "familyAr": "الكافيار والحفش",
+    "name": {
+      "en": "Caviar – Tiger (Sevruga)",
+      "ar": "كافيار التايغر (السيفروغا)"
+    },
+    "tagline": {
+      "en": "The popular caviar of the Caspian range",
+      "ar": "كافيار شائع من تشكيلة بحر قزوين"
+    },
+    "intro": {
+      "en": "Tiger caviar, known in the trade as sevruga, is one of the best-known caviars in the world market and sits below beluga in the Mahoor Food range. It is chosen by buyers who want a distinctive caviar for delicatessen counters and hospitality.",
+      "ar": "كافيار التايغر، المعروف في التجارة بالسيفروغا، من أشهر أنواع الكافيار في السوق العالمية، ويأتي في تشكيلة ماهور فود دون مرتبة كافيار البلوغا. ويختاره المشترون الباحثون عن كافيار مميز لرفوف الأطعمة الفاخرة وقطاع الضيافة."
+    },
+    "overview": {
+      "en": "Tiger caviar is the name Mahoor Food uses for sevruga-type caviar, a category that has long been popular with caviar lovers around the world. It carries a unique taste and a glossy, well-defined grain that looks attractive on a service plate. Within the range it is described as one of the most popular caviars in the world market, and it suits delicatessens, hotels, restaurants and gift packs. Packing format and specification details are confirmed with the buyer; the technical data sheet is available on request.",
+      "ar": "التايغر هو الاسم الذي تستخدمه ماهور فود لكافيار من نوع السيفروغا، وهي فئة طالما أحبها عشاق الكافيار حول العالم. ويتميز بمذاق فريد وحبوب لامعة واضحة الملامح تبدو جاذبة في أطباق التقديم. ويُوصف داخل التشكيلة بأنه من أكثر أنواع الكافيار شيوعاً في السوق العالمية، ويناسب الأطعمة الفاخرة والفنادق والمطاعم وعلب الهدايا. ويُتفق على شكل التعبئة وتفاصيل المواصفات مع المشتري، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Sevruga-type caviar, traded as tiger caviar",
+        "Described as one of the most popular caviars in the world market",
+        "Distinctive taste and glossy grain",
+        "Positioned below beluga in the range"
+      ],
+      "ar": [
+        "كافيار من نوع السيفروغا، يُتاجر به باسم كافيار التايغر",
+        "يُوصف بأنه من أكثر أنواع الكافيار شيوعاً في السوق العالمية",
+        "مذاق مميز وحبوب لامعة",
+        "يأتي دون كافيار البلوغا في التشكيلة"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Delicatessen counters",
+        "Hotel and restaurant service",
+        "Gift assortments"
+      ],
+      "ar": [
+        "رفوف الأطعمة الفاخرة",
+        "خدمات الفنادق والمطاعم",
+        "علب الهدايا"
+      ]
+    },
+    "storage": {
+      "en": "Keep refrigerated, away from direct sunlight, and serve chilled.",
+      "ar": "يُحفظ مبرداً بعيداً عن أشعة الشمس المباشرة، ويُقدَّم مبرداً."
+    },
+    "origin": {
+      "en": "Caspian Sea, northern Iran",
+      "ar": "بحر قزوين، شمال إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/fisheries-caviar.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "caviar-siberian",
+    "divisionSlug": "fisheries-caviar",
+    "family": "Caviar & Sturgeon",
+    "familyAr": "الكافيار والحفش",
+    "name": {
+      "en": "Caviar – Siberian",
+      "ar": "كافيار سيبيريا"
+    },
+    "tagline": {
+      "en": "Mild-flavoured caviar with a clear appearance",
+      "ar": "كافيار بنكهة لطيفة ومظهر صافٍ"
+    },
+    "intro": {
+      "en": "Siberian caviar is the mildest member of the Mahoor Food caviar range, with a clear appearance and a gentle taste. The catalogue presents it as an ideal entry point for buyers and consumers who want to experience the authentic taste of caviar.",
+      "ar": "كافيار سيبيريا هو ألطف أنواع الكافيار في تشكيلة ماهور فود، بمظهر صافٍ وطعم رقيق. ويقدمه الكتالوج خياراً مثالياً للمشترين والمستهلكين الذين يرغبون في تجربة المذاق الأصيل للكافيار."
+    },
+    "overview": {
+      "en": "Siberian caviar is chosen for its mild taste and clear appearance, two qualities that make it easy to introduce to customers who are new to caviar. It is one of the caviars in the Mahoor Food fisheries range, alongside beluga, sevruga, ozonbrun and tiger. The caviar is supplied for retail, hospitality and gifting, and buyers can discuss the presentation and packing they need. Detailed specifications are available in the technical data sheet on request.",
+      "ar": "يُختار كافيار سيبيريا لمذاقه اللطيف ومظهره الصافي، وهما صفتان تسهّلان تقديمه للعملاء الجدد في عالم الكافيار. وهو أحد أنواع الكافيار في تشكيلة ماهور فود، إلى جانب البلوغا والسيفروغا والأوزونبرون والتايغر. ويُورَّد الكافيار للتجزئة والضيافة والإهداء، ويمكن للمشترين مناقشة شكل التقديم والتعبئة التي يحتاجونها. وتتوفر المواصفات التفصيلية في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Mild taste and clear appearance",
+        "Part of the Mahoor Food caviar range",
+        "Suited to customers new to caviar",
+        "Supplied for retail, hospitality and gifting"
+      ],
+      "ar": [
+        "مذاق لطيف ومظهر صافٍ",
+        "أحد أنواع الكافيار في تشكيلة ماهور فود",
+        "يناسب العملاء الجدد في عالم الكافيار",
+        "يُورَّد للتجزئة والضيافة والإهداء"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail delicatessen counters",
+        "Hotel and restaurant service",
+        "Gift assortments"
+      ],
+      "ar": [
+        "رفوف التجزئة للأطعمة الفاخرة",
+        "خدمات الفنادق والمطاعم",
+        "علب الهدايا"
+      ]
+    },
+    "storage": {
+      "en": "Keep refrigerated, away from direct sunlight, and serve chilled.",
+      "ar": "يُحفظ مبرداً بعيداً عن أشعة الشمس المباشرة، ويُقدَّم مبرداً."
+    },
+    "origin": {
+      "en": "Caspian Sea, northern Iran",
+      "ar": "بحر قزوين، شمال إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/fisheries-caviar.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "caviar-ozonbrun",
+    "divisionSlug": "fisheries-caviar",
+    "family": "Caviar & Sturgeon",
+    "familyAr": "الكافيار والحفش",
+    "name": {
+      "en": "Caviar – Ozonbrun",
+      "ar": "كافيار أوزونبرون"
+    },
+    "tagline": {
+      "en": "Farmed sturgeon caviar of the Ozonbrun type",
+      "ar": "كافيار من الحفش المستزرع نوع أوزونبرون"
+    },
+    "intro": {
+      "en": "Ozonbrun caviar is listed by Mahoor Food among its caviar types and among the farmed sturgeon species the company works with. It gives distributors a further option between the well-known beluga and sevruga lines.",
+      "ar": "يُدرج كافيار أوزونبرون ضمن أنواع الكافيار التي تقدمها ماهور فود، وضمن أنواع الحفش المستزرعة التي تتعامل معها الشركة. ويمنح الموزعين خياراً إضافياً بين خطي البلوغا والسيفروغا المعروفين."
+    },
+    "overview": {
+      "en": "Ozonbrun is the Iranian name used for a type of farmed sturgeon, and its caviar appears in the Mahoor Food portfolio next to beluga, sevruga, tiger and Siberian. The catalogue names it both as a caviar and as a species used for sturgeon meat, so buyers can source caviar and meat of the same fish. It is offered for delicatessens, hotels and importers building a shelf of several caviar types. Specification and packing are confirmed per order; the technical data sheet is available on request.",
+      "ar": "أوزونبرون هو الاسم الإيراني لنوع من الحفش المستزرع، ويظهر كافياره في تشكيلة ماهور فود إلى جانب البلوغا والسيفروغا والتايغر وسيبيريا. ويذكره الكتالوج كافياراً ونوعاً يُستخدم للحوم الحفش في الوقت نفسه، فيمكن للمشتري الحصول على كافيار ولحم من السمكة نفسها. ويُعرض لدور الأطعمة الفاخرة والفنادق والمستوردين الذين يبنون رفاً يضم عدة أنواع من الكافيار. ويُتفق على المواصفات والتعبئة لكل طلب، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Ozonbrun, a farmed sturgeon type",
+        "Listed among the caviar types of the range",
+        "Also named as a source of sturgeon meat",
+        "Offered alongside beluga, sevruga, tiger and Siberian caviar"
+      ],
+      "ar": [
+        "أوزونبرون، نوع من الحفش المستزرع",
+        "مُدرج ضمن أنواع الكافيار في التشكيلة",
+        "يُذكر أيضاً مصدراً للحوم الحفش",
+        "يُعرض إلى جانب كافيار البلوغا والسيفروغا والتايغر وسيبيريا"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Delicatessen counters",
+        "Hotel and restaurant service",
+        "Importers building a multi-type caviar shelf"
+      ],
+      "ar": [
+        "رفوف الأطعمة الفاخرة",
+        "خدمات الفنادق والمطاعم",
+        "المستوردون الذين يبنون تشكيلة كافيار متعددة الأنواع"
+      ]
+    },
+    "storage": {
+      "en": "Keep refrigerated, away from direct sunlight, and serve chilled.",
+      "ar": "يُحفظ مبرداً بعيداً عن أشعة الشمس المباشرة، ويُقدَّم مبرداً."
+    },
+    "origin": {
+      "en": "Caspian Sea, northern Iran",
+      "ar": "بحر قزوين، شمال إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/fisheries-caviar.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "mamai-almonds",
+    "divisionSlug": "dried-fruits-nuts",
+    "family": "Nuts",
+    "familyAr": "المكسرات",
+    "name": {
+      "en": "Mamai Almonds",
+      "ar": "لوز الماماي"
+    },
+    "tagline": {
+      "en": "Rare Iranian almonds with sweet, golden kernels",
+      "ar": "لوز إيراني نادر بنواة حلوة ذهبية"
+    },
+    "intro": {
+      "en": "Maami almonds are a rare Iranian almond type grown in the Saman region of Chaharmahal and Bakhtiari. They are known for large kernels, a bright colour and a naturally sweet taste, and Mahoor Food supplies them for retail packs and for buyers of premium Iranian nuts.",
+      "ar": "لوز الماماي نوع نادر من اللوز الإيراني يُزرع في منطقة سامان بمحافظة تشهارمحال وبختياري. ويُعرف بنواه الكبيرة ولونه الزاهي وطعمه الحلو طبيعياً، وتورده ماهور فود لعبوات التجزئة ولمشتري المكسرات الإيرانية الفاخرة."
+    },
+    "overview": {
+      "en": "Maami is one of the almond types that make Iranian orchards distinctive. The kernels are large and bright, with a high proportion of kernel to skin and a naturally sweet taste that needs no roasting to shine. It grows in the Saman region of Chaharmahal and Bakhtiari, where the local climate shapes the nut. Mahoor Food supplies Maami almonds for retail packs, gifting and confectionery use. Packing formats and specifications are confirmed per order, and the technical data sheet is available on request.",
+      "ar": "الماماي أحد أنواع اللوز التي تميز البساتين الإيرانية. ونواه كبيرة وزاهية، ونسبة النواة إلى القشرة فيها مرتفعة، وطعمها حلو طبيعياً دون حاجة إلى التحميص. ويُزرع في منطقة سامان بمحافظة تشهارمحال وبختياري حيث يشكّل المناخ المحلي خصائص الثمرة. وتورّد ماهور فود لوز الماماي لعبوات التجزئة والإهداء وصناعة الحلويات. وتُؤكَّد أشكال التعبئة والمواصفات لكل طلب، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Rare Iranian almond type",
+        "Grown in the Saman region, Chaharmahal and Bakhtiari",
+        "Large, bright kernels",
+        "Naturally sweet taste",
+        "High proportion of kernel to skin"
+      ],
+      "ar": [
+        "نوع نادر من اللوز الإيراني",
+        "يُزرع في منطقة سامان بمحافظة تشهارمحال وبختياري",
+        "نوى كبيرة وزاهية",
+        "طعم حلو طبيعي",
+        "نسبة مرتفعة من النواة إلى القشرة"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail nut packs",
+        "Confectionery and pastry",
+        "Gift assortments"
+      ],
+      "ar": [
+        "عبوات المكسرات في التجزئة",
+        "الحلويات والمخبوزات",
+        "تشكيلات الهدايا"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Saman region, Chaharmahal and Bakhtiari, Iran",
+      "ar": "منطقة سامان، تشهارمحال وبختياري، إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/mamai-almonds-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "pistachio-akbari",
+    "divisionSlug": "dried-fruits-nuts",
+    "family": "Nuts",
+    "familyAr": "المكسرات",
+    "name": {
+      "en": "Pistachio – Akbari",
+      "ar": "الفستق الحلبي – أكبري"
+    },
+    "tagline": {
+      "en": "Long, almond-shaped kernels with an exceptional taste",
+      "ar": "نوى طويلة بشكل اللوز بمذاق استثنائي"
+    },
+    "intro": {
+      "en": "Akbari is one of the most popular pistachio varieties in the world, known for its exceptional taste and stylish appearance. The nuts are elongated and almond-shaped, easy to peel, and grown in Iran; Mahoor Food supplies them for retail and gifting.",
+      "ar": "أكبري من أشهر أصناف الفستق الحلبي في العالم، ويُعرف بمذاقه الاستثنائي ومظهره الأنيق. وحباته طويلة بشكل اللوز وسهلة التقشير، وتُزرع في إيران؛ وتورّدها ماهور فود للتجزئة والإهداء."
+    },
+    "overview": {
+      "en": "Akbari pistachios are the elongated, almond-shaped variety that many buyers associate with Iranian pistachios. The nut is easy to peel and the kernel is long and full, with the exceptional taste the variety is known for. Mahoor Food selects the nuts from Iranian gardens and packs them with a modern, hygienic process. They suit retail packs, hospitality bowls and gift boxes. Packing formats and specifications are confirmed per order, and the technical data sheet is available on request.",
+      "ar": "الفستق الأكبري هو الصنف الطويل بشكل اللوز الذي يربطه كثير من المشترين بالفستق الإيراني. وحبته سهلة التقشير ونواته طويلة ممتلئة، بمذاق استثنائي يُعرف به هذا الصنف. وتنتقي ماهور فود الحبات من البساتين الإيرانية وتعبئها بعملية حديثة وصحية. وهو يناسب عبوات التجزئة وأطباق الضيافة وعلب الهدايا. وتُؤكَّد أشكال التعبئة والمواصفات لكل طلب، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Elongated, almond-shaped kernels",
+        "Easy to peel",
+        "Grown in Iran",
+        "Described as one of the most popular nuts in the world"
+      ],
+      "ar": [
+        "نوى طويلة بشكل اللوز",
+        "سهل التقشير",
+        "مزروع في إيران",
+        "يُوصف بأنه من أكثر المكسرات شهرة في العالم"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail nut packs",
+        "Hospitality bowls",
+        "Gift boxes"
+      ],
+      "ar": [
+        "عبوات المكسرات في التجزئة",
+        "أطباق الضيافة",
+        "علب الهدايا"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Iran",
+      "ar": "إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/dried-fruits-nuts.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "pistachio-ahmad-aghaei",
+    "divisionSlug": "dried-fruits-nuts",
+    "family": "Nuts",
+    "familyAr": "المكسرات",
+    "name": {
+      "en": "Pistachio – Ahmad Aghaei",
+      "ar": "الفستق الحلبي – أحمد آقائي"
+    },
+    "tagline": {
+      "en": "The long pistachio, prized for its quality",
+      "ar": "الفستق الطويل المميز بجودته"
+    },
+    "intro": {
+      "en": "Ahmad Aghaei is known as the long pistachio and is described in the catalogue as one of the highest-quality pistachios produced in Persia. It has a pleasant sweetness and a hearty aroma, and it is supplied for retail, hospitality and gifting.",
+      "ar": "يُعرف أحمد آقائي بالفستق الطويل، ويُوصف في الكتالوج بأنه من أعلى أنواع الفستق جودةً في بلاد فارس. وله حلاوة محببة وعطر قوي، ويُورَّد للتجزئة والضيافة والإهداء."
+    },
+    "overview": {
+      "en": "Ahmad Aghaei is a long-kernel pistachio, a shape that gives it a distinctive look on the shelf and a satisfying bite. The catalogue describes it as one of the highest-quality pistachios produced in Persia, with a pleasant sweetness and a hearty aroma. Mahoor Food sources it from Iranian gardens and packs it with a modern, hygienic process for retail, hospitality and gift use. Packing formats and specifications are confirmed per order, and the technical data sheet is available on request.",
+      "ar": "أحمد آقائي فستق طويل النواة، وهذا الشكل يمنحه مظهراً مميزاً على الرف وقضمة ممتعة. ويصفه الكتالوج بأنه من أعلى أنواع الفستق جودةً في بلاد فارس، بحلاوة محببة وعطر قوي. وتجلبه ماهور فود من البساتين الإيرانية وتعبئه بعملية حديثة وصحية للتجزئة والضيافة والإهداء. وتُؤكَّد أشكال التعبئة والمواصفات لكل طلب، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Long pistachio variety",
+        "Described as one of the highest-quality pistachios produced in Persia",
+        "Pleasant sweetness and hearty aroma",
+        "Grown in Iran"
+      ],
+      "ar": [
+        "صنف الفستق الطويل",
+        "يُوصف بأنه من أعلى أنواع الفستق جودةً في بلاد فارس",
+        "حلاوة محببة وعطر قوي",
+        "مزروع في إيران"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail nut packs",
+        "Hospitality bowls",
+        "Gift assortments"
+      ],
+      "ar": [
+        "عبوات المكسرات في التجزئة",
+        "أطباق الضيافة",
+        "تشكيلات الهدايا"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Iran",
+      "ar": "إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/dried-fruits-nuts.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "pistachio-kole-kochi-kaleh-ghouchi",
+    "divisionSlug": "dried-fruits-nuts",
+    "family": "Nuts",
+    "familyAr": "المكسرات",
+    "name": {
+      "en": "Pistachio – Kole Kochi (Kaleh Ghouchi)",
+      "ar": "الفستق الحلبي – كله قوجي"
+    },
+    "tagline": {
+      "en": "Jumbo pistachios with a full kernel",
+      "ar": "فستق كبير الحجم بنواة ممتلئة"
+    },
+    "intro": {
+      "en": "Kole Kochi, also written Kaleh Ghouchi, is the jumbo type among Iranian pistachios, with a full kernel and a wonderful taste. Mahoor Food supplies it for buyers who want a large, impressive nut for retail and gifting.",
+      "ar": "كله قوجي هو النوع كبير الحجم بين أصناف الفستق الإيراني، بنواة ممتلئة ومذاق رائع. وتورّده ماهور فود للمشترين الذين يريدون حبة كبيرة لافتة للتجزئة والإهداء."
+    },
+    "overview": {
+      "en": "Kole Kochi is the jumbo-sized pistachio of the Iranian range, selected for a full kernel and a rich, wonderful taste. The larger nut makes it a natural choice for premium retail packs, hospitality bowls and gift assortments, where appearance matters as much as flavour. Mahoor Food sources it from Iranian gardens and packs it with a modern, hygienic process. Packing formats and specifications are confirmed per order, and the technical data sheet is available on request.",
+      "ar": "كله قوجي هو الفستق كبير الحجم في التشكيلة الإيرانية، ويُنتقى لنواته الممتلئة ومذاقه الغني الرائع. وحبته الأكبر تجعله خياراً طبيعياً لعبوات التجزئة الراقية وأطباق الضيافة وعلب الهدايا، حيث يهم المظهر بقدر ما تهم النكهة. وتجلبه ماهور فود من البساتين الإيرانية وتعبئه بعملية حديثة وصحية. وتُؤكَّد أشكال التعبئة والمواصفات لكل طلب، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Jumbo pistachio type",
+        "Full kernel",
+        "Wonderful taste",
+        "Grown in Iran"
+      ],
+      "ar": [
+        "صنف الفستق كبير الحجم",
+        "نواة ممتلئة",
+        "مذاق رائع",
+        "مزروع في إيران"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Premium retail packs",
+        "Hospitality bowls",
+        "Gift assortments"
+      ],
+      "ar": [
+        "عبوات التجزئة الراقية",
+        "أطباق الضيافة",
+        "تشكيلات الهدايا"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Iran",
+      "ar": "إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/dried-fruits-nuts.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "pistachio-fandoghi",
+    "divisionSlug": "dried-fruits-nuts",
+    "family": "Nuts",
+    "familyAr": "المكسرات",
+    "name": {
+      "en": "Pistachio – Fandoghi",
+      "ar": "الفستق الحلبي – فندقي"
+    },
+    "tagline": {
+      "en": "The round pistachio, a classic Iranian type",
+      "ar": "الفستق المستدير، صنف إيراني كلاسيكي"
+    },
+    "intro": {
+      "en": "Fandoghi is the round type of Iranian pistachio, the shape that gives it its name. It is one of the four varieties Mahoor Food offers, and it is supplied for retail packs, catering and buyers of classic Iranian pistachios.",
+      "ar": "فندقي هو النوع المستدير من الفستق الإيراني، وهو الشكل الذي منحه اسمه. وهو أحد الأصناف الأربعة التي تقدمها ماهور فود، ويُورَّد لعبوات التجزئة والإعاش ولمشتري الفستق الإيراني الكلاسيكي."
+    },
+    "overview": {
+      "en": "Fandoghi is the round pistachio, and its shape is what sets it apart from the long Akbari and Ahmad Aghaei types. The nut is compact and round, which suits everyday snacking and use in confectionery and desserts. Mahoor Food sources it from Iranian gardens and packs it with a modern, hygienic process. It is offered alongside the other three varieties in the range. Packing formats and specifications are confirmed per order, and the technical data sheet is available on request.",
+      "ar": "فندقي هو الفستق المستدير، وشكله هو ما يميزه عن النوعين الطويلين أكبري وأحمد آقائي. والحبة مدمجة ومستديرة، وتناسب الاستهلاك اليومي والاستخدام في الحلويات والمخبوزات. وتجلبه ماهور فود من البساتين الإيرانية وتعبئه بعملية حديثة وصحية. ويُعرض إلى جانب الأصناف الثلاثة الأخرى في التشكيلة. وتُؤكَّد أشكال التعبئة والمواصفات لكل طلب، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Round pistachio type",
+        "One of four Iranian varieties in the range",
+        "Compact, round kernel shape",
+        "Grown in Iran"
+      ],
+      "ar": [
+        "صنف الفستق المستدير",
+        "أحد أربعة أصناف إيرانية في التشكيلة",
+        "شكل نواة مستدير ومدمج",
+        "مزروع في إيران"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail nut packs",
+        "Confectionery and desserts",
+        "Catering supply"
+      ],
+      "ar": [
+        "عبوات المكسرات في التجزئة",
+        "الحلويات والمخبوزات",
+        "الإعاش"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Iran",
+      "ar": "إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/dried-fruits-nuts.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "estahban-dried-figs-black",
+    "divisionSlug": "dried-fruits-nuts",
+    "family": "Dried Fruits",
+    "familyAr": "الفواكه المجفّفة",
+    "name": {
+      "en": "Estahban Dried Figs – Black",
+      "ar": "تين استهبان المجفف – أسود"
+    },
+    "tagline": {
+      "en": "Dark Estahban figs, dried with care",
+      "ar": "تين استهبان الأسود، مجفف بعناية"
+    },
+    "intro": {
+      "en": "Estahban black figs are one of three dried fig types that Mahoor Food offers from the Estahban area. The figs are selected and dried in modern dryers under controlled conditions, and they are supplied for retail, catering and ingredient buyers.",
+      "ar": "تين استهبان الأسود أحد ثلاثة أنواع من التين المجفف تقدمها ماهور فود من منطقة استهبان. ويُنتقى التين ويُجفف في مجففات حديثة تحت ظروف مضبوطة، ويُورَّد للتجزئة والإعاش ومشتري المكونات."
+    },
+    "overview": {
+      "en": "Estahban black figs are the dark member of the Estahban trio, and like the other two they come from Iranian fig gardens and are dried with care. After selection the figs pass through modern dryers that remove moisture under controlled conditions, which protects their colour and keeps them ready for storage and shipping. Dried figs are a naturally sweet snack, and they are used in baking, confectionery and cheese boards. Mahoor Food supplies them for retail and food service; packing and specifications are confirmed in the technical data sheet on request.",
+      "ar": "تين استهبان الأسود هو النوع الداكن في ثلاثية استهبان، وكالنوعين الآخرين يأتي من بساتين التين الإيرانية ويُجفف بعناية. وبعد الانتقاء يمر التين في مجففات حديثة تزيل الرطوبة تحت ظروف مضبوطة، مما يحافظ على لونه ويُبقيه جاهزاً للتخزين والشحن. والتين المجفف وجبة خفيفة حلوة طبيعياً، ويُستخدم في المخبوزات والحلويات وأطباق الأجبان. وتورّده ماهور فود للتجزئة وخدمات الطعام، وتُؤكَّد التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Dark-coloured Estahban fig type",
+        "Dried in modern dryers under controlled conditions",
+        "Naturally sweet dried fruit",
+        "Part of a three-variety Estahban range"
+      ],
+      "ar": [
+        "نوع داكن من تين استهبان",
+        "مجفف في مجففات حديثة تحت ظروف مضبوطة",
+        "فاكهة مجففة حلوة طبيعياً",
+        "جزء من تشكيلة استهبان بثلاثة أنواع"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail dried fruit packs",
+        "Baking and confectionery",
+        "Cheese boards and catering"
+      ],
+      "ar": [
+        "عبوات الفواكه المجففة في التجزئة",
+        "المخبوزات والحلويات",
+        "أطباق الأجبان والإعاش"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Estahban, Iran",
+      "ar": "استهبان، إيران"
+    },
+    "processing": {
+      "en": "Selected, then dried in modern dryers under controlled conditions.",
+      "ar": "يُنتقى ثم يُجفف في مجففات حديثة تحت ظروف مضبوطة."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/dried-fruits-nuts.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "estahban-dried-figs-three-season-yellow",
+    "divisionSlug": "dried-fruits-nuts",
+    "family": "Dried Fruits",
+    "familyAr": "الفواكه المجفّفة",
+    "name": {
+      "en": "Estahban Dried Figs – Three-season Yellow",
+      "ar": "تين استهبان المجفف – أصفر ثلاثي الفصول"
+    },
+    "tagline": {
+      "en": "Yellow three-season figs from Estahban",
+      "ar": "تين أصفر ثلاثي الفصول من استهبان"
+    },
+    "intro": {
+      "en": "Three-season yellow figs are a second type of Estahban dried fig in the Mahoor Food range. The figs are carefully selected and dried in modern dryers, and they give buyers a lighter-coloured option alongside the black and pear types.",
+      "ar": "التين الأصفر ثلاثي الفصول نوع ثانٍ من التين المجفف في استهبان ضمن تشكيلة ماهور فود. ويُنتقى التين بعناية ويُجفف في مجففات حديثة، ليمنح المشترين خياراً أفتح لوناً إلى جانب النوعين الأسود والكمثري."
+    },
+    "overview": {
+      "en": "The three-season yellow fig is the lighter-coloured member of the Estahban range, offered by Mahoor Food next to the black and pear types. Each Estahban type has its own taste and texture, so this one gives buyers a distinct choice rather than a copy of the black fig. The figs are selected and then dried in modern dryers under controlled conditions to stabilise them for storage and transport. They are supplied for retail packs, catering and baking use. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "التين الأصفر ثلاثي الفصول هو النوع الأفتح لوناً في تشكيلة استهبان التي تعرضها ماهور فود إلى جانب النوعين الأسود والكمثري. ولكل نوع من أنواع استهبان طعمه وقوامه الخاص، فهذا النوع يمنح المشتري خياراً متميزاً لا نسخة من التين الأسود. ويُنتقى التين ثم يُجفف في مجففات حديثة تحت ظروف مضبوطة لتثبيته للتخزين والنقل. ويُورَّد لعبوات التجزئة والإعاش والمخبوزات. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Yellow fig type from Estahban",
+        "Lighter-coloured member of the range",
+        "Dried in modern dryers under controlled conditions",
+        "Own taste and texture, distinct from the other types"
+      ],
+      "ar": [
+        "نوع أصفر من تين استهبان",
+        "النوع الأفتح لوناً في التشكيلة",
+        "مجفف في مجففات حديثة تحت ظروف مضبوطة",
+        "طعم وقوام خاص يختلف عن الأنواع الأخرى"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail dried fruit packs",
+        "Catering and hospitality",
+        "Baking and confectionery"
+      ],
+      "ar": [
+        "عبوات الفواكه المجففة في التجزئة",
+        "الإعاش والضيافة",
+        "المخبوزات والحلويات"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Estahban, Iran",
+      "ar": "استهبان، إيران"
+    },
+    "processing": {
+      "en": "Selected, then dried in modern dryers under controlled conditions.",
+      "ar": "يُنتقى ثم يُجفف في مجففات حديثة تحت ظروف مضبوطة."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/dried-fruits-nuts.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "estahban-dried-figs-pear",
+    "divisionSlug": "dried-fruits-nuts",
+    "family": "Dried Fruits",
+    "familyAr": "الفواكه المجفّفة",
+    "name": {
+      "en": "Estahban Dried Figs – Pear",
+      "ar": "تين استهبان المجفف – كمثري"
+    },
+    "tagline": {
+      "en": "Pear figs from the Estahban gardens",
+      "ar": "تين كمثري من بساتين استهبان"
+    },
+    "intro": {
+      "en": "Pear figs are the third Estahban type in the Mahoor Food range, named for their pear-like form. Like the black and three-season yellow types, they are selected and dried in modern dryers and supplied for retail and food-service use.",
+      "ar": "التين الكمثري هو النوع الثالث من تين استهبان في تشكيلة ماهور فود، وقد سُمي لشكله الشبيه بالكمثرى. وكالنوعين الأسود والأصفر ثلاثي الفصول، يُنتقى ويُجفف في مجففات حديثة ويُورَّد للتجزئة وخدمات الطعام."
+    },
+    "overview": {
+      "en": "Pear figs take their name from their pear-like form, and they complete the trio of Estahban dried figs that Mahoor Food supplies. Each type has its own character, and the pear fig adds a third option for buyers who want variety in a dried fig range. The fruit comes from Estahban, is selected and then dried in modern dryers under controlled conditions so that it stores and ships well. It is a naturally sweet snack and a useful ingredient for baking and cheese boards. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "أخذ التين الكمثري اسمه من شكله الشبيه بالكمثرى، وهو يكمل ثلاثية التين المجفف من استهبان التي توردها ماهور فود. ولكل نوع طابعه الخاص، ويضيف التين الكمثري خياراً ثالثاً لمن يريد تنويعاً في تشكيلة التين المجفف. وتأتي الثمرة من استهبان، وتُنتقى ثم تُجفف في مجففات حديثة تحت ظروف مضبوطة لتُخزَّن وتُشحن جيداً. وهو وجبة خفيفة حلوة طبيعياً ومكوّن مفيد للمخبوزات وأطباق الأجبان. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Pear-shaped fig type from Estahban",
+        "Completes a three-variety dried fig range",
+        "Dried in modern dryers under controlled conditions",
+        "Naturally sweet snack and baking ingredient"
+      ],
+      "ar": [
+        "نوع كمثري الشكل من تين استهبان",
+        "يُكمل تشكيلة التين المجفف بثلاثة أنواع",
+        "مجفف في مجففات حديثة تحت ظروف مضبوطة",
+        "وجبة خفيفة حلوة طبيعياً ومكوّن للمخبوزات"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail dried fruit packs",
+        "Baking and cheese boards",
+        "Catering and hospitality"
+      ],
+      "ar": [
+        "عبوات الفواكه المجففة في التجزئة",
+        "المخبوزات وأطباق الأجبان",
+        "الإعاش والضيافة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Estahban, Iran",
+      "ar": "استهبان، إيران"
+    },
+    "processing": {
+      "en": "Selected, then dried in modern dryers under controlled conditions.",
+      "ar": "يُنتقى ثم يُجفف في مجففات حديثة تحت ظروف مضبوطة."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/dried-fruits-nuts.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "dried-apricots",
+    "divisionSlug": "dried-fruits-nuts",
+    "family": "Dried Fruits",
+    "familyAr": "الفواكه المجفّفة",
+    "name": {
+      "en": "Dried Apricots",
+      "ar": "المشمش المجفف"
+    },
+    "tagline": {
+      "en": "Naturally sweet dried apricots, traditional and modern",
+      "ar": "مشمش مجفف حلو طبيعياً، تقليدي وحديث"
+    },
+    "intro": {
+      "en": "Mahoor Food dried apricots are made from Iranian apricots using both traditional and modern processing methods. They have a unique, natural taste, and they are supplied in different volumes to retail, bakery and ingredient buyers.",
+      "ar": "المشمش المجفف من ماهور فود مصنوع من مشمش إيراني بطرق معالجة تقليدية وحديثة معاً. وله طعم طبيعي فريد، ويُورَّد بكميات مختلفة لمشتري التجزئة والمخابز ومشتري المكونات."
+    },
+    "overview": {
+      "en": "Dried apricots are one of the most familiar dried fruits, valued for their balance of sweetness and acidity and for their soft, chewy texture. Mahoor Food produces them from Iranian apricots using traditional and modern processing methods side by side, and the fruit keeps a natural, distinctive taste. They are eaten as a snack, cooked into compotes and stews, and used by bakers and confectioners as a filling or topping. The apricots are supplied in different volumes to suit the buyer. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "المشمش المجفف من أكثر الفواكه المجففة شيوعاً، ويُقدَّر لتوازنه بين الحلاوة والحموضة ولقوامه الطري. وتنتجه ماهور فود من مشمش إيراني بطرق تقليدية وحديثة متجاورة، فتحتفظ الثمرة بطعمها الطبيعي المميز. ويُؤكل كوجبة خفيفة، ويُطهى في الكمبوت واليخنات، ويستخدمه الخبازون وصنّاع الحلويات حشوةً أو طبقةً علوية. ويُورَّد المشمش بكميات مختلفة تناسب المشتري. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from Iranian apricots",
+        "Traditional and modern processing methods",
+        "Unique, natural taste",
+        "Supplied in different volumes"
+      ],
+      "ar": [
+        "مصنوع من مشمش إيراني",
+        "طرق معالجة تقليدية وحديثة",
+        "طعم طبيعي فريد",
+        "يُورَّد بكميات مختلفة"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Snacking and retail packs",
+        "Bakery and confectionery fillings",
+        "Compotes and traditional dishes"
+      ],
+      "ar": [
+        "الاستهلاك المباشر وعبوات التجزئة",
+        "حشوات المخبوزات والحلويات",
+        "الكمبوت والأطباق التقليدية"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": "Processed by traditional and modern methods.",
+      "ar": "يُعالج بطرق تقليدية وحديثة."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/dried-fruits-nuts.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "freeze-dried-fruit-incl-dried-kiwi",
+    "divisionSlug": "dried-fruits-nuts",
+    "family": "Dried Fruits",
+    "familyAr": "الفواكه المجفّفة",
+    "name": {
+      "en": "Freeze-Dried Fruit (incl. dried kiwi)",
+      "ar": "فواكه مجففة بالتجميد (مع الكيوي المجفف)"
+    },
+    "tagline": {
+      "en": "Fruit dried by sublimation, structure kept intact",
+      "ar": "فاكهة مجففة بالتسامي مع الحفاظ على البنية"
+    },
+    "intro": {
+      "en": "Mahoor Food freeze-dried fruit is made with freeze-drying technology, in which the water in the fruit passes from solid to gas and the cellular structure is barely damaged. The range includes dried kiwi, and it is supplied for snacking, bakery and food-manufacturing use.",
+      "ar": "تُصنع الفواكه المجففة بالتجميد من ماهور فود بتقنية التجفيف بالتجميد، حيث يتحول الماء في الفاكهة من الحالة الصلبة إلى الغاز فتبقى البنية الخلوية سليمة تقريباً. وتشمل التشكيلة الكيوي المجفف، وتُورَّد للاستهلاك المباشر والمخابز والتصنيع الغذائي."
+    },
+    "overview": {
+      "en": "Freeze-drying removes water from fruit by sublimation, taking it from a solid state straight to a gas, so the cellular structure of the fruit is barely damaged. Mahoor Food uses this technology to produce a range of dried fruit that includes dried kiwi. The pieces keep their shape, colour and concentrated fruit flavour, which makes them useful as a snack, as a topping for desserts and cereals, and as an ingredient for bakers and food manufacturers. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "يزيل التجفيف بالتجميد الماء من الفاكهة عن طريق التسامي، أي تحويله من الحالة الصلبة إلى الغاز مباشرة، فتبقى البنية الخلوية للفاكهة سليمة تقريباً. وتستخدم ماهور فود هذه التقنية لإنتاج تشكيلة من الفواكه المجففة تشمل الكيوي المجفف. وتحتفظ القطع بشكلها ولونها ونكهة الفاكهة المركزة، مما يجعلها مفيدة كوجبة خفيفة وطبقة علوية للحلويات وحبوب الإفطار ومكوّناً للخبازين ومصنّعي الأغذية. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made by freeze-drying (sublimation)",
+        "Cellular structure of the fruit barely damaged",
+        "Includes dried kiwi",
+        "Concentrated fruit flavour and colour"
+      ],
+      "ar": [
+        "مصنوع بالتجفيف بالتجميد (التسامي)",
+        "البنية الخلوية للفاكهة سليمة تقريباً",
+        "يشمل الكيوي المجفف",
+        "نكهة ولون مركزان للفاكهة"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Freeze-dried fruit pieces",
+        "Dried kiwi"
+      ],
+      "ar": [
+        "قطع فواكه مجففة بالتجميد",
+        "كيوي مجفف"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Snacking and trail mixes",
+        "Dessert and cereal toppings",
+        "Bakery and food-manufacturing ingredient"
+      ],
+      "ar": [
+        "الاستهلاك المباشر وخلطات المكسرات",
+        "طبقات فوق الحلويات وحبوب الإفطار",
+        "مكوّن للمخابز والتصنيع الغذائي"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; reseal after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُعاد إغلاقه بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": "Freeze-drying: water is removed from the fruit by sublimation, from solid to gas.",
+      "ar": "التجفيف بالتجميد: يُزال الماء من الفاكهة بالتسامي من الحالة الصلبة إلى الغاز."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/dried-fruits-nuts.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "qain-saffron-super-negin",
+    "divisionSlug": "saffron-speciality",
+    "family": "Saffron",
+    "familyAr": "الزعفران",
+    "name": {
+      "en": "Qain Saffron – Super Negin",
+      "ar": "زعفران قائن – سوبر نيجين"
+    },
+    "tagline": {
+      "en": "Long, uniform stigmas; the top saffron grade",
+      "ar": "مياسم طويلة متجانسة؛ أعلى درجات الزعفران"
+    },
+    "intro": {
+      "en": "Super Negin is described in the Mahoor Food catalogue as the most expensive and best type of Qain saffron, with long, uniform stigmas and a higher crocin content. It is the top line for buyers who need a premium saffron for retail, gifting and fine food.",
+      "ar": "يُوصف سوبر نيجين في كتالوج ماهور فود بأنه أغلى أنواع زعفران قائن وأفضلها، بمياسم طويلة متجانسة ومحتوى أعلى من الكروسين. وهو الخط الأول للمشترين الذين يحتاجون زعفراناً راقياً للتجزئة والإهداء والأغذية الفاخرة."
+    },
+    "overview": {
+      "en": "Super Negin sits at the top of the Qain saffron range. The stigmas are long and uniform, and the catalogue describes the grade as carrying a higher crocin content than the other types, which is what gives saffron its colour and strength. Qain saffron is the result of centuries of Iranian farming experience, and each stigma is hand-picked and tested for purity and authenticity. Mahoor Food supplies it for premium retail, gifting and professional kitchens. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "يأتي سوبر نيجين في أعلى تشكيلة زعفران قائن. فمياسمه طويلة ومتجانسة، ويصف الكتالوج هذه الدرجة بأنها تحمل محتوى أعلى من الكروسين مقارنة بالأنواع الأخرى، وهو ما يمنح الزعفران لونه وقوته. وزعفران قائن نتيجة قرون من خبرة المزارعين الإيرانيين، وكل ميسم يُقطف يدوياً ويُختبر للتأكد من نقائه وأصالته. وتورّده ماهور فود لتجزئة المنتجات الراقية والإهداء والمطابخ المهنية. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Top grade in the Qain saffron range",
+        "Long, uniform stigmas",
+        "Described as having a higher crocin content",
+        "Hand-picked stigmas, tested for purity and authenticity"
+      ],
+      "ar": [
+        "أعلى درجة في تشكيلة زعفران قائن",
+        "مياسم طويلة ومتجانسة",
+        "يُوصف بمحتوى أعلى من الكروسين",
+        "مياسم مقطوفة يدوياً ومختبرة للنقاء والأصالة"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Premium retail and gift packs",
+        "Fine dining and pastry",
+        "Specialty food retail"
+      ],
+      "ar": [
+        "عبوات التجزئة الراقية والهدايا",
+        "المطاعم الفاخرة وصناعة الحلويات",
+        "متاجر الأغذية المتخصصة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight, in a sealed container.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، في وعاء محكم الإغلاق."
+    },
+    "origin": {
+      "en": "Qain, Iran",
+      "ar": "قائن، إيران"
+    },
+    "processing": {
+      "en": "Stigmas are hand-picked and subjected to quality tests for purity and authenticity.",
+      "ar": "تُقطف المياسم يدوياً وتخضع لاختبارات جودة للتأكد من النقاء والأصالة."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/saffron-speciality.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "qain-saffron-negin",
+    "divisionSlug": "saffron-speciality",
+    "family": "Saffron",
+    "familyAr": "الزعفران",
+    "name": {
+      "en": "Qain Saffron – Negin",
+      "ar": "زعفران قائن – نيجين"
+    },
+    "tagline": {
+      "en": "High-quality Qain saffron, second to Super Negin",
+      "ar": "زعفران قائن عالي الجودة، يلي سوبر نيجين"
+    },
+    "intro": {
+      "en": "Negin is described in the catalogue as a very high-quality saffron and the best type after Super Negin. It comes from Qain, where the stigmas are hand-picked and tested, and it is a strong choice for buyers who want a top-tier saffron.",
+      "ar": "يُوصف نيجين في الكتالوج بأنه زعفران عالي الجودة جداً وأفضل نوع بعد سوبر نيجين. ويأتي من قائن حيث تُقطف المياسم يدوياً وتُختبر، وهو خيار قوي لمن يريد زعفراناً من الطبقة الأولى."
+    },
+    "overview": {
+      "en": "Negin is the second line in the Qain saffron hierarchy, described by Mahoor Food as the best type after Super Negin. It carries the same hand-picked, tested character as the rest of the range, with clean stigmas and the deep colour that buyers look for in Iranian saffron. It suits retail packs, gift assortments and professional kitchens that want quality without moving to the top grade. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "نيجين هو الخط الثاني في ترتيب زعفران قائن، وتصفه ماهور فود بأنه أفضل نوع بعد سوبر نيجين. ويحمل الطابع نفسه من القطف اليدوي والاختبار كما في بقية التشكيلة، بمياسم نقية ولون عميق يبحث عنه المشترون في الزعفران الإيراني. ويناسب عبوات التجزئة وتشكيلات الهدايا والمطابخ المهنية التي تريد جودة عالية دون الانتقال إلى الدرجة الأولى. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Second grade after Super Negin",
+        "Described as very high quality",
+        "Hand-picked stigmas from Qain",
+        "Deep colour for retail and food service"
+      ],
+      "ar": [
+        "الدرجة الثانية بعد سوبر نيجين",
+        "يُوصف بأنه عالي الجودة جداً",
+        "مياسم مقطوفة يدوياً من قائن",
+        "لون عميق يناسب التجزئة وخدمات الطعام"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail packs and gift assortments",
+        "Restaurant and pastry kitchens",
+        "Specialty food retail"
+      ],
+      "ar": [
+        "عبوات التجزئة وتشكيلات الهدايا",
+        "مطابخ المطاعم والحلويات",
+        "متاجر الأغذية المتخصصة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight, in a sealed container.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، في وعاء محكم الإغلاق."
+    },
+    "origin": {
+      "en": "Qain, Iran",
+      "ar": "قائن، إيران"
+    },
+    "processing": {
+      "en": "Stigmas are hand-picked and subjected to quality tests for purity and authenticity.",
+      "ar": "تُقطف المياسم يدوياً وتخضع لاختبارات جودة للتأكد من النقاء والأصالة."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/saffron-speciality.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "qain-saffron-pushal",
+    "divisionSlug": "saffron-speciality",
+    "family": "Saffron",
+    "familyAr": "الزعفران",
+    "name": {
+      "en": "Qain Saffron – Pushal",
+      "ar": "زعفران قائن – بوشال"
+    },
+    "tagline": {
+      "en": "Stigma with its lower parts, quality after Negin",
+      "ar": "الميسم مع أجزائه السفلى، جودة تلي نيجين"
+    },
+    "intro": {
+      "en": "Pushal is the Qain saffron type in which the stigma is kept with its lower parts. The catalogue places its quality after Negin, and it is supplied for buyers who want the character of Qain saffron in a broader-use grade.",
+      "ar": "بوشال هو نوع زعفران قائن الذي يُحتفظ فيه بالميسم مع أجزائه السفلى. ويضع الكتالوج جودته بعد نيجين، ويُورَّد للمشترين الذين يريدون طابع زعفران قائن في درجة أوسع استخداماً."
+    },
+    "overview": {
+      "en": "Pushal saffron includes the stigma together with its lower parts, which gives it a different appearance and a fuller, more rustic character than the pure-stigma grades. The catalogue ranks its quality after Negin, making it a practical option for kitchens that use saffron in larger quantities, such as restaurants, caterers and food producers. Like all Qain saffron, the stigmas are hand-picked and checked for purity. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "يشمل زعفران بوشال الميسم مع أجزائه السفلى، مما يمنحه مظهراً مختلفاً وطابعاً أكثر امتلاءً وبساطة من الدرجات التي تتكون من الميسم وحده. ويصنّف الكتالوج جودته بعد نيجين، مما يجعله خياراً عملياً للمطابخ التي تستخدم الزعفران بكميات أكبر، مثل المطاعم وشركات الإعاش ومصنّعي الأغذية. وكسائر زعفران قائن، تُقطف المياسم يدوياً وتُفحص للنقاء. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Stigma combined with its lower parts",
+        "Quality ranked after Negin",
+        "Hand-picked Qain saffron",
+        "Suited to larger-volume kitchen use"
+      ],
+      "ar": [
+        "الميسم مع أجزائه السفلى",
+        "جودته مصنفة بعد نيجين",
+        "زعفران قائن مقطوف يدوياً",
+        "يناسب الاستخدام بكميات أكبر في المطابخ"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Restaurant and catering kitchens",
+        "Food manufacturing",
+        "Retail packs"
+      ],
+      "ar": [
+        "مطابخ المطاعم والإعاش",
+        "التصنيع الغذائي",
+        "عبوات التجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight, in a sealed container.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، في وعاء محكم الإغلاق."
+    },
+    "origin": {
+      "en": "Qain, Iran",
+      "ar": "قائن، إيران"
+    },
+    "processing": {
+      "en": "Stigmas are hand-picked and subjected to quality tests for purity and authenticity.",
+      "ar": "تُقطف المياسم يدوياً وتخضع لاختبارات جودة للتأكد من النقاء والأصالة."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/saffron-speciality.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "qain-saffron-bunch-dasteh",
+    "divisionSlug": "saffron-speciality",
+    "family": "Saffron",
+    "familyAr": "الزعفران",
+    "name": {
+      "en": "Qain Saffron – Bunch (Dasteh)",
+      "ar": "زعفران قائن – دسته (الحزمة)"
+    },
+    "tagline": {
+      "en": "Bunch saffron: stigma and cream together",
+      "ar": "زعفران الحزمة: الميسم والساق معاً"
+    },
+    "intro": {
+      "en": "Bunch saffron, or Dasteh, is the traditional Iranian form in which the stigma is kept together with the cream. The catalogue describes its irregular appearance, and it is supplied for buyers who want a traditional-style saffron.",
+      "ar": "زعفران الحزمة، أو دسته، هو الشكل الإيراني التقليدي الذي يُحفظ فيه الميسم مع الساق معاً. ويصف الكتالوج مظهره غير المنتظم، ويُورَّد للمشترين الذين يريدون زعفراناً على الطريقة التقليدية."
+    },
+    "overview": {
+      "en": "Bunch saffron, known as Dasteh, is a combination of the stigma and the cream, the pale part that joins the stigma to the flower. The catalogue describes it as having an irregular appearance, which is what buyers expect from this traditional presentation. It is used in households and in kitchens that follow classic Iranian recipes, and it can be ground or infused. It is one of four named Qain types in the range. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "زعفران الحزمة، المعروف بدسته، مزيج من الميسم والساق، وهي الجزء الفاتح الذي يصل الميسم بالزهرة. ويصفه الكتالوج بمظهر غير منتظم، وهذا ما يتوقعه المشترون من هذا الشكل التقليدي. ويُستخدم في البيوت وفي المطابخ التي تتبع الوصفات الإيرانية الكلاسيكية، ويمكن طحنه أو نقعه. وهو أحد أربعة أنواع مسمّاة من قائن في التشكيلة. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Combination of stigma and cream",
+        "Irregular appearance, as described in the catalogue",
+        "Traditional Iranian presentation",
+        "One of four named Qain saffron types"
+      ],
+      "ar": [
+        "مزيج من الميسم والساق",
+        "مظهر غير منتظم كما يصفه الكتالوج",
+        "شكل إيراني تقليدي",
+        "أحد أربعة أنواع مسمّاة من زعفران قائن"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Household and traditional cooking",
+        "Restaurants serving Iranian cuisine",
+        "Retail packs"
+      ],
+      "ar": [
+        "الطبخ المنزلي والتقليدي",
+        "المطاعم التي تقدم المطبخ الإيراني",
+        "عبوات التجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight, in a sealed container.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، في وعاء محكم الإغلاق."
+    },
+    "origin": {
+      "en": "Qain, Iran",
+      "ar": "قائن، إيران"
+    },
+    "processing": {
+      "en": "Stigmas are hand-picked and subjected to quality tests for purity and authenticity.",
+      "ar": "تُقطف المياسم يدوياً وتخضع لاختبارات جودة للتأكد من النقاء والأصالة."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/saffron-speciality.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "organic-saffron",
+    "divisionSlug": "saffron-speciality",
+    "family": "Saffron",
+    "familyAr": "الزعفران",
+    "name": {
+      "en": "Organic Saffron",
+      "ar": "زعفران عضوي"
+    },
+    "tagline": {
+      "en": "Saffron described as organic in the catalogue",
+      "ar": "زعفران يُوصف بأنه عضوي في الكتالوج"
+    },
+    "intro": {
+      "en": "Organic saffron appears in the Mahoor Food dried-fruit catalogue within the Qain saffron section, where it is described as organic. That organic description is the catalogue's own wording, and the certification behind it should be confirmed with the supplier.",
+      "ar": "يظهر الزعفران العضوي في كتالوج الفواكه المجففة لماهور فود ضمن قسم زعفران قائن، ويُوصف فيه بأنه عضوي. وهذا الوصف مأخوذ من نص الكتالوج نفسه، ويُستحسن تأكيد الشهادة التي يستند إليها مع المورّد."
+    },
+    "overview": {
+      "en": "This line is presented in the catalogue as organic saffron, alongside the Qain grades. The stigmas are hand-picked and tested for purity and authenticity, as with the rest of the Qain range. Because the catalogue states the organic description without naming a certifying body, the claim should be verified with the supplier before it is used on pack or in promotional material. The saffron is supplied for retail and specialty buyers. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "يُعرض هذا الخط في الكتالوج بوصفه زعفراناً عضوياً، إلى جانب درجات قائن. وتُقطف المياسم يدوياً وتُختبر للتأكد من النقاء والأصالة، كما في بقية تشكيلة قائن. ولأن الكتالوج يذكر الوصف العضوي دون تسمية جهة مانحة للشهادة، فينبغي التحقق من هذا الادعاء مع المورّد قبل استخدامه على العبوة أو في المواد الترويجية. ويُورَّد الزعفران لمشتري التجزئة والمنتجات المتخصصة. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Described as organic in the catalogue",
+        "Hand-picked stigmas",
+        "Tested for purity and authenticity",
+        "Presented within the Qain saffron section"
+      ],
+      "ar": [
+        "يُوصف بأنه عضوي في الكتالوج",
+        "مياسم مقطوفة يدوياً",
+        "مختبر للنقاء والأصالة",
+        "يُعرض ضمن قسم زعفران قائن"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail packs",
+        "Specialty and health food retail",
+        "Gift assortments"
+      ],
+      "ar": [
+        "عبوات التجزئة",
+        "متاجر الأغذية المتخصصة",
+        "تشكيلات الهدايا"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight, in a sealed container.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، في وعاء محكم الإغلاق."
+    },
+    "origin": {
+      "en": "Qain, Iran",
+      "ar": "قائن، إيران"
+    },
+    "processing": {
+      "en": "Hand-picked stigmas, tested for purity and authenticity.",
+      "ar": "مياسم مقطوفة يدوياً ومختبرة للنقاء والأصالة."
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/saffron-speciality.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "persian-gaz",
+    "divisionSlug": "saffron-speciality",
+    "family": "Specialities",
+    "familyAr": "المنتجات الخاصة",
+    "name": {
+      "en": "Persian Gaz",
+      "ar": "الغز الفارسي"
+    },
+    "tagline": {
+      "en": "Traditional Iranian nougat confection with gaz-angabin",
+      "ar": "حلوى إيرانية تقليدية بالغزانغبين"
+    },
+    "intro": {
+      "en": "Persian gaz is a traditional Iranian confection made with gaz-angabin, a natural plant gum from the Baladeh area of Chaharmahal and Bakhtiari. It is produced in flour-based and nougat-based forms with pistachio or almond, and it is made without industrial additives.",
+      "ar": "الغز الفارسي حلوى إيرانية تقليدية تُصنع بالغزانغبين، وهو صمغ نباتي طبيعي من منطقة بلده بمحافظة تشهارمحال وبختياري. ويُنتج في شكلين: قائم على الطحين وقائم على النوغا، مع الفستق أو اللوز، ويُصنع دون إضافات صناعية."
+    },
+    "overview": {
+      "en": "Gaz is one of Iran's best-known traditional sweets, and its value comes from two things: how much gaz-angabin it contains and the quality of the nuts inside. The gaz-angabin plant grows naturally in the mountains of the Baladeh area in spring. Mahoor Food offers the confection in a flour-based and a nougat-based style, with pistachio or almond. It is made without industrial additives and suits gift boxes, confectionery counters and specialty retail. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "الغز من أشهر الحلويات الإيرانية التقليدية، وقيمته تعتمد على أمرين: كمية الغزانغبين فيه وجودة المكسرات داخله. وينمو نبات الغزانغبين طبيعياً في جبال منطقة بلده في فصل الربيع. وتقدم ماهور فود هذه الحلوى بالشكل القائم على الطحين أو القائم على النوغا، مع الفستق أو اللوز. وتُصنع دون إضافات صناعية، وتناسب علب الهدايا ورفوف الحلويات والتجزئة المتخصصة. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Traditional Iranian confection",
+        "Made with gaz-angabin, a natural plant gum",
+        "Flour-based and nougat-based styles",
+        "Pistachio or almond",
+        "No industrial additives"
+      ],
+      "ar": [
+        "حلوى إيرانية تقليدية",
+        "تُصنع بالغزانغبين، وهو صمغ نباتي طبيعي",
+        "شكلان: قائم على الطحين وقائم على النوغا",
+        "بالفستق أو اللوز",
+        "بلا إضافات صناعية"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Flour-based",
+        "Nougat-based",
+        "Pistachio",
+        "Almond"
+      ],
+      "ar": [
+        "قائم على الطحين",
+        "قائم على النوغا",
+        "بالفستق",
+        "باللوز"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Gift boxes and confectionery counters",
+        "Specialty and traditional food retail",
+        "Tea and coffee service"
+      ],
+      "ar": [
+        "علب الهدايا ورفوف الحلويات",
+        "متاجر الأغذية المتخصصة والتقليدية",
+        "خدمات الشاي والقهوة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Baladeh area, Chaharmahal and Bakhtiari, Iran",
+      "ar": "منطقة بلده، تشهارمحال وبختياري، إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/persian-gaz-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "barberry-puffy-pofaki",
+    "divisionSlug": "saffron-speciality",
+    "family": "Specialities",
+    "familyAr": "المنتجات الخاصة",
+    "name": {
+      "en": "Barberry – Puffy (Pofaki)",
+      "ar": "الزرشك البري – بفكي (منتفخ)"
+    },
+    "tagline": {
+      "en": "Light-coloured, puffy Iranian barberry",
+      "ar": "زرشك إيراني فاتح اللون منتفخ"
+    },
+    "intro": {
+      "en": "Puffy barberry, known in Iran as Pofaki, is the light-coloured, puffy type of Iranian barberry. Mahoor Food supplies Iranian barberry packed for food use, and this type is chosen by buyers who want the softer, paler look in their packs.",
+      "ar": "الزرشك المنتفخ، المعروف في إيران ببفكي، هو النوع الفاتح اللون المنتفخ من الزرشك البري الإيراني. وتورّد ماهور فود الزرشك البري الإيراني معبأً للاستخدام الغذائي، ويختار المشترون هذا النوع لمظهره الأنعم والأفتح."
+    },
+    "overview": {
+      "en": "Barberry is the red gem of Iranian cooking, giving rice dishes their colour and a bright sour note. The puffy type, Pofaki, is named for its light colour and its puffy appearance, and it is the softer of the two barberry types in the range. It is used in rice dishes such as zereshk polo, in sauces, in salads and in baking. Mahoor Food supplies Iranian barberry for retail packs and for food-service and ingredient buyers. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "الزرشك البري جوهرة حمراء في المطبخ الإيراني، يمنح أطباق الأرز لونها ولمسة حامضة زاهية. ويُعرف النوع المنتفخ، بفكي، بلونه الفاتح ومظهره المنتفخ، وهو الأنعم بين نوعي الزرشك في التشكيلة. ويُستخدم في أطباق الأرز مثل الزرشك بولو، وفي الصلصات والسلطات والمخبوزات. وتورّد ماهور فود الزرشك البري الإيراني لعبوات التجزئة ولمشتري خدمات الطعام والمكونات. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Light colour and puffy appearance",
+        "Known in Iran as Pofaki",
+        "One of two barberry types in the range",
+        "Bright sour note for rice dishes"
+      ],
+      "ar": [
+        "لون فاتح ومظهر منتفخ",
+        "يُعرف في إيران ببفكي",
+        "أحد نوعي الزرشك في التشكيلة",
+        "لمسة حامضة زاهية لأطباق الأرز"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Rice dishes such as zereshk polo",
+        "Sauces, salads and dressings",
+        "Retail packs and ingredient supply"
+      ],
+      "ar": [
+        "أطباق الأرز مثل الزرشك بولو",
+        "الصلصات والسلطات والتتبيلات",
+        "عبوات التجزئة وتوريد المكونات"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Iran",
+      "ar": "إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/saffron-speciality.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "barberry-shiny-red-anari",
+    "divisionSlug": "saffron-speciality",
+    "family": "Specialities",
+    "familyAr": "المنتجات الخاصة",
+    "name": {
+      "en": "Barberry – Shiny Red (Anari)",
+      "ar": "الزرشك البري – أناري (أحمر لامع)"
+    },
+    "tagline": {
+      "en": "Dark, glossy barberry with a sour taste",
+      "ar": "زرشك داكن لامع بطعم حامض"
+    },
+    "intro": {
+      "en": "Shiny Red barberry, known in Iran as Anari, is the dark-coloured type with a pronounced sour taste. It is the second barberry type in the Mahoor Food range, and it is supplied for retail and for kitchens that use barberry as an ingredient.",
+      "ar": "الزرشك الأحمر اللامع، المعروف في إيران بأناري، هو النوع الداكن اللون ذو الطعم الحامض الواضح. وهو النوع الثاني من الزرشك البري في تشكيلة ماهور فود، ويُورَّد للتجزئة وللمطابخ التي تستخدم الزرشك مكوّناً."
+    },
+    "overview": {
+      "en": "Shiny Red barberry, called Anari in Iran, is the dark, glossy member of the barberry pair. Its deep colour and clean sour taste make it the type cooks reach for when they want the finished dish to look as good as it tastes. Barberry is used in rice dishes, stuffings, sauces, salads and pastries, and it pairs well with saffron and nuts. Mahoor Food supplies Iranian barberry for retail packs and for food-service and ingredient buyers. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "الزرشك الأحمر اللامع، ويُسمى في إيران أناري، هو النوع الداكن اللامع من نوعي الزرشك. ولونه العميق وطعمه الحامض النقي يجعلانه خيار الطهاة عندما يريدون أن يبدو الطبق جميلاً بقدر مذاقه. ويُستخدم الزرشك في أطباق الأرز والحشوات والصلصات والسلطات والمعجنات، وينسجم مع الزعفران والمكسرات. وتورّد ماهور فود الزرشك البري الإيراني لعبوات التجزئة ولمشتري خدمات الطعام والمكونات. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Dark colour and glossy appearance",
+        "Pronounced sour taste",
+        "Known in Iran as Anari",
+        "Second of two barberry types in the range"
+      ],
+      "ar": [
+        "لون داكن ومظهر لامع",
+        "طعم حامض واضح",
+        "يُعرف في إيران بأناري",
+        "الثاني بين نوعي الزرشك في التشكيلة"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Rice dishes and stuffings",
+        "Sauces, salads and dressings",
+        "Pastry and confectionery"
+      ],
+      "ar": [
+        "أطباق الأرز والحشوات",
+        "الصلصات والسلطات والتتبيلات",
+        "المعجنات والحلويات"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة."
+    },
+    "origin": {
+      "en": "Iran",
+      "ar": "إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [],
+    "fallbackImage": "/assets/images/divisions/saffron-speciality.webp",
+    "hasV2Image": false,
+    "hasClientPhoto": false
+  },
+  {
+    "slug": "tomato-paste",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Tomato Paste",
+      "ar": "معجون الطماطم"
+    },
+    "tagline": {
+      "en": "Concentrated tomato paste for kitchens and industry",
+      "ar": "معجون طماطم مركز للمطابخ والتصنيع"
+    },
+    "intro": {
+      "en": "Mahoor Food tomato paste is made from tomatoes that are selected and processed to give a concentrated, clean tomato flavour. It is supplied for household kitchens and for businesses that need a steady supply, such as food manufacturers, caterers and importers.",
+      "ar": "يُصنع معجون الطماطم من ماهور فود من طماطم منتقاة ومعالجة بعناية لتمنح نكهة طماطم مركزة ونقية. ويُورَّد للمطابخ المنزلية وللأعمال التي تحتاج إلى إمداد ثابت، مثل مصانع الأغذية وشركات الإعاش والمستوردين."
+    },
+    "overview": {
+      "en": "Tomato paste is a pantry staple and an industrial ingredient at the same time, and Mahoor Food supplies it in a simple, consistent quality that suits both uses. The paste is made from tomatoes that are cultivated and processed with care, giving a deep colour and a natural, concentrated taste. It is used as a base for sauces, stews and soups, and by food producers who need a reliable tomato ingredient. Packing formats and specifications are set per order, and the technical data sheet is available on request.",
+      "ar": "معجون الطماطم مكوّن أساسي في كل مطبخ ومادة خام في التصنيع الغذائي في الوقت نفسه، وتورده ماهور فود بجودة بسيطة وثابتة تصلح للاستخدامين. ويُصنع المعجون من طماطم تُزرع وتُعالج بعناية، فيمنح لوناً عميقاً وطعماً طبيعياً مركزاً. ويُستخدم أساساً للصلصات واليخنات والشوربات، ولدى مصنّعي الأغذية الذين يحتاجون مكوّن طماطم موثوقاً. وتُحدَّد أشكال التعبئة والمواصفات لكل طلب، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from selected, carefully processed tomatoes",
+        "Concentrated colour and natural tomato taste",
+        "Simple, consistent quality",
+        "Suited to retail and industrial use"
+      ],
+      "ar": [
+        "مصنوع من طماطم منتقاة ومعالجة بعناية",
+        "لون مركز وطعم طماطم طبيعي",
+        "جودة بسيطة وثابتة",
+        "يناسب الاستخدام المنزلي والصناعي"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Sauces, stews and soups",
+        "Pizza and pasta bases",
+        "Industrial and catering ingredient"
+      ],
+      "ar": [
+        "الصلصات واليخنات والشوربات",
+        "قواعد البيتزا والمعكرونة",
+        "مكوّن للتصنيع الغذائي والإعاش"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/tomato-paste-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "creamy-biscuit",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Creamy Biscuit",
+      "ar": "بسكويت الكريمة"
+    },
+    "tagline": {
+      "en": "Crisp wafers with velvety cream fillings",
+      "ar": "ويفر مقرمش بحشوات كريمية ناعمة"
+    },
+    "intro": {
+      "en": "Creamy biscuits from Mahoor Food pair thin, crisp wafer layers with a smooth cream filling. The range covers cocoa, vanilla and orange cream flavours, and it is supplied for retail shelves, tea service and private-label biscuit programmes.",
+      "ar": "يجمع بسكويت الكريمة من ماهور فود بين طبقات ويفر رقيقة مقرمشة وحشوة كريمية ناعمة. وتشمل التشكيلة نكهات الكاكاو والفانيليا وكريمة البرتقال، وتُورَّد لرفوف التجزئة وخدمات الشاي وبرامج البسكويت بالعلامة الخاصة."
+    },
+    "overview": {
+      "en": "The creamy biscuit is built around contrast: light, crisp wafer sheets and a soft cream filling that melts on the tongue. Mahoor Food offers it in cocoa, vanilla and orange cream, so a retailer can stock a small but complete flavour set. The biscuit is packed for shelf display and is bought both by households and by importers adding a biscuit line. It works well as a tea and coffee companion. Packing details and full specifications are provided in the technical data sheet on request.",
+      "ar": "يقوم بسكويت الكريمة على التناقض بين طبقات الويفر الخفيفة المقرمشة والحشوة الكريمية الناعمة التي تذوب في الفم. وتقدمه ماهور فود بنكهات الكاكاو والفانيليا وكريمة البرتقال، ليتمكن التاجر من عرض تشكيلة نكهات صغيرة وكاملة. ويُعبأ البسكويت للعرض على الرف، ويشتريه المستهلكون والمستوردون الذين يضيفون خط بسكويت إلى تشكيلتهم. ويناسب الشاي والقهوة. وتُقدَّم تفاصيل التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Crisp wafer layers with a velvety cream filling",
+        "Cocoa, vanilla and orange cream flavours",
+        "Light, balanced texture",
+        "Packed for retail display"
+      ],
+      "ar": [
+        "طبقات ويفر مقرمشة بحشوة كريمية ناعمة",
+        "نكهات الكاكاو والفانيليا وكريمة البرتقال",
+        "قوام خفيف ومتوازن",
+        "معبأ للعرض على الرف"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Cocoa cream",
+        "Vanilla cream",
+        "Orange cream"
+      ],
+      "ar": [
+        "كريمة الكاكاو",
+        "كريمة الفانيليا",
+        "كريمة البرتقال"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Retail biscuit aisles",
+        "Tea and coffee service",
+        "Private-label confectionery ranges"
+      ],
+      "ar": [
+        "رفوف البسكويت في التجزئة",
+        "خدمات الشاي والقهوة",
+        "تشكيلات الحلويات بالعلامة الخاصة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight and strong odours.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة والروائح النفاذة."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/creamy-biscuit-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "canned-tuna",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Canned Tuna",
+      "ar": "التونة المعلبة"
+    },
+    "tagline": {
+      "en": "Tender canned tuna in a range of cuts",
+      "ar": "تونة معلبة طرية بمجموعة من القطع"
+    },
+    "intro": {
+      "en": "Mahoor Food canned tuna is a shelf-stable seafood product made from fresh fish and careful processing. It is supplied as canned tuna, tuna chunks and tuna fillets, and it serves families, caterers and importers who need an everyday protein.",
+      "ar": "التونة المعلبة من ماهور فود منتج بحري ثابت على الرف يُصنع من أسماك طازجة ومعالجة بعناية. وتُورَّد كتونة معلبة وأوصال تونة وشرائح تونة، وتخدم الأسر وشركات الإعاش والمستوردين الذين يحتاجون مصدر بروتين يومياً."
+    },
+    "overview": {
+      "en": "Canned tuna is one of the most practical seafood products on any market: it keeps on the shelf, needs no preparation and fits salads, sandwiches and cooked dishes. Mahoor Food supplies it in a range of cuts, from canned tuna to chunks and fillets, all made from fresh fish and careful processing. The result is a tender texture and a natural aroma, suitable as the base of a quick meal. It is sold to retail and to importers, and packing specifications are given in the technical data sheet on request.",
+      "ar": "التونة المعلبة من أكثر المنتجات البحرية عملية في أي سوق: تبقى على الرف، ولا تحتاج إلى تحضير، وتلائم السلطات والسندويشات والأطباق المطهوة. وتورّدها ماهور فود بمجموعة من القطع، من التونة المعلبة إلى الأوصال والشرائح، وكلها من أسماك طازجة ومعالجة بعناية. والنتيجة قوام طري ورائحة طبيعية تصلح أساساً لوجبة سريعة. وتُباع للمتاجر وللمستوردين، وتُذكر مواصفات التعبئة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from fresh fish with careful processing",
+        "Tender texture and natural aroma",
+        "Offered as canned tuna, chunks and fillets",
+        "Shelf-stable and ready to use"
+      ],
+      "ar": [
+        "مصنوعة من أسماك طازجة ومعالجة بعناية",
+        "قوام طري ورائحة طبيعية",
+        "تُعرض كتونة معلبة وأوصال وشرائح",
+        "ثابتة على الرف وجاهزة للاستخدام"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Canned tuna",
+        "Tuna chunks",
+        "Tuna fillets"
+      ],
+      "ar": [
+        "تونة معلبة",
+        "أوصال تونة",
+        "شرائح تونة"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Retail canned seafood aisles",
+        "Salads, sandwiches and cooked dishes",
+        "Catering and food-service supply"
+      ],
+      "ar": [
+        "رفوف المأكولات البحرية المعلبة في التجزئة",
+        "السلطات والسندويشات والأطباق المطهوة",
+        "الإعاش وخدمات الطعام"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/canned-tuna-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "pomegranate-paste",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Pomegranate Paste",
+      "ar": "معجون الرمان"
+    },
+    "tagline": {
+      "en": "Pure pomegranate paste with no additives",
+      "ar": "معجون رمان نقي بلا إضافات"
+    },
+    "intro": {
+      "en": "Pomegranate paste from Mahoor Food is a pure, additive-free concentrate of ripe pomegranate, made for cooks who want the real taste of the fruit. It is supplied to households and to companies that import and distribute food ingredients.",
+      "ar": "معجون الرمان من ماهور فود مركز نقي من الرمان الناضج بلا إضافات، مصنوع للطهاة الذين يبحثون عن المذاق الحقيقي للفاكهة. ويُورَّد للأسر وللشركات التي تستورد مكونات الأغذية وتوزعها."
+    },
+    "overview": {
+      "en": "Pomegranate paste, known in Iranian cooking as rob-e anar, is a thick, deep-red concentrate used to give dishes their sweet-sour balance. Mahoor Food makes it from ripe pomegranate with no additives, so the fruit flavour stays clean and intense. It is a key ingredient in fesenjan and other traditional stews, and it is also used as a marinade, a dressing and a glaze for meat. It is supplied for retail and for importers of Middle Eastern ingredients; the technical data sheet is available on request.",
+      "ar": "معجون الرمان، المعروف في المطبخ الإيراني بربّ الرمان، مركز كثيف داكن اللون يُستخدم لمنح الأطباق توازنها بين الحموضة والحلاوة. وتصنعه ماهور فود من رمان ناضج بلا إضافات، فتبقى نكهة الفاكهة نقية ومركزة. وهو مكوّن أساسي في الفسنجان واليخنات التقليدية الأخرى، ويُستخدم أيضاً في التتبيل والصلصات وطلاء اللحوم. ويُورَّد للتجزئة ولمستوردي مكونات المطبخ الشرقي، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Pure pomegranate concentrate",
+        "No additives",
+        "Deep red colour and sweet-sour taste",
+        "Traditional Iranian culinary ingredient"
+      ],
+      "ar": [
+        "مركز رمان نقي",
+        "بلا إضافات",
+        "لون أحمر داكن وطعم حامض حلو",
+        "مكوّن تقليدي في المطبخ الإيراني"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Traditional stews such as fesenjan",
+        "Marinades, dressings and glazes",
+        "Retail and delicatessen ingredient ranges"
+      ],
+      "ar": [
+        "اليخنات التقليدية مثل الفسنجان",
+        "التتبيل والصلصات وطلاء اللحوم",
+        "تشكيلات المكوّنات في التجزئة والأطعمة الفاخرة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/pomegranate-paste-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "beans-with-mushroom",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Beans with Mushroom",
+      "ar": "الفاصولياء مع الفطر"
+    },
+    "tagline": {
+      "en": "Beans and mushrooms, ready from the can",
+      "ar": "فاصولياء وفطر جاهزان من العلبة"
+    },
+    "intro": {
+      "en": "Beans with mushroom is a canned prepared dish that combines beans with pieces of mushroom in one convenient can. It is a quick, nutritious option for home meals and a practical shelf item for importers and retail chains.",
+      "ar": "الفاصولياء مع الفطر طبق معلّب جاهز يجمع الفاصولياء مع قطع الفطر في علبة واحدة. وهو خيار سريع ومغذٍّ للوجبات المنزلية ومنتج عملي على الرف للمستوردين وسلاسل التجزئة."
+    },
+    "overview": {
+      "en": "This is a ready-to-heat canned dish in which beans and mushroom are cooked together, so the earthiness of the beans and the savoury depth of the mushroom meet in one product. Mahoor Food prepares it for customers who want a fast, filling meal without preparation time. The can is a convenient pantry item for households and a simple listing for convenience stores and importers. It can be served on its own, over rice or as a side. Specifications and packing details are given in the technical data sheet on request.",
+      "ar": "هذا طبق معلّب جاهز للتسخين تُطهى فيه الفاصولياء مع الفطر معاً، فيلتقي طعم الفاصولياء الترابي بعمق نكهة الفطر في منتج واحد. وتعدّه ماهور فود للعملاء الذين يريدون وجبة سريعة ومشبعة دون وقت تحضير. والعلبة مؤونة مناسبة للبيوت ومادة بسيطة على رف المتاجر الصغيرة والمستوردين. ويمكن تقديمه وحده أو مع الأرز أو طبقاً جانبياً. وتُذكر المواصفات وتفاصيل التعبئة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Canned prepared dish of beans and mushroom",
+        "Ready to heat and serve",
+        "Savoury, filling combination",
+        "Convenient shelf-stable format"
+      ],
+      "ar": [
+        "طبق معلّب من الفاصولياء والفطر",
+        "جاهز للتسخين والتقديم",
+        "مزيج شهي ومشبع",
+        "عبوة عملية ثابتة على الرف"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Quick home meals",
+        "Retail and convenience store shelves",
+        "Side dishes and rice bowls"
+      ],
+      "ar": [
+        "الوجبات المنزلية السريعة",
+        "رفوف التجزئة والمتاجر الصغيرة",
+        "الأطباق الجانبية وأطباق الأرز"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/beans-with-mushroom-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "mixed-vegetables",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Mixed Vegetables",
+      "ar": "الخضار المشكلة"
+    },
+    "tagline": {
+      "en": "Canned peas, carrots and green beans together",
+      "ar": "بازلاء وجزر وفاصولياء خضراء معلبة معاً"
+    },
+    "intro": {
+      "en": "Mixed vegetables from Mahoor Food brings peas, carrots and green beans together in one can. It is chosen for its convenience: the vegetables are cleaned and cooked, ready to add to soups, stews or salads without washing and chopping.",
+      "ar": "تجمع الخضار المشكلة من ماهور فود البازلاء والجزر والفاصولياء الخضراء في علبة واحدة. ويُختار لسهولته: فالخضار منظفة ومطهوة، وجاهزة للإضافة إلى الشوربات أو اليخنات أو السلطات دون غسل أو تقطيع."
+    },
+    "overview": {
+      "en": "Mixed vegetables is a classic canned blend of peas, carrots and green beans, cooked and packed so that each vegetable keeps its colour and texture. Mahoor Food supplies it as a pantry staple for homes and as a convenient ingredient for caterers and food businesses. It can go straight into soups, stews, rice dishes and salads, and it saves preparation time in a busy kitchen. The mix is offered for retail and food service; packing and specification details are available in the technical data sheet on request.",
+      "ar": "الخضار المشكلة مزيج معلّب كلاسيكي من البازلاء والجزر والفاصولياء الخضراء، يُطهى ويُعبأ بحيث يحتفظ كل نوع بلونه وقوامه. وتورده ماهور فود مؤونة أساسية للبيوت ومكوّناً عملياً لشركات الإعاش والأعمال الغذائية. ويمكن إضافته مباشرة إلى الشوربات واليخنات وأطباق الأرز والسلطات، وهو يوفّر وقت التحضير في المطبخ المزدحم. ويُعرض المزيج للتجزئة وخدمات الطعام، وتتوفر تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Peas, carrots and green beans in one can",
+        "Cleaned, cooked and ready to use",
+        "Each vegetable keeps its colour and texture",
+        "Convenient pantry staple"
+      ],
+      "ar": [
+        "بازلاء وجزر وفاصولياء خضراء في علبة واحدة",
+        "منظفة ومطهوة وجاهزة للاستخدام",
+        "كل نوع يحتفظ بلونه وقوامه",
+        "مؤونة عملية للاستخدام اليومي"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Peas, carrots and green beans"
+      ],
+      "ar": [
+        "بازلاء وجزر وفاصولياء خضراء"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Soups and stews",
+        "Rice dishes and salads",
+        "Catering and food-service kitchens"
+      ],
+      "ar": [
+        "الشوربات واليخنات",
+        "أطباق الأرز والسلطات",
+        "مطابخ الإعاش وخدمات الطعام"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/mixed-vegetables-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "canned-peas",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Canned Peas",
+      "ar": "البازلاء المعلبة"
+    },
+    "tagline": {
+      "en": "Tender garden peas, canned and ready to serve",
+      "ar": "بازلاء طرية معلبة جاهزة للتقديم"
+    },
+    "intro": {
+      "en": "Canned peas from Mahoor Food are selected and prepared to keep their natural freshness and flavour. They are a simple pantry vegetable supplied to households and to importers and companies that buy on a larger scale.",
+      "ar": "البازلاء المعلبة من ماهور فود منتقاة ومُعدّة للحفاظ على نضارتها ونكهتها الطبيعية. وهي خضار بسيطة على الرف تُورَّد للأسر وللمستوردين والشركات التي تشتري بكميات أكبر."
+    },
+    "overview": {
+      "en": "Canned peas are one of the most used vegetables in any kitchen, and the Mahoor Food version keeps things simple: tender peas, their natural taste and nothing exaggerated. The peas are cleaned and canned so they are ready to drain, heat and serve. They work in salads, rice dishes, stews and as a side vegetable, and they suit retail shelves as well as food-service supply. Packing options and full specifications are set out in the technical data sheet on request.",
+      "ar": "البازلاء المعلبة من أكثر الخضار استخداماً في أي مطبخ، ونسخة ماهور فود منها بسيطة: بازلاء طرية وطعم طبيعي بلا مبالغة. تُنظف البازلاء وتُعلّب لتكون جاهزة للتصفية والتسخين والتقديم. وتصلح للسلطات وأطباق الأرز واليخنات وكطبق جانبي، وتناسب رفوف التجزئة وإمداد خدمات الطعام. وتُذكر خيارات التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Selected and carefully prepared peas",
+        "Natural freshness and flavour",
+        "No additives",
+        "Ready to drain, heat and serve"
+      ],
+      "ar": [
+        "بازلاء منتقاة ومُعدّة بعناية",
+        "نضارة ونكهة طبيعية",
+        "بلا إضافات",
+        "جاهزة للتصفية والتسخين والتقديم"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Side dishes and salads",
+        "Rice dishes and stews",
+        "Retail and food-service supply"
+      ],
+      "ar": [
+        "الأطباق الجانبية والسلطات",
+        "أطباق الأرز واليخنات",
+        "التجزئة وإمداد خدمات الطعام"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/canned-peas-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "pickles-cucumber",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Pickles Cucumber",
+      "ar": "الخيار المخلل"
+    },
+    "tagline": {
+      "en": "Traditional Iranian khiar shoor pickled cucumbers",
+      "ar": "خيار مخلل على الطريقة الإيرانية التقليدية"
+    },
+    "intro": {
+      "en": "Pickled cucumber, known in Iran as khiar shoor, is one of Mahoor Food's traditional preserved products. The cucumbers are pickled to keep the authentic taste Iranians expect, and the product is supplied to retail and importing companies.",
+      "ar": "الخيار المخلل، المعروف في إيران باسم خيار شور، من المنتجات المحفوظة التقليدية لدى ماهور فود. يُخلّل الخيار للحفاظ على المذاق الأصيل الذي يعرفه الإيرانيون، ويُورَّد للمتاجر وشركات الاستيراد."
+    },
+    "overview": {
+      "en": "Khiar shoor is the Iranian name for pickled cucumbers, a staple of the Iranian table that is served with rice dishes, kebabs and sandwiches. Mahoor Food pickles the cucumbers to preserve their crunch and their clean, sour taste. The product is made to the traditional recipe and packed for retail, food service and import. It is one of several pickles in the range, together with mixed pickles, pickled pepper and pickled garlic. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "خيار شور هو الاسم الإيراني للخيار المخلل، وهو طبق أساسي على المائدة الإيرانية يُقدَّم مع أطباق الأرز والكباب والسندويشات. وتخلّل ماهور فود الخيار للحفاظ على قرمشته وطعمه الحامض النقي. ويُصنع المنتج وفق الوصفة التقليدية ويُعبأ للتجزئة وخدمات الطعام والتصدير. وهو واحد من عدة مخللات في التشكيلة، إلى جانب المخللات المشكلة والفلفل المخلل والثوم المخلل. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Traditional Iranian khiar shoor",
+        "Pickled cucumbers with a clean sour taste",
+        "Made to a traditional recipe",
+        "Part of a wider pickles range"
+      ],
+      "ar": [
+        "خيار شور إيراني تقليدي",
+        "خيار مخلل بطعم حامض نقي",
+        "مصنوع وفق وصفة تقليدية",
+        "جزء من تشكيلة مخللات أوسع"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Served with rice dishes and kebabs",
+        "Sandwiches and side dishes",
+        "Retail and food-service supply"
+      ],
+      "ar": [
+        "يُقدَّم مع أطباق الأرز والكباب",
+        "السندويشات والأطباق الجانبية",
+        "التجزئة وإمداد خدمات الطعام"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; keep closed after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبقى مغلقاً بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/pickles-cucumber-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "pickles-by-the-litre",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Pickles by the Litre",
+      "ar": "المخلل باللتر"
+    },
+    "tagline": {
+      "en": "Assorted pickles presented in litre format",
+      "ar": "مخللات مشكلة بتعبئة اللتر"
+    },
+    "intro": {
+      "en": "Pickles by the Litre is the Mahoor Food line of pickled vegetables offered in a litre presentation. It covers a variety of pickled products in a traditional style, and it is aimed at retail shelves, delicatessens and importing companies that prefer a larger jar format.",
+      "ar": "المخلل باللتر هو خط ماهور فود من الخضار المخللة المعروضة بتعبئة اللتر. ويشمل مجموعة متنوعة من المنتجات المخللة على الطريقة التقليدية، ويستهدف رفوف التجزئة ودور الأطعمة الفاخرة وشركات الاستيراد التي تفضل عبوات أكبر."
+    },
+    "overview": {
+      "en": "This line gathers the company's pickled vegetables under one litre-format presentation, which is practical for families, restaurants and delicatessens that use pickles regularly. The pickles are prepared with traditional recipes, salt and spices, and the vegetables are chosen for texture and flavour. The assortment can be ordered to suit the market, and the pickles keep their character on the shelf. Because the name describes the presentation rather than one single vegetable, buyers should confirm the assortment and packing; the technical data sheet is available on request.",
+      "ar": "يجمع هذا الخط الخضار المخللة لدى الشركة في تعبئة واحدة سعة اللتر، وهي عملية للأسر والمطاعم ودور الأطعمة الفاخرة التي تستهلك المخللات بانتظام. وتُعدّ المخللات بوصفات تقليدية مع الملح والتوابل، وتُنتقى الخضار لقوامها ونكهتها. ويمكن طلب التشكيلة بما يناسب السوق، وتحتفظ المخللات بطابعها على الرف. ولأن الاسم يصف التعبئة لا نوعاً واحداً من الخضار، فعلى المشتري تأكيد التشكيلة والتعبئة، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Pickled vegetables in a litre presentation",
+        "Traditional recipes with salt and spices",
+        "A larger format for frequent use",
+        "Assortment agreed with the buyer"
+      ],
+      "ar": [
+        "خضار مخللة بتعبئة اللتر",
+        "وصفات تقليدية بالملح والتوابل",
+        "عبوة أكبر للاستخدام المتكرر",
+        "التشكيلة تُتفق مع المشتري"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Delicatessens and specialty stores",
+        "Restaurant and catering supply",
+        "Household pantry"
+      ],
+      "ar": [
+        "دور الأطعمة الفاخرة والمتاجر المتخصصة",
+        "المطاعم وشركات الإعاش",
+        "مؤونة المنزل"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; keep closed after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبقى مغلقاً بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/pickles-by-the-litre-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "mixed-pickles",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Mixed Pickles",
+      "ar": "المخللات المشكلة"
+    },
+    "tagline": {
+      "en": "Cucumber, carrot and cauliflower in one jar",
+      "ar": "خيار وجزر وقرنبيط في مرطبان واحد"
+    },
+    "intro": {
+      "en": "Mixed pickles combine cucumber, carrot and cauliflower, pickled together in a spiced brine. The mixture is a traditional Iranian condiment, and Mahoor Food supplies it to households, retailers and importers as a ready-to-serve accompaniment.",
+      "ar": "تجمع المخللات المشكلة الخيار والجزر والقرنبيط، مخللة معاً في محلول ملحي متبل. وهذا المزيج من المقبلات الإيرانية التقليدية، وتورده ماهور فود للأسر والمتاجر والمستوردين كمرافق جاهز للتقديم."
+    },
+    "overview": {
+      "en": "Mixed pickles is a traditional Iranian condiment: cucumber, carrot and cauliflower pickled together with salt and spices. Each vegetable keeps its own texture, so the mixture is crunchy and varied in every spoonful. The recipe follows traditional pickling methods and gives a savoury, tangy accompaniment to rice, kebabs, sandwiches and cheese boards. Mahoor Food supplies it for retail and food service. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "المخللات المشكلة من المقبلات الإيرانية التقليدية: خيار وجزر وقرنبيط تُخلّل معاً بالملح والتوابل. ويحتفظ كل نوع من الخضار بقوامه، فيكون المزيج مقرمشاً ومتنوعاً في كل ملعقة. وتتبع الوصفة طرق التخليل التقليدية، وتقدّم مرافقاً شهياً وحامضاً مع الأرز والكباب والسندويشات وأطباق الأجبان. وتورّدها ماهور فود للتجزئة وخدمات الطعام. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Cucumber, carrot and cauliflower",
+        "Pickled with salt and spices",
+        "Traditional Iranian recipe",
+        "Ready-to-serve accompaniment"
+      ],
+      "ar": [
+        "خيار وجزر وقرنبيط",
+        "مخللة بالملح والتوابل",
+        "وصفة إيرانية تقليدية",
+        "مرافق جاهز للتقديم"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Cucumber, carrot and cauliflower"
+      ],
+      "ar": [
+        "خيار وجزر وقرنبيط"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Accompaniment to rice and kebabs",
+        "Sandwiches and cheese boards",
+        "Retail and food-service supply"
+      ],
+      "ar": [
+        "مرافق مع الأرز والكباب",
+        "السندويشات وأطباق الأجبان",
+        "التجزئة وإمداد خدمات الطعام"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; keep closed after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبقى مغلقاً بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/mixed-pickles-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "pickled-pepper",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Pickled Pepper",
+      "ar": "الفلفل المخلل"
+    },
+    "tagline": {
+      "en": "Pickled peppers with a simple, bold taste",
+      "ar": "فلفل مخلل بطعم بسيط وقوي"
+    },
+    "intro": {
+      "en": "Pickled pepper from Mahoor Food is a carefully made preserve that keeps the natural character of the pepper. It has a simple but strong flavour, and it is bought by retail customers and importing companies as a ready-to-serve condiment.",
+      "ar": "الفلفل المخلل من ماهور فود منتج محفوظ يُصنع بعناية للحفاظ على طابع الفلفل الطبيعي. وطعمه بسيط لكنه قوي، ويشتريه المستهلكون وشركات الاستيراد كمقبل جاهز للتقديم."
+    },
+    "overview": {
+      "en": "Pickled peppers bring heat, acidity and aroma to a table, and this version keeps the recipe deliberately simple so the pepper itself remains the main flavour. The peppers are cleaned and pickled in brine with salt and spices, then packed ready to serve. They pair with rice dishes, grilled meat, sandwiches and cheese, and they add lift to salads and marinades. Mahoor Food supplies them for retail and food service. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "يضيف الفلفل المخلل الحدّة والحموضة والعطر إلى المائدة، وهذه النسخة تحافظ على وصفة بسيطة عمداً ليبقى الفلفل هو النكهة الأولى. تُنظف حبات الفلفل وتُخلّل في محلول ملحي مع الملح والتوابل، ثم تُعبأ جاهزة للتقديم. وتناسب أطباق الأرز واللحم المشوي والسندويشات والجبن، وتضيف نكهة إلى السلطات والتتبيلات. وتورّدها ماهور فود للتجزئة وخدمات الطعام. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Carefully made pickled peppers",
+        "Simple but strong flavour",
+        "Ready to serve from the jar",
+        "Pickled with salt and spices"
+      ],
+      "ar": [
+        "فلفل مخلل مصنوع بعناية",
+        "طعم بسيط لكنه قوي",
+        "جاهز للتقديم من المرطبان",
+        "مخلل بالملح والتوابل"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Accompaniment to rice and grilled meat",
+        "Sandwiches and cheese boards",
+        "Salads and marinades"
+      ],
+      "ar": [
+        "مرافق مع الأرز واللحم المشوي",
+        "السندويشات وأطباق الأجبان",
+        "السلطات والتتبيلات"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; keep closed after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبقى مغلقاً بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/pickled-pepper-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "pickled-garlic",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Pickled Garlic",
+      "ar": "الثوم المخلل"
+    },
+    "tagline": {
+      "en": "Tangy pickled garlic, bold and full of umami",
+      "ar": "ثوم مخلل حامض، جسور وغني بالأومامي"
+    },
+    "intro": {
+      "en": "Pickled garlic from Mahoor Food combines the sharp essence of garlic with the tangy notes of pickling. It is one of the company's specialty products, bought by garlic lovers and importing companies who want a distinctive addition to their range.",
+      "ar": "يجمع الثوم المخلل من ماهور فود بين حدّة الثوم ونكهات التخليل الحامضة. وهو أحد منتجات الشركة المتخصصة، يشتريه عشاق الثوم وشركات الاستيراد الذين يريدون إضافة مميزة إلى تشكيلتهم."
+    },
+    "overview": {
+      "en": "Pickled garlic softens the bite of raw garlic into something tangy, savoury and rounded, with an umami depth that is hard to find in other pickles. Mahoor Food offers it as a specialty line for retailers who want a point of difference. The cloves are pickled in brine and packed ready to use. They work in salads, spreads, sauces and as a side to grilled or roasted dishes. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "يحوّل تخليل الثوم حدّة الثوم النيء إلى طعم حامض وشهي ومتوازن، بعمق أومامي يصعب إيجاده في المخللات الأخرى. وتقدمه ماهور فود خطاً متخصصاً لتجار التجزئة الباحثين عن ما يميزهم. وتُخلّل فصوص الثوم في محلول ملحي وتُعبأ جاهزة للاستخدام. وتناسب السلطات والأطعمة المدهونة والصلصات، وتُقدَّم جانباً مع الأطباق المشوية أو المحمّرة. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Pickled garlic cloves",
+        "Sharp garlic character balanced by tangy pickling",
+        "Savoury, umami depth",
+        "A specialty product in the pickles range"
+      ],
+      "ar": [
+        "فصوص ثوم مخللة",
+        "طابع الثوم الحاد متوازن مع حموضة التخليل",
+        "عمق شهي من الأومامي",
+        "منتج متخصص ضمن تشكيلة المخللات"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Salads and cold dishes",
+        "Spreads, sauces and marinades",
+        "Side to grilled and roasted dishes"
+      ],
+      "ar": [
+        "السلطات والأطباق الباردة",
+        "الأطعمة المدهونة والصلصات والتتبيلات",
+        "طبق جانبي مع المشويات"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; keep closed after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبقى مغلقاً بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/pickled-garlic-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "honey",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Honey",
+      "ar": "العسل"
+    },
+    "tagline": {
+      "en": "Natural honey from the Kohrang mountains",
+      "ar": "عسل طبيعي من جبال كوهرنج"
+    },
+    "intro": {
+      "en": "Mahoor Food honey comes from the Kohrang area of Chaharmahal and Bakhtiari, in the Zagros mountains of Iran. The region's rich flora, low humidity and clean mountain climate give the honey its character, and buyers can order wild-flower, thyme, wormwood and canary-plant honey.",
+      "ar": "يأتي عسل ماهور فود من منطقة كوهرنج في محافظة تشهارمحال وبختياري، في جبال زاغروس بإيران. ويمنح الغطاء النباتي الغني وانخفاض الرطوبة والمناخ الجبلي النظيف في المنطقة العسل طابعه، ويمكن للمشترين طلب عسل الأزهار البرية وعسل الزعتر وعسل الشيح وعسل نبات الكناري."
+    },
+    "overview": {
+      "en": "Honey takes its character from the plants the bees feed on, and in Kohrang the mix of mountain flora, dry air and clean surroundings produces a naturally distinctive honey. Mahoor Food offers four types: wild-flower, thyme, wormwood and canary-plant honey, each with its own aroma and colour. The honey is supplied for retail jars and for buyers who want a natural sweetener with a clear regional story. Packing and specification details are confirmed per order, and the technical data sheet is available on request.",
+      "ar": "يكتسب العسل طابعه من النباتات التي تتغذى عليها النحل، وفي كوهرنج ينتج مزيج النباتات الجبلية والهواء الجاف والبيئة النظيفة عسلاً طبيعياً متميزاً. وتقدم ماهور فود أربعة أنواع: عسل الأزهار البرية، وعسل الزعتر، وعسل الشيح، وعسل نبات الكناري، ولكل منها عطره ولونه. ويُورَّد العسل في مرطبانات للتجزئة ولمن يريد محلياً طبيعياً بقصة إقليمية واضحة. وتُؤكَّد تفاصيل التعبئة والمواصفات لكل طلب، وتتوفر البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "From the Kohrang area of Chaharmahal and Bakhtiari",
+        "Zagros mountain flora and low humidity",
+        "Four documented honey types",
+        "Natural honey with a clear regional origin"
+      ],
+      "ar": [
+        "من منطقة كوهرنج بمحافظة تشهارمحال وبختياري",
+        "نباتات جبال زاغروس ورطوبة منخفضة",
+        "أربعة أنواع موثقة من العسل",
+        "عسل طبيعي بأصل إقليمي واضح"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Wild-flower honey",
+        "Thyme honey",
+        "Wormwood honey",
+        "Canary-plant honey"
+      ],
+      "ar": [
+        "عسل الأزهار البرية",
+        "عسل الزعتر",
+        "عسل الشيح",
+        "عسل نبات الكناري"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Retail honey jars",
+        "Breakfast and bakery use",
+        "Gift and specialty food ranges"
+      ],
+      "ar": [
+        "مرطبانات العسل في التجزئة",
+        "الإفطار وصناعة المخبوزات",
+        "تشكيلات الهدايا والأغذية المتخصصة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; keep the jar closed.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبقى المرطبان مغلقاً."
+    },
+    "origin": {
+      "en": "Kohrang, Chaharmahal and Bakhtiari, Iran",
+      "ar": "كوهرنج، تشهارمحال وبختياري، إيران"
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/honey-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "jam",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Jam",
+      "ar": "المربى"
+    },
+    "tagline": {
+      "en": "Fruit preserves in traditional Iranian flavours",
+      "ar": "مربى الفواكه بنكهات إيرانية تقليدية"
+    },
+    "intro": {
+      "en": "Mahoor Food jams are fruit preserves made to simple, genuine recipes that let the fruit speak. The range includes carrot, strawberry, plum and apricot jams, and it is supplied for breakfast tables, bakeries and retail shelves.",
+      "ar": "مربى ماهور فود مصنوع من الفواكه بوصفات بسيطة وصادقة تترك للفاكهة مكانها. وتشمل التشكيلة مربى الجزر والفراولة والبرقوق والمشمش، وتُورَّد لمائدات الإفطار والمخابز ورفوف التجزئة."
+    },
+    "overview": {
+      "en": "Jam is one of the oldest ways to keep fruit through the year, and the Mahoor Food range follows that idea: fruit cooked with sugar to a soft, spreadable set, with the fruit flavour kept in front. Carrot, strawberry, plum and apricot versions cover both the traditional Iranian table and familiar international tastes. The jams suit breakfast service, bakeries, hotels and retail, and they can be ordered as a mixed assortment or by flavour. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "المربى من أقدم طرق حفظ الفاكهة على مدار العام، وتشكيلة ماهور فود تتبع الفكرة نفسها: فاكهة تُطهى مع السكر حتى تتماسك وتصبح قابلة للدهن، مع إبقاء نكهة الفاكهة في المقدمة. وتغطي أنواع الجزر والفراولة والبرقوق والمشمش المائدة الإيرانية التقليدية والأذواق العالمية المألوفة. وتناسب المربى خدمات الإفطار والمخابز والفنادق والتجزئة، ويمكن طلبها تشكيلة مختلطة أو حسب النكهة. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Fruit preserves made to simple recipes",
+        "Carrot, strawberry, plum and apricot",
+        "Soft, spreadable texture",
+        "Fruit flavour kept in front"
+      ],
+      "ar": [
+        "مربى فواكه بوصفات بسيطة",
+        "الجزر والفراولة والبرقوق والمشمش",
+        "قوام طري قابل للدهن",
+        "نكهة الفاكهة في المقدمة"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Carrot jam",
+        "Strawberry jam",
+        "Plum jam",
+        "Apricot jam"
+      ],
+      "ar": [
+        "مربى الجزر",
+        "مربى الفراولة",
+        "مربى البرقوق",
+        "مربى المشمش"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Breakfast service",
+        "Bakeries and pastry kitchens",
+        "Retail preserves shelves"
+      ],
+      "ar": [
+        "خدمات الإفطار",
+        "المخابز ومطابخ الحلويات",
+        "رفوف المربيات في التجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/jam-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "wafer-biscuit",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Wafer Biscuit",
+      "ar": "بسكويت الويفر"
+    },
+    "tagline": {
+      "en": "Light wafer biscuits in chocolate and vanilla cream",
+      "ar": "بسكويت ويفر خفيف بالشوكولاتة وكريمة الفانيليا"
+    },
+    "intro": {
+      "en": "Wafer biscuits from Mahoor Food are light, layered biscuits with cream filling, offered in chocolate and vanilla cream flavours. They are made for everyday snacking and supplied to retail, convenience and private-label buyers.",
+      "ar": "بسكويت الويفر من ماهور فود بسكويت خفيف بطبقات وحشوة كريمية، يُعرض بنكهتي الشوكولاتة وكريمة الفانيليا. وهو مصنوع للاستهلاك اليومي ويُورَّد لمشتري التجزئة والمتاجر الصغيرة والعلامات الخاصة."
+    },
+    "overview": {
+      "en": "Wafer biscuits are built from thin baked sheets pressed around a cream filling, which gives them a light crunch and a soft centre. Mahoor Food offers classic chocolate and vanilla cream versions, both made with attention to detail and without over-complicated recipes. They are a familiar snack for children and adults and a reliable line for supermarkets, kiosks and vending. The biscuits are packed for shelf display. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "يُصنع بسكويت الويفر من رقائق رقيقة مخبوزة تُضغط حول حشوة كريمية، فيمنحه ذلك قرمشة خفيفة وقلباً طرياً. وتقدم ماهور فود النسختين الكلاسيكيتين بالشوكولاتة وكريمة الفانيليا، وكلتاهما مصنوعة بعناية ودون وصفات معقدة. وهو وجبة خفيفة مألوفة للأطفال والكبار وخط موثوق للمتاجر الكبرى والأكشاك وآلات البيع. ويُعبأ البسكويت للعرض على الرف. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Light layered wafer biscuit",
+        "Chocolate and vanilla cream flavours",
+        "Crisp texture with a soft cream centre",
+        "Made for everyday snacking"
+      ],
+      "ar": [
+        "بسكويت ويفر خفيف بطبقات",
+        "نكهتا الشوكولاتة وكريمة الفانيليا",
+        "قوام مقرمش مع قلب كريمي طري",
+        "مصنوع للاستهلاك اليومي"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Chocolate",
+        "Vanilla cream"
+      ],
+      "ar": [
+        "الشوكولاتة",
+        "كريمة الفانيليا"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Retail snack aisles",
+        "Convenience stores and kiosks",
+        "Private-label biscuit ranges"
+      ],
+      "ar": [
+        "رفوف الوجبات الخفيفة في التجزئة",
+        "المتاجر الصغيرة والأكشاك",
+        "تشكيلات البسكويت بالعلامة الخاصة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight and strong odours.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة والروائح النفاذة."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/wafer-biscuit-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "biscuit",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Biscuit",
+      "ar": "البسكويت"
+    },
+    "tagline": {
+      "en": "Butter, oat and whole-wheat biscuits for every taste",
+      "ar": "بسكويت بالزبدة والشوفان والقمح الكامل"
+    },
+    "intro": {
+      "en": "The Mahoor Food biscuit range covers three everyday styles: butter biscuits, oat biscuits and whole-wheat biscuits. Each is baked for a light, crisp bite, and the range is supplied to households and to companies importing biscuits for their markets.",
+      "ar": "تغطي تشكيلة البسكويت لدى ماهور فود ثلاثة أنماط يومية: بسكويت الزبدة، وبسكويت الشوفان، وبسكويت القمح الكامل. ويُخبز كل نوع لقضمة خفيفة ومقرمشة، وتُورَّد التشكيلة للأسر وللشركات التي تستورد البسكويت لأسواقها."
+    },
+    "overview": {
+      "en": "This is the plain biscuit line: butter biscuits for those who like the classic taste, oat biscuits for a lighter sweetness, and whole-wheat biscuits for buyers looking for a simpler option. All three are baked with care, packed with attention to freshness and made for everyday eating. The range suits supermarkets, tea houses and food-service operators that serve biscuits alongside hot drinks. It can be ordered as a single style or as a mixed selection. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "هذا هو خط البسكويت العادي: بسكويت بالزبدة لمن يحب المذاق الكلاسيكي، وبسكويت بالشوفان لحلاوة أخف، وبسكويت بالقمح الكامل لمن يبحث عن خيار أبسط. وتُخبز الأنواع الثلاثة بعناية، وتُعبأ مع مراعاة النضارة، وتُصنع للأكل اليومي. وتناسب التشكيلة المتاجر الكبرى والمقاهي ومشغلي خدمات الطعام الذين يقدمون البسكويت مع المشروبات الساخنة. ويمكن طلبها بنمط واحد أو تشكيلة مختلطة. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Three everyday biscuit styles",
+        "Butter, oat and whole-wheat options",
+        "Light, crisp bite",
+        "Packed with attention to freshness"
+      ],
+      "ar": [
+        "ثلاثة أنماط يومية من البسكويت",
+        "خيارات الزبدة والشوفان والقمح الكامل",
+        "قضمة خفيفة ومقرمشة",
+        "معبأ مع مراعاة النضارة"
+      ]
+    },
+    "forms": {
+      "en": [
+        "Butter biscuit",
+        "Oat biscuit",
+        "Whole-wheat biscuit"
+      ],
+      "ar": [
+        "بسكويت الزبدة",
+        "بسكويت الشوفان",
+        "بسكويت القمح الكامل"
+      ]
+    },
+    "applications": {
+      "en": [
+        "Retail biscuit aisles",
+        "Tea houses and cafés",
+        "Food-service accompaniment"
+      ],
+      "ar": [
+        "رفوف البسكويت في التجزئة",
+        "المقاهي ودور الشاي",
+        "مرافق في خدمات الطعام"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight and strong odours.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة والروائح النفاذة."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/biscuit-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "peach-compote",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Peach Compote",
+      "ar": "كمبوت الخوخ"
+    },
+    "tagline": {
+      "en": "Canned peach compote in light syrup",
+      "ar": "كمبوت الخوخ المعلب في محلول سكري خفيف"
+    },
+    "intro": {
+      "en": "Peach compote from Mahoor Food is canned fruit: ripe peach preserved in a light syrup and ready to serve. It is a simple dessert and a practical pantry item, supplied to retail and to importing companies.",
+      "ar": "كمبوت الخوخ من ماهور فود فاكهة معلبة: خوخ ناضج محفوظ في محلول سكري خفيف وجاهز للتقديم. وهو حلوى بسيطة ومؤونة عملية، يُورَّد للتجزئة ولشركات الاستيراد."
+    },
+    "overview": {
+      "en": "Peach compote is fruit preserved in syrup in a can, so the peach is available all year with no preparation beyond opening the tin. Mahoor Food makes it from selected ripe peaches and keeps the syrup light enough to let the fruit taste come through. It is served as a dessert on its own, over ice cream or cake, and in breakfast bowls. The product suits retail shelves, hotels and caterers. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "كمبوت الخوخ فاكهة محفوظة في محلول سكري داخل علبة، فيبقى الخوخ متاحاً طوال العام دون تحضير يذكر. وتصنعه ماهور فود من خوخ ناضج منتقى، وتُبقي المحلول السكري خفيفاً حتى تظهر نكهة الفاكهة. ويُقدَّم حلوى بمفرده أو فوق الآيس كريم أو الكعك أو في أطباق الإفطار. ويناسب المنتج رفوف التجزئة والفنادق وشركات الإعاش. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Canned peach in light syrup",
+        "Selected ripe fruit",
+        "Ready to serve",
+        "Simple dessert or breakfast fruit"
+      ],
+      "ar": [
+        "خوخ معلّب في محلول سكري خفيف",
+        "فاكهة ناضجة منتقاة",
+        "جاهز للتقديم",
+        "حلوى بسيطة أو فاكهة إفطار"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Desserts and ice-cream toppings",
+        "Breakfast and bakery fillings",
+        "Retail and catering supply"
+      ],
+      "ar": [
+        "الحلويات وإضافات الآيس كريم",
+        "الإفطار وحشوات المخبوزات",
+        "التجزئة والإعاش"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/peach-compote-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "cherry-compote",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Cherry Compote",
+      "ar": "كمبوت الكرز"
+    },
+    "tagline": {
+      "en": "Sweet cherries preserved in syrup, ready to serve",
+      "ar": "كرز حلو محفوظ في محلول سكري جاهز للتقديم"
+    },
+    "intro": {
+      "en": "Cherry compote from Mahoor Food is made from selected cherries preserved in syrup. It is a simple, authentic product that captures the natural sweetness of the fruit, and it is supplied for desserts, breakfast and retail shelves.",
+      "ar": "كمبوت الكرز من ماهور فود مصنوع من كرز منتقى محفوظ في محلول سكري. وهو منتج بسيط أصيل يحفظ حلاوة الفاكهة الطبيعية، ويُورَّد للحلويات والإفطار ورفوف التجزئة."
+    },
+    "overview": {
+      "en": "Cherry compote keeps the natural sweetness of the fruit in a form that is ready whenever it is needed. The cherries are selected, preserved in syrup and packed in cans, with no unnecessary decoration. It is used as a dessert on its own, as a topping for cakes and ice cream, and as a breakfast fruit. Mahoor Food supplies it to retail, hotels and food-service buyers. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "يحفظ كمبوت الكرز حلاوة الفاكهة الطبيعية في شكل جاهز وقت الحاجة. ويُنتقى الكرز ويُحفظ في محلول سكري ويُعبأ في علب، بلا زخرفة زائدة. ويُستخدم حلوى بمفرده، أو طبقةً فوق الكعك والآيس كريم، أو فاكهةً على مائدة الإفطار. وتورّده ماهور فود للتجزئة والفنادق ومشتري خدمات الطعام. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Canned cherries in syrup",
+        "Natural fruit sweetness",
+        "Ready to serve",
+        "No unnecessary decoration"
+      ],
+      "ar": [
+        "كرز معلّب في محلول سكري",
+        "حلاوة طبيعية للفاكهة",
+        "جاهز للتقديم",
+        "بلا زخرفة زائدة"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Desserts and pastry toppings",
+        "Ice-cream and cake decoration",
+        "Breakfast and retail supply"
+      ],
+      "ar": [
+        "الحلويات وإضافات المخبوزات",
+        "تزيين الآيس كريم والكعك",
+        "الإفطار والتجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/cherry-compote-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "pear-compote",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Pear Compote",
+      "ar": "كمبوت الكمثرى"
+    },
+    "tagline": {
+      "en": "Tender pear in syrup, a light dessert",
+      "ar": "كمثرى طرية في محلول سكري، حلوى خفيفة"
+    },
+    "intro": {
+      "en": "Pear compote from Mahoor Food is canned pear in syrup, made for buyers who want a natural fruit dessert with no complication. The pear keeps its gentle flavour and tender texture, and the product is supplied to retail and to importing companies.",
+      "ar": "كمبوت الكمثرى من ماهور فود كمثرى معلبة في محلول سكري، مصنوعة للمشترين الذين يريدون حلوى فاكهة طبيعية بلا تعقيد. وتحتفظ الكمثرى بنكهتها اللطيفة وقوامها الطري، ويُورَّد المنتج للتجزئة ولشركات الاستيراد."
+    },
+    "overview": {
+      "en": "Pear compote is one of the quieter members of the canned fruit family: a tender, mildly sweet fruit that works with almost anything. Mahoor Food prepares it from good-quality pears and preserves them in syrup, so the fruit is ready to serve straight from the can. It suits dessert bowls, fruit salads, cakes and breakfast, and it appeals to buyers looking for a natural fruit product. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "كمبوت الكمثرى من أهدأ أعضاء عائلة الفواكه المعلبة: فاكهة طرية حلوة باعتدال تصلح مع أي شيء تقريباً. وتعدّه ماهور فود من كمثرى جيدة النوعية وتحفظها في محلول سكري، فتكون الفاكهة جاهزة للتقديم مباشرة من العلبة. ويناسب أطباق الحلوى وسلطات الفواكه والكعك والإفطار، ويجذب المشترين الباحثين عن منتج فاكهة طبيعي. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Canned pear in syrup",
+        "Tender texture and mild sweetness",
+        "Ready to serve",
+        "Simple, natural fruit product"
+      ],
+      "ar": [
+        "كمثرى معلّبة في محلول سكري",
+        "قوام طري وحلاوة معتدلة",
+        "جاهزة للتقديم",
+        "منتج فاكهة بسيط وطبيعي"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Dessert bowls and fruit salads",
+        "Cakes and pastry fillings",
+        "Breakfast and retail supply"
+      ],
+      "ar": [
+        "أطباق الحلوى وسلطات الفواكه",
+        "الكعك وحشوات المخبوزات",
+        "الإفطار والتجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/pear-compote-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "apple-compote",
+    "divisionSlug": "canned-processed-foods",
+    "family": "Canned & Preserved",
+    "familyAr": "المعلّبات والمحفوظات",
+    "name": {
+      "en": "Apple Compote",
+      "ar": "كمبوت التفاح"
+    },
+    "tagline": {
+      "en": "Apple compote, a versatile pantry fruit",
+      "ar": "كمبوت التفاح، فاكهة عملية للخزانة"
+    },
+    "intro": {
+      "en": "Apple compote from Mahoor Food is canned apple in syrup, made from selected apples and kept simple. It is a versatile pantry fruit that works as a dessert, a breakfast dish and a baking ingredient, and it is supplied to retail and importers.",
+      "ar": "كمبوت التفاح من ماهور فود تفاح معلّب في محلول سكري، مصنوع من تفاح منتقى وبأسلوب بسيط. وهو فاكهة عملية في الخزانة تصلح حلوى وطبق إفطار ومكوّناً في المخبوزات، ويُورَّد للتجزئة والمستوردين."
+    },
+    "overview": {
+      "en": "Apple compote is the most adaptable of the canned fruits: the apple is mild enough to sit alongside other ingredients and sweet enough to eat on its own. Mahoor Food prepares it from selected apples in syrup and packs it ready to serve. It works in dessert bowls, fruit salads, tarts, cakes and breakfast menus, and it gives buyers a fruit line that stores well and sells steadily. Packing details and specifications are confirmed in the technical data sheet on request.",
+      "ar": "كمبوت التفاح هو أكثر الفواكه المعلبة قابلية للاستخدام: فطعم التفاح لطيف بما يكفي ليجاور مكونات أخرى، وحلو بما يكفي ليُؤكل وحده. وتعدّه ماهور فود من تفاح منتقى في محلول سكري وتعبئه جاهزاً للتقديم. ويناسب أطباق الحلوى وسلطات الفواكه والتارت والكعك وقوائم الإفطار، ويمنح المشترين خط فاكهة يُخزَّن جيداً ويُباع بانتظام. وتُؤكَّد تفاصيل التعبئة والمواصفات في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Canned apple in syrup",
+        "Selected apples",
+        "Ready to serve",
+        "Adaptable for desserts, breakfast and baking"
+      ],
+      "ar": [
+        "تفاح معلّب في محلول سكري",
+        "تفاح منتقى",
+        "جاهز للتقديم",
+        "يصلح للحلويات والإفطار والمخبوزات"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Dessert bowls and fruit salads",
+        "Tarts, cakes and pastry fillings",
+        "Breakfast menus and retail supply"
+      ],
+      "ar": [
+        "أطباق الحلوى وسلطات الفواكه",
+        "التارت والكعك وحشوات المخبوزات",
+        "قوائم الإفطار والتجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/apple-compote-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "raspberry-juice",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Raspberry Juice",
+      "ar": "عصير التوت الأحمر (التمشك)"
+    },
+    "tagline": {
+      "en": "Refreshing red raspberry juice, pure and simple",
+      "ar": "عصير توت أحمر منعش، نقي وبسيط"
+    },
+    "intro": {
+      "en": "Raspberry juice from Mahoor Food is made from red raspberries and keeps the fruit's simple, natural taste. It is described as free from artificial additives and excess sweetness, and it is supplied to households and to importing companies.",
+      "ar": "عصير التوت الأحمر من ماهور فود مصنوع من التوت الأحمر ويحفظ الطعم الطبيعي البسيط للفاكهة. ويُوصف بأنه خالٍ من الإضافات الصناعية والحلاوة المفرطة، ويُورَّد للأسر ولشركات الاستيراد."
+    },
+    "overview": {
+      "en": "Red raspberry juice is a bright, aromatic drink with the sharp-sweet character of the berry. Mahoor Food makes it from red raspberries, with no artificial additives and no excess sweetness, so the fruit taste stays clean in the glass. It is served chilled on its own, over ice, or as a mixer for drinks and desserts. The juice suits retail, cafés and hospitality. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "عصير التوت الأحمر مشروب زاهي العطر بطابع التوت الحامض الحلو. وتصنعه ماهور فود من التوت الأحمر، بلا إضافات صناعية وبلا حلاوة مفرطة، فتبقى نكهة الفاكهة نقية في الكوب. ويُقدَّم مبرداً بمفرده أو مع الثلج أو كمكوّن في المشروبات والحلويات. ويناسب العصير التجزئة والمقاهي والضيافة. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from red raspberries",
+        "No artificial additives",
+        "No excess sweetness",
+        "Bright, aromatic berry taste"
+      ],
+      "ar": [
+        "مصنوع من التوت الأحمر",
+        "بلا إضافات صناعية",
+        "بلا حلاوة مفرطة",
+        "طعم توت زاهي العطر"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Chilled drinks and breakfast service",
+        "Cafés and hospitality",
+        "Mixers, desserts and cocktails"
+      ],
+      "ar": [
+        "المشروبات المبردة وخدمات الإفطار",
+        "المقاهي والضيافة",
+        "المشروبات المخلوطة والحلويات والكوكتيلات"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/raspberry-juice-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "mango-juice",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Mango Juice",
+      "ar": "عصير المانجو"
+    },
+    "tagline": {
+      "en": "Tropical mango juice, pure and unadulterated",
+      "ar": "عصير مانجو استوائي، نقي وصافٍ"
+    },
+    "intro": {
+      "en": "Mahoor Food mango juice is made from ripe mangoes and keeps the pure, natural taste of the tropical fruit. It is described as free from artificial additives, and it is bought by households and importing companies as a refreshing all-day drink.",
+      "ar": "عصير المانجو من ماهور فود مصنوع من مانجو ناضجة ويحفظ المذاق الطبيعي النقي للفاكهة الاستوائية. ويُوصف بأنه خالٍ من الإضافات الصناعية، ويشتريه المستهلكون وشركات الاستيراد كمشروب منعش طول اليوم."
+    },
+    "overview": {
+      "en": "Mango juice brings the sweet, aromatic flesh of the mango into a drink that works at breakfast, with meals or as a treat. Mahoor Food sources the fruit from good-quality mangoes and keeps the juice free from artificial additives, so the flavour stays close to the fresh fruit. It is served chilled and is used in smoothies, desserts and cocktails. The juice is supplied for retail and food service. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "يقدّم عصير المانجو لحم الفاكهة الحلو العطر في مشروب يصلح على الإفطار أو مع الوجبات أو كحلوى سائلة. وتجلبه ماهور فود من مانجو جيدة النوعية وتُبقي العصير خالياً من الإضافات الصناعية، فتبقى النكهة قريبة من الفاكهة الطازجة. ويُقدَّم مبرداً ويُستخدم في المشروبات المخفوقة والحلويات والكوكتيلات. ويُورَّد العصير للتجزئة وخدمات الطعام. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from ripe mangoes",
+        "No artificial additives",
+        "Pure, unadulterated fruit flavour",
+        "Refreshing all-day drink"
+      ],
+      "ar": [
+        "مصنوع من المانجو الناضجة",
+        "بلا إضافات صناعية",
+        "نكهة فاكهة نقية صافية",
+        "مشروب منعش طول اليوم"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Breakfast and all-day drinks",
+        "Smoothies, desserts and cocktails",
+        "Retail and food-service supply"
+      ],
+      "ar": [
+        "الإفطار والمشروبات اليومية",
+        "المشروبات المخفوقة والحلويات والكوكتيلات",
+        "التجزئة وخدمات الطعام"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/mango-juice-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "watermelon-juice",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Watermelon Juice",
+      "ar": "عصير البطيخ الأحمر"
+    },
+    "tagline": {
+      "en": "Cool watermelon juice for warm days",
+      "ar": "عصير بطيخ منعش للأيام الحارة"
+    },
+    "intro": {
+      "en": "Watermelon juice from Mahoor Food is made from carefully grown and selected watermelon. It is a light, cooling drink with the clean taste of fresh melon, and it is supplied to retail buyers and to importers looking for a summer line.",
+      "ar": "عصير البطيخ من ماهور فود مصنوع من بطيخ يُزرع ويُنتقى بعناية. وهو مشروب خفيف منعش بطعم البطيخ الطازج النقي، ويُورَّد لمشتري التجزئة وللمستوردين الباحثين عن منتج صيفي."
+    },
+    "overview": {
+      "en": "Watermelon juice is one of the most cooling drinks of the fruit category, light on the palate with a clean, sweet flavour. Mahoor Food makes it from watermelon that is grown and selected with care, and keeps the recipe simple so the fruit stays in front. It is best served chilled and works well in summer menus, at breakfast and as a mixer. The juice is supplied for retail and hospitality. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "عصير البطيخ من أكثر المشروبات المبردة في فئة العصائر، خفيف على الحلق بطعم حلو ونقي. وتصنعه ماهور فود من بطيخ يُزرع ويُنتقى بعناية، وتُبقي الوصفة بسيطة لتبقى الفاكهة في المقدمة. ويُفضَّل تقديمه مبرداً، ويناسب قوائم الصيف والإفطار والمشروبات المخلوطة. ويُورَّد العصير للتجزئة والضيافة. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from selected watermelon",
+        "Light, cooling drink",
+        "Clean, sweet melon taste",
+        "Simple recipe"
+      ],
+      "ar": [
+        "مصنوع من بطيخ منتقى",
+        "مشروب خفيف منعش",
+        "طعم بطيخ حلو ونقي",
+        "وصفة بسيطة"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Summer menus and breakfast",
+        "Chilled drinks and mocktails",
+        "Retail and hospitality supply"
+      ],
+      "ar": [
+        "قوائم الصيف والإفطار",
+        "المشروبات المبردة والكوكتيلات الخالية من الكحول",
+        "التجزئة والضيافة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/watermelon-juice-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "kiwi-juice",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Kiwi Juice",
+      "ar": "عصير الكيوي"
+    },
+    "tagline": {
+      "en": "Tangy kiwi juice, naturally refreshing",
+      "ar": "عصير كيوي حامض، منعش بطبيعته"
+    },
+    "intro": {
+      "en": "Kiwi juice from Mahoor Food is made from ripe kiwi fruit and keeps the bright, tangy taste of the fruit. It is described as a refreshing drink with a mild, clean flavour, and it is supplied to retail and to importers in different markets.",
+      "ar": "عصير الكيوي من ماهور فود مصنوع من ثمار الكيوي الناضجة ويحفظ طعم الفاكهة الزاهي الحامض. ويُوصف بمشروب منعش بنكهة لطيفة نقية، ويُورَّد للتجزئة وللمستوردين في أسواق مختلفة."
+    },
+    "overview": {
+      "en": "Kiwi juice has a fresh acidity that sets it apart from the sweeter fruit drinks on the shelf. Mahoor Food makes it from good-quality kiwi fruit and keeps the flavour clean and mild, so it works as a stand-alone drink or as a base for blends. It is served chilled, at breakfast or as a refreshing break during the day. The juice suits retail and food service. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "لعصير الكيوي حموضة منعشة تميزه عن المشروبات الأكثر حلاوة على الرف. وتصنعه ماهور فود من كيوي جيد النوعية وتُبقي نكهته نقية ولطيفة، فيصلح مشروباً مستقلاً أو أساساً للخلطات. ويُقدَّم مبرداً على الإفطار أو كاستراحة منعشة خلال اليوم. ويناسب العصير التجزئة وخدمات الطعام. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from kiwi fruit",
+        "Fresh, tangy acidity",
+        "Mild, clean flavour",
+        "Refreshing drink or blend base"
+      ],
+      "ar": [
+        "مصنوع من فاكهة الكيوي",
+        "حموضة منعشة",
+        "نكهة لطيفة نقية",
+        "مشروب منعش أو أساس للخلطات"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Breakfast and chilled drinks",
+        "Blends, smoothies and mocktails",
+        "Retail and food-service supply"
+      ],
+      "ar": [
+        "الإفطار والمشروبات المبردة",
+        "الخلطات والمشروبات المخفوقة والكوكتيلات",
+        "التجزئة وخدمات الطعام"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/kiwi-juice-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "apple-juice",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Apple Juice",
+      "ar": "عصير التفاح"
+    },
+    "tagline": {
+      "en": "Pure apple juice with no preservatives",
+      "ar": "عصير تفاح نقي بلا مواد حافظة"
+    },
+    "intro": {
+      "en": "Mahoor Food apple juice is made from fresh apples and has a natural taste and clean quality. The recipe is kept free of preservatives and unnecessary ingredients, and the juice is supplied to families and to companies that need a reliable apple juice supplier.",
+      "ar": "عصير التفاح من ماهور فود مصنوع من تفاح طازج، بطعم طبيعي وجودة نقية. والوصفة خالية من المواد الحافظة والمكونات الزائدة، ويُورَّد العصير للأسر وللشركات التي تحتاج إلى مورّد موثوق لعصير التفاح."
+    },
+    "overview": {
+      "en": "Apple juice is the quiet classic of the juice shelf: mild, naturally sweet and easy to pair with any meal. Mahoor Food presses fresh apples and keeps the juice free of preservatives and unnecessary ingredients, so the flavour stays clean and honest. It is served chilled, at breakfast, in lunch boxes and as a mixer. The juice is supplied for retail and food service. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "عصير التفاح هو الكلاسيكي الهادئ على رف العصائر: لطيف، حلو طبيعياً، ويسهل تقديمه مع أي وجبة. وتعتصر ماهور فود التفاح الطازج وتُبقي العصير خالياً من المواد الحافظة والمكونات الزائدة، فتبقى النكهة نقية وصادقة. ويُقدَّم مبرداً على الإفطار وفي حافظات الطعام وكقاعدة للمشروبات المخلوطة. ويُورَّد العصير للتجزئة وخدمات الطعام. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from fresh apples",
+        "No preservatives",
+        "No unnecessary ingredients",
+        "Natural taste and clean quality"
+      ],
+      "ar": [
+        "مصنوع من التفاح الطازج",
+        "بلا مواد حافظة",
+        "بلا مكونات زائدة",
+        "طعم طبيعي وجودة نقية"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Breakfast and lunch boxes",
+        "Chilled drinks and mixers",
+        "Retail and food-service supply"
+      ],
+      "ar": [
+        "الإفطار وحافظات الطعام",
+        "المشروبات المبردة والخلطات",
+        "التجزئة وخدمات الطعام"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/apple-juice-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "mango-nectar",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Mango Nectar",
+      "ar": "نكتار المانجو"
+    },
+    "tagline": {
+      "en": "Light mango nectar for everyday drinking",
+      "ar": "نكتار مانجو خفيف للشرب اليومي"
+    },
+    "intro": {
+      "en": "Mango nectar is the lighter, drinkable expression of mango, made from fruit pulp and water so it is easy to enjoy every day. Mahoor Food supplies it to retail customers and to importing companies that want a mango drink for their shelves.",
+      "ar": "نكتار المانجو هو الصيغة الأخف والأسهل للاستمتاع بالمانجو، ويُصنع من لب الفاكهة والماء ليكون مشروباً يومياً. وتورّده ماهور فود لمستوي التجزئة ولشركات الاستيراد التي تريد مشروب مانجو على رفوفها."
+    },
+    "overview": {
+      "en": "In the fruit beverage category a nectar is a lighter drink made from fruit pulp, water and sugar, and mango nectar keeps the aromatic character of the fruit in a thinner, more drinkable form than a juice. Mahoor Food supplies it for retail and food-service use, where it fits breakfast menus, café lists and family tables. It is served chilled. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "في فئة مشروبات الفاكهة، النكتار مشروب أخف يُصنع من لب الفاكهة والماء والسكر، ويحتفظ نكتار المانجو بطابع الفاكهة العطري في قوام أرق وأسهل للشرب من العصير. وتورّده ماهور فود للتجزئة وخدمات الطعام، حيث يناسب قوائم الإفطار وقوائم المقاهي ومائدات العائلة. ويُقدَّم مبرداً. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Nectar made from mango pulp",
+        "Lighter and more drinkable than a juice",
+        "Aromatic mango character",
+        "Suited to everyday drinking"
+      ],
+      "ar": [
+        "نكتار مصنوع من لب المانجو",
+        "أخف وأسهل للشرب من العصير",
+        "طابع مانجو عطري",
+        "يناسب الشرب اليومي"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Breakfast menus",
+        "Café and restaurant lists",
+        "Retail beverage shelves"
+      ],
+      "ar": [
+        "قوائم الإفطار",
+        "قوائم المقاهي والمطاعم",
+        "رفوف المشروبات في التجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/mango-nectar-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "apple-nectar",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Apple Nectar",
+      "ar": "نكتار التفاح"
+    },
+    "tagline": {
+      "en": "A light apple nectar for daily refreshment",
+      "ar": "نكتار تفاح خفيف للانتعاش اليومي"
+    },
+    "intro": {
+      "en": "Apple nectar is a lighter apple drink made from fruit pulp and water. Mahoor Food supplies it as a simple, honest product for retail buyers and importing companies who want an easy-drinking apple option.",
+      "ar": "نكتار التفاح مشروب تفاح أخف يُصنع من لب الفاكهة والماء. وتورّده ماهور فود منتجاً بسيطاً وصادقاً لمشتري التجزئة وشركات الاستيراد الذين يريدون خياراً سهلاً للشرب بنكهة التفاح."
+    },
+    "overview": {
+      "en": "Apple nectar is the softer version of the apple drink: milder than a juice, easy to drink and suitable for children and adults alike. Mahoor Food supplies it for retail shelves, cafés and food service, and the product keeps the clean, familiar apple taste without complication. It is served chilled and works at breakfast, with snacks or as a light refreshment. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "نكتار التفاح هو النسخة الألطف من مشروب التفاح: أخف من العصير، سهل الشرب، ويناسب الأطفال والكبار. وتورّده ماهور فود لرفوف التجزئة والمقاهي وخدمات الطعام، ويحتفظ المنتج بطعم التفاح المألوف النقي بلا تعقيد. ويُقدَّم مبرداً ويناسب الإفطار مع الوجبات الخفيفة أو كمرطّب خفيف. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Apple nectar made from fruit pulp",
+        "Milder and lighter than a juice",
+        "Easy-drinking and family-friendly",
+        "Clean, familiar apple taste"
+      ],
+      "ar": [
+        "نكتار تفاح مصنوع من لب الفاكهة",
+        "ألطف وأخف من العصير",
+        "سهل الشرب ويناسب العائلة",
+        "طعم تفاح مألوف ونقي"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Retail beverage shelves",
+        "Cafés and food service",
+        "Breakfast and snack service"
+      ],
+      "ar": [
+        "رفوف المشروبات في التجزئة",
+        "المقاهي وخدمات الطعام",
+        "الإفطار والوجبات الخفيفة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/apple-nectar-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "orange-nectar",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Orange Nectar",
+      "ar": "نكتار البرتقال"
+    },
+    "tagline": {
+      "en": "Light orange nectar with a clean citrus taste",
+      "ar": "نكتار برتقال خفيف بطعم حمضيات نقي"
+    },
+    "intro": {
+      "en": "Orange nectar is the lighter orange drink, made from orange pulp and water for easy everyday drinking. Mahoor Food supplies it to retail and to importing companies as a distinct nectar product, separate from its orange juice.",
+      "ar": "نكتار البرتقال هو مشروب البرتقال الأخف، ويُصنع من لب البرتقال والماء ليكون سهل الشرب يومياً. وتورّده ماهور فود للتجزئة ولشركات الاستيراد منتجاً مستقلاً عن عصير البرتقال."
+    },
+    "overview": {
+      "en": "In the fruit beverage category a nectar is a lighter drink made with fruit pulp and water, and orange nectar keeps the fresh citrus taste of the fruit in a softer, more drinkable form. Mahoor Food offers it as a separate line from its orange juice, so buyers can stock both. It suits breakfast service, cafés, hotels and retail shelves, and it is served chilled. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "في فئة مشروبات الفاكهة، النكتار مشروب أخف يُصنع من لب الفاكهة والماء، ويحتفظ نكتار البرتقال بطعم الحمضيات المنعش في صيغة ألطف وأسهل للشرب. وتقدمه ماهور فود خطاً مستقلاً عن عصير البرتقال، ليتمكن المشتري من عرض النوعين. ويناسب خدمات الإفطار والمقاهي والفنادق ورفوف التجزئة، ويُقدَّم مبرداً. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Orange nectar made from fruit pulp",
+        "Lighter than orange juice",
+        "Fresh citrus taste",
+        "Offered separately from the orange juice line"
+      ],
+      "ar": [
+        "نكتار برتقال مصنوع من لب الفاكهة",
+        "أخف من عصير البرتقال",
+        "طعم حمضيات منعش",
+        "يُعرض بشكل مستقل عن خط عصير البرتقال"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Breakfast service",
+        "Cafés and hotels",
+        "Retail beverage shelves"
+      ],
+      "ar": [
+        "خدمات الإفطار",
+        "المقاهي والفنادق",
+        "رفوف المشروبات في التجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/orange-nectar-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "grape-nectar",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Grape Nectar",
+      "ar": "نكتار العنب"
+    },
+    "tagline": {
+      "en": "Grape nectar with a natural, clean grape taste",
+      "ar": "نكتار عنب بطعم عنب طبيعي نقي"
+    },
+    "intro": {
+      "en": "Grape nectar from Mahoor Food is made from carefully grown and harvested grapes and keeps the natural taste of the fruit. It is supplied to individual buyers and to importing companies as a simple, authentic grape drink.",
+      "ar": "نكتار العنب من ماهور فود مصنوع من عنب يُزرع ويُحصد بعناية ويحفظ الطعم الطبيعي للفاكهة. ويُورَّد للمشترين الأفراد ولشركات الاستيراد كمشروب عنب بسيط وأصيل."
+    },
+    "overview": {
+      "en": "Grape nectar is a sweet, rounded drink that carries the flavour of harvested grapes in a light, easy form. Mahoor Food works with carefully grown grapes and keeps the recipe free of unnecessary additions, so the fruit taste stays natural. It suits family tables, cafés and breakfast service, and it is served chilled. The nectar is supplied for retail and food service, and buyers can request the packing format they need. Packing details and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "نكتار العنب مشروب حلو ومتوازن يحمل نكهة العنب المحصود في قوام خفيف سهل. وتتعامل ماهور فود مع عنب مزروع بعناية وتُبقي الوصفة خالية من الإضافات غير الضرورية، فيبقى طعم الفاكهة طبيعياً. ويناسب مائدات العائلة والمقاهي وخدمات الإفطار، ويُقدَّم مبرداً. ويُورَّد النكتار للتجزئة وخدمات الطعام، ويمكن للمشترين طلب شكل التعبئة الذي يحتاجونه. وتُؤكَّد تفاصيل التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Nectar made from grapes",
+        "Carefully grown and harvested fruit",
+        "Natural grape taste",
+        "Light, easy-drinking form"
+      ],
+      "ar": [
+        "نكتار مصنوع من العنب",
+        "فاكهة مزروعة ومحصودة بعناية",
+        "طعم عنب طبيعي",
+        "قوام خفيف سهل الشرب"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Family tables and breakfast",
+        "Cafés and food service",
+        "Retail beverage shelves"
+      ],
+      "ar": [
+        "مائدات العائلة والإفطار",
+        "المقاهي وخدمات الطعام",
+        "رفوف المشروبات في التجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/grape-nectar-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "cherry-nectar",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Cherry Nectar",
+      "ar": "نكتار الكرز"
+    },
+    "tagline": {
+      "en": "Cherry nectar, sweet and softly tart",
+      "ar": "نكتار الكرز، حلو وفيه حموضة خفيفة"
+    },
+    "intro": {
+      "en": "Cherry nectar from Mahoor Food is a fruit drink built on the sweet, gently tart taste of cherries. It is supplied to retail customers and to importing companies looking for a soft, refreshing cherry beverage.",
+      "ar": "نكتار الكرز من ماهور فود مشروب فاكهة يقوم على طعم الكرز الحلو مع حموضة لطيفة. ويُورَّد لمستوي التجزئة ولشركات الاستيراد الباحثة عن مشروب كرز خفيف ومنعش."
+    },
+    "overview": {
+      "en": "Cherry nectar takes the deep, sweet-tart flavour of cherries and turns it into a soft, drinkable beverage. In the fruit drink category a nectar is lighter than a juice, which makes this one an easy choice for children, cafés and breakfast tables. Mahoor Food supplies it for retail and food service, and it is served chilled. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "يأخذ نكتار الكرز نكهة الكرز العميقة الحلوة الحامضة ويحولها إلى مشروب خفيف سهل الشرب. وفي فئة مشروبات الفاكهة يكون النكتار أخف من العصير، مما يجعله خياراً مناسباً للأطفال والمقاهي ومائدات الإفطار. وتورّده ماهور فود للتجزئة وخدمات الطعام، ويُقدَّم مبرداً. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Cherry-based nectar",
+        "Sweet with a gentle tart note",
+        "Lighter than a juice",
+        "Served chilled"
+      ],
+      "ar": [
+        "نكتار أساسه الكرز",
+        "حلو مع حموضة لطيفة",
+        "أخف من العصير",
+        "يُقدَّم مبرداً"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Breakfast tables",
+        "Cafés and food service",
+        "Retail beverage shelves"
+      ],
+      "ar": [
+        "مائدات الإفطار",
+        "المقاهي وخدمات الطعام",
+        "رفوف المشروبات في التجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/cherry-nectar-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "lemon-nectar",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Lemon Nectar",
+      "ar": "نكتار الليمون"
+    },
+    "tagline": {
+      "en": "Lemon nectar with a bright, tangy edge",
+      "ar": "نكتار ليمون بطعم منعش وحامض"
+    },
+    "intro": {
+      "en": "Lemon nectar from Mahoor Food is a citrus drink with the fresh, tangy character of lemon. It is supplied to retail and to importing companies as a refreshing beverage for warm days and for mixing.",
+      "ar": "نكتار الليمون من ماهور فود مشروب حمضيات بطابع الليمون المنعش الحامض. ويُورَّد للتجزئة ولشركات الاستيراد كمشروب منعش للأيام الحارة وللخلط."
+    },
+    "overview": {
+      "en": "Lemon nectar brings the bright acidity of citrus into a soft drink that is refreshing rather than sharp. It is a natural fit for summer menus, cafés and hospitality, where it can be served chilled on its own or used as a mixer. Mahoor Food supplies the nectar for retail and food service, and the product is made to a simple recipe that keeps the lemon taste in front. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "يقدّم نكتار الليمون حموضة الحمضيات الزاهية في مشروب خفيف منعش لا لاذع. ويناسب قوائم الصيف والمقاهي والضيافة، حيث يمكن تقديمه مبرداً بمفرده أو استخدامه في الخلط. وتورّده ماهور فود للتجزئة وخدمات الطعام، ويُصنع وفق وصفة بسيطة تُبقي طعم الليمون في المقدمة. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Lemon-based nectar",
+        "Bright, tangy citrus character",
+        "Refreshing rather than sharp",
+        "Suited to warm-weather menus and mixing"
+      ],
+      "ar": [
+        "نكتار أساسه الليمون",
+        "طابع حمضيات زاهٍ وحامض",
+        "منعش لا لاذع",
+        "يناسب قوائم الطقس الحار والخلط"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Summer menus",
+        "Cafés and hospitality",
+        "Mixers and cold drinks"
+      ],
+      "ar": [
+        "قوائم الصيف",
+        "المقاهي والضيافة",
+        "المشروبات المخلوطة والباردة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/lemon-nectar-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "mojito-juice",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Mojito Juice",
+      "ar": "عصير الموهيتو"
+    },
+    "tagline": {
+      "en": "Lemon, fresh mint and a touch of sweetness",
+      "ar": "ليمون ونعناع طازج ولمسة حلاوة"
+    },
+    "intro": {
+      "en": "Mojito juice from Mahoor Food is a non-alcoholic fruit drink that captures the classic mojito combination of natural lemon, fresh mint and a touch of sweetness. It is supplied to retail and to importing companies as a refreshing, ready-to-drink option.",
+      "ar": "عصير الموهيتو من ماهور فود مشروب فاكهة خالٍ من الكحول يستحضر تركيبة الموهيتو الكلاسيكية من الليمون الطبيعي والنعناع الطازج ولمسة من الحلاوة. ويُورَّد للتجزئة ولشركات الاستيراد كمشروب منعش جاهز للشرب."
+    },
+    "overview": {
+      "en": "Mojito juice takes the flavours of the classic cocktail, natural lemon, fresh mint and a little sweetness, and puts them in a soft drink that can be enjoyed any time. The result is a bright, aromatic beverage that tastes like summer all year round. Mahoor Food supplies it for retail shelves, cafés and hospitality, served chilled or over ice. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "يستعير عصير الموهيتو نكهات الكوكتيل الكلاسيكي، الليمون الطبيعي والنعناع الطازج والقليل من الحلاوة، ويضعها في مشروب خالٍ من الكحول يمكن الاستمتاع به في أي وقت. والنتيجة مشروب زاهي العطر بطعم الصيف طوال العام. وتورّده ماهور فود لرفوف التجزئة والمقاهي والضيافة، ويُقدَّم مبرداً أو مع الثلج. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Non-alcoholic fruit drink",
+        "Natural lemon and fresh mint",
+        "A touch of sweetness",
+        "Ready to drink, served chilled"
+      ],
+      "ar": [
+        "مشروب فاكهة خالٍ من الكحول",
+        "ليمون طبيعي ونعناع طازج",
+        "لمسة من الحلاوة",
+        "جاهز للشرب ويُقدَّم مبرداً"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Cafés and hospitality",
+        "Retail chilled cabinets",
+        "Summer menus and events"
+      ],
+      "ar": [
+        "المقاهي والضيافة",
+        "خزائن التجزئة المبردة",
+        "قوائم الصيف والمناسبات"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/mojito-juice-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "strawberry-juice",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Strawberry Juice",
+      "ar": "عصير الفراولة"
+    },
+    "tagline": {
+      "en": "Strawberry juice, summer in every sip",
+      "ar": "عصير الفراولة، صيف في كل رشفة"
+    },
+    "intro": {
+      "en": "Strawberry juice from Mahoor Food is made from hand-selected strawberries and keeps the simple, natural taste of the fruit. It is described as free from artificial additives and excess sugar, and it is popular with households and importing companies.",
+      "ar": "عصير الفراولة من ماهور فود مصنوع من فراولة منتقاة يدوياً ويحفظ الطعم الطبيعي البسيط للفاكهة. ويُوصف بأنه خالٍ من الإضافات الصناعية والسكر الزائد، ويحظى بشعبية لدى الأسر وشركات الاستيراد."
+    },
+    "overview": {
+      "en": "Strawberry juice is the taste of summer in a glass, sweet and aromatic with a gentle acidity. Mahoor Food makes it from strawberries that are selected by hand, with no artificial additives and no excess sugar, so the fruit flavour stays fresh and natural. It is served chilled, at breakfast, in desserts and as a mixer for mocktails. The juice suits retail, cafés and hospitality. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "عصير الفراولة هو طعم الصيف في كوب، حلو وعطري بحموضة لطيفة. وتصنعه ماهور فود من فراولة تُنتقى يدوياً، بلا إضافات صناعية وبلا سكر زائد، فتبقى نكهة الفاكهة طازجة وطبيعية. ويُقدَّم مبرداً على الإفطار وفي الحلويات وكمكوّن في المشروبات الخالية من الكحول. ويناسب العصير التجزئة والمقاهي والضيافة. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from hand-selected strawberries",
+        "No artificial additives",
+        "No excess sugar",
+        "Sweet, aromatic summer taste"
+      ],
+      "ar": [
+        "مصنوع من فراولة منتقاة يدوياً",
+        "بلا إضافات صناعية",
+        "بلا سكر زائد",
+        "طعم صيفي حلو وعطري"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Breakfast and chilled drinks",
+        "Desserts and mocktails",
+        "Retail and hospitality supply"
+      ],
+      "ar": [
+        "الإفطار والمشروبات المبردة",
+        "الحلويات والمشروبات الخالية من الكحول",
+        "التجزئة والضيافة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/strawberry-juice-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "orange-juice",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Orange Juice",
+      "ar": "عصير البرتقال"
+    },
+    "tagline": {
+      "en": "Classic orange juice for every age",
+      "ar": "عصير برتقال كلاسيكي لكل الأعمار"
+    },
+    "intro": {
+      "en": "Mahoor Food orange juice is made from good-quality oranges and offers a pure, natural refreshment. It is a classic drink for all ages, supplied to households and to importing companies that value consistent quality.",
+      "ar": "عصير البرتقال من ماهور فود مصنوع من برتقال جيد النوعية ويقدم انتعاشاً طبيعياً نقياً. وهو مشروب كلاسيكي لكل الأعمار، يُورَّد للأسر ولشركات الاستيراد التي تقدّر الجودة الثابتة."
+    },
+    "overview": {
+      "en": "Orange juice is the classic of the juice shelf, and the Mahoor Food version keeps things straightforward: good-quality oranges, a pure natural taste and a clean, refreshing finish. It is served chilled at breakfast, with meals or as a pick-me-up during the day, and it is used in cocktails and desserts. The juice is supplied for retail and food service. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "عصير البرتقال هو الكلاسيكي على رف العصائر، ونسخة ماهور فود منه مباشرة: برتقال جيد النوعية، وطعم طبيعي نقي، ونهاية منعشة. ويُقدَّم مبرداً على الإفطار أو مع الوجبات أو كمنشّط خلال اليوم، ويُستخدم في الكوكتيلات والحلويات. ويُورَّد العصير للتجزئة وخدمات الطعام. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from good-quality oranges",
+        "Pure, natural refreshment",
+        "Classic taste for all ages",
+        "Consistent quality"
+      ],
+      "ar": [
+        "مصنوع من برتقال جيد النوعية",
+        "انتعاش طبيعي نقي",
+        "طعم كلاسيكي لكل الأعمار",
+        "جودة ثابتة"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Breakfast service",
+        "Cafés, hotels and restaurants",
+        "Retail beverage shelves"
+      ],
+      "ar": [
+        "خدمات الإفطار",
+        "المقاهي والفنادق والمطاعم",
+        "رفوف المشروبات في التجزئة"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/orange-juice-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
+  },
+  {
+    "slug": "pineapple-juice",
+    "divisionSlug": "juices-nectars",
+    "family": "Juices & Nectars",
+    "familyAr": "العصائر والرحيق",
+    "name": {
+      "en": "Pineapple Juice",
+      "ar": "عصير الأناناس"
+    },
+    "tagline": {
+      "en": "Tropical pineapple juice, simple and pure",
+      "ar": "عصير أناناس استوائي، بسيط ونقي"
+    },
+    "intro": {
+      "en": "Pineapple juice from Mahoor Food is made from ripe pineapple and keeps the tropical fruit's authentic flavour. It is a simple, pure drink with no unnecessary additions, supplied to retail customers and to importers of fruit juices.",
+      "ar": "عصير الأناناس من ماهور فود مصنوع من أناناس ناضج ويحفظ النكهة الأصيلة للفاكهة الاستوائية. وهو مشروب بسيط ونقي بلا إضافات غير ضرورية، يُورَّد لمستوي التجزئة ولمستوردي العصائر."
+    },
+    "overview": {
+      "en": "Pineapple juice brings the sweet-sour brightness of tropical pineapple into a drink that works on its own or as a mixer. Mahoor Food prepares it from ripe pineapple with no unnecessary additions, so the flavour stays close to the fruit. It is served chilled, at breakfast, in cocktails and in desserts. The juice suits retail and food service. Packing formats and full specifications are confirmed in the technical data sheet on request.",
+      "ar": "يقدّم عصير الأناناس زهو الفاكهة الاستوائية الحلو الحامض في مشروب يصلح بمفرده أو في الخلط. وتعدّه ماهور فود من أناناس ناضج بلا إضافات غير ضرورية، فتبقى النكهة قريبة من الفاكهة. ويُقدَّم مبرداً على الإفطار وفي الكوكتيلات والحلويات. ويناسب العصير التجزئة وخدمات الطعام. وتُؤكَّد أشكال التعبئة والمواصفات الكاملة في البطاقة الفنية عند الطلب."
+    },
+    "characteristics": {
+      "en": [
+        "Made from ripe pineapple",
+        "Authentic tropical flavour",
+        "No unnecessary additions",
+        "Sweet-sour and refreshing"
+      ],
+      "ar": [
+        "مصنوع من الأناناس الناضج",
+        "نكهة استوائية أصيلة",
+        "بلا إضافات غير ضرورية",
+        "حلو حامض ومنعش"
+      ]
+    },
+    "forms": {
+      "en": null,
+      "ar": null
+    },
+    "applications": {
+      "en": [
+        "Breakfast and chilled drinks",
+        "Cocktails and desserts",
+        "Retail and food-service supply"
+      ],
+      "ar": [
+        "الإفطار والمشروبات المبردة",
+        "الكوكتيلات والحلويات",
+        "التجزئة وخدمات الطعام"
+      ]
+    },
+    "storage": {
+      "en": "Store in a cool, dry place away from direct sunlight; refrigerate after opening.",
+      "ar": "يُحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس المباشرة، ويُبرد بعد الفتح."
+    },
+    "origin": {
+      "en": null,
+      "ar": null
+    },
+    "processing": {
+      "en": null,
+      "ar": null
+    },
+    "packaging": {
+      "en": null,
+      "ar": null
+    },
+    "images": [
+      "/assets/images/products/pineapple-juice-01.png"
+    ],
+    "fallbackImage": null,
+    "hasV2Image": false,
+    "hasClientPhoto": true
   }
 ];
 
@@ -846,22 +4856,25 @@ export const divisionBySlug = (slug) => DIVISIONS.find((d) => d.slug === slug);
 export const productBySlug = (slug) => PRODUCTS.find((p) => p.slug === slug);
 export const productsByDivision = (slug) => PRODUCTS.filter((p) => p.divisionSlug === slug);
 export const countByDivision = (slug) => productsByDivision(slug).length;
+export const familyList = (divisionSlug) => {
+  const out = [];
+  for (const p of productsByDivision(divisionSlug)) {
+    let hit = out.find((f) => f.en === p.family);
+    if (!hit) {
+      hit = { en: p.family, ar: p.familyAr, count: 0 };
+      out.push(hit);
+    }
+    hit.count += 1;
+  }
+  return out;
+};
 
-// --- GitHub Pages / sub-path deployment support -------------------------
-// Public asset paths are written as "/assets/..." (root-relative). When the
-// app is served from a sub-path (import.meta.env.BASE_URL !== "/"), prefix
-// every image path so the same build works at the root and under a project
-// path such as /mahoor-food-prototype/.
 const __BASE = import.meta.env.BASE_URL || '/';
 if (__BASE !== '/') {
   const prefix = (src) => (typeof src === 'string' && src.startsWith('/') ? __BASE.replace(/\/+$/, '') + src : src);
   for (const p of PRODUCTS) {
-    if (Array.isArray(p.images)) p.images = p.images.map(prefix);
-    if (p.image) p.image = prefix(p.image);
+    p.images = (p.images || []).map(prefix);
+    if (p.fallbackImage) p.fallbackImage = prefix(p.fallbackImage);
   }
-  if (typeof DIVISIONS !== 'undefined' && Array.isArray(DIVISIONS)) {
-    for (const d of DIVISIONS) {
-      if (d.image) d.image = prefix(d.image);
-    }
-  }
+  for (const d of DIVISIONS) d.image = prefix(d.image);
 }

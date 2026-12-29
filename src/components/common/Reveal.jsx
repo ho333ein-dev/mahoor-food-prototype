@@ -1,40 +1,40 @@
 import { useEffect, useRef, useState } from 'react';
 
-/**
- * Fade-and-rise on first scroll entry. Disabled for prefers-reduced-motion.
- */
-export default function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...rest }) {
+/** Scroll-in reveal. Renders visible immediately when IntersectionObserver is unavailable or motion is reduced. */
+export default function Reveal({ as: Tag = 'div', delay = 0, className = '', children, style, ...rest }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const node = ref.current;
-    if (!node) return undefined;
-    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
+    const el = ref.current;
+    if (!el) return undefined;
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof IntersectionObserver === 'undefined') {
+      setShown(true);
       return undefined;
     }
-    const observer = new IntersectionObserver(
+    const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
+            setShown(true);
+            io.disconnect();
           }
         });
       },
       { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
     );
-    observer.observe(node);
-    return () => observer.disconnect();
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
-  const classes = `reveal${visible ? ' is-visible' : ''}${className ? ` ${className}` : ''}`;
-  const style = delay ? { transitionDelay: `${delay}ms` } : undefined;
-
   return (
-    <Tag ref={ref} className={classes} style={style} {...rest}>
+    <Tag
+      ref={ref}
+      className={`reveal${shown ? ' is-visible' : ''}${className ? ` ${className}` : ''}`}
+      style={delay ? { transitionDelay: `${delay}ms`, ...style } : style}
+      {...rest}
+    >
       {children}
     </Tag>
   );

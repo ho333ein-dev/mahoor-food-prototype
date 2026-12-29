@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-const STORAGE_KEY = 'mahoor_rfq_v1';
+const STORAGE_KEY = 'mahoor_rfq_v2';
 
 const RfqContext = createContext(null);
 

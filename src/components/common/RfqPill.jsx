@@ -1,30 +1,22 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { useRfq } from '../../context/RfqContext';
-import { COPY } from '../../data/copy';
+import { useLocale } from '../../lib/locale';
+import { Arrow } from './Arrow';
 
-/**
- * Floating "RFQ list · n items → Review" pill. Hidden on /rfq/ (where the list is the form)
- * and on product pages (which carry their own sticky mobile bar).
- */
-export default function RfqPill({ lang = 'en' }) {
+export default function RfqPill() {
   const { count } = useRfq();
-  const location = useLocation();
-  const t = COPY[lang];
+  const { href, t } = useLocale();
+  const { pathname } = useLocation();
 
-  if (count === 0) return null;
-  if (location.pathname.startsWith('/rfq') || location.pathname.startsWith('/product')) return null;
+  if (!count) return null;
+  if (/(\/rfq\/?)$/.test(pathname) || pathname.includes('/product/')) return null;
 
   return (
-    <Link to="/rfq/" className="rfq-pill" data-component="rfq-pill">
-      <span>
-        {t.pill.label} · {count} {count === 1 ? 'item' : 'items'}
-      </span>
-      <ArrowRight size={18} className="arrow" aria-hidden="true" />
-      <span className="rfq-pill__count" aria-hidden="true">
-        {count}
-      </span>
-      <span className="sr-only">{t.pill.review}</span>
+    <Link to={href('/rfq/')} className="rfq-pill" aria-label={`${t('pill.label')}: ${count}`}>
+      <span>{t('pill.label')}</span>
+      <span className="rfq-pill__count">{count}</span>
+      <span>{t('pill.review')}</span>
+      <Arrow size={16} />
     </Link>
   );
 }
