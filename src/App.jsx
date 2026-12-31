@@ -5,6 +5,8 @@ import { LocaleProvider, useLocale } from './lib/locale';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import RfqPill from './components/common/RfqPill';
+import RfqToast from './components/common/RfqToast';
+import BuyerAssistant from './components/common/BuyerAssistant';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import CatalogPage from './pages/CatalogPage';
@@ -83,6 +85,8 @@ function Site({ lang }) {
         </main>
         <Footer />
         <RfqPill />
+        <RfqToast />
+        <BuyerAssistant />
       </div>
     </LocaleProvider>
   );

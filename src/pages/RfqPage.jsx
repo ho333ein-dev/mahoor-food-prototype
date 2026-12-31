@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Plus, X } from 'lucide-react';
+import { CheckCircle2, Copy, Download, Plus, X } from 'lucide-react';
 import { useRfq } from '../context/RfqContext';
 import { useLocale } from '../lib/locale';
 import { useSeo, truncate } from '../lib/site';
@@ -99,6 +99,7 @@ export default function RfqPage() {
   const [attempted, setAttempted] = useState(false);
   const [snapshot, setSnapshot] = useState(null);
   const [query, setQuery] = useState('');
+  const [copied, setCopied] = useState(false);
   const successRef = useRef(null);
   const preset = params.get('product');
 
@@ -157,6 +158,45 @@ export default function RfqPage() {
     setAttempted(false);
     setV(EMPTY);
     setTouched({});
+  };
+
+  const shortlistText = () => {
+    const lines = items.map((slug, i) => {
+      const p = productBySlug(slug);
+      if (!p) return `${i + 1}. ${slug}`;
+      const div = isAr ? p.familyAr : p.family;
+      return `${i + 1}. ${isAr ? p.name.ar : p.name.en} — ${div}`;
+    });
+    return `${isAr ? 'قائمة المنتجات المختارة — ماهور فود' : 'Mahoor Food — selected product shortlist'}\n${lines.join('\n')}`;
+  };
+
+  const copyShortlist = async () => {
+    try {
+      await navigator.clipboard.writeText(shortlistText());
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const downloadCsv = () => {
+    const rows = [['#', 'Product (EN)', 'Product (AR)', 'Division', 'Family', 'Product URL']];
+    items.forEach((slug, i) => {
+      const p = productBySlug(slug);
+      if (!p) return;
+      rows.push([String(i + 1), p.name.en, p.name.ar, p.divisionSlug, p.family, `https://mahoorfood.com/product/${p.slug}/`]);
+    });
+    const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'mahoor-food-rfq-shortlist.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   };
 
   const inputCls = (k) => `rfq-${k}${shown(k) ? ' is-err' : ''}`;
@@ -382,6 +422,19 @@ export default function RfqPage() {
                       );
                     })}
                   </ul>
+                )}
+                {items.length > 0 && (
+                  <div className="selshort" role="group" aria-label={isAr ? 'أدوات قائمة المنتجات' : 'Shortlist tools'}>
+                    <button type="button" className="selshort__btn" onClick={downloadCsv}>
+                      <Download size={14} aria-hidden="true" /> {isAr ? 'تنزيل CSV للقائمة' : 'Download CSV shortlist'}
+                    </button>
+                    <button type="button" className="selshort__btn" onClick={copyShortlist}>
+                      <Copy size={14} aria-hidden="true" /> {copied ? (isAr ? 'تم النسخ' : 'Copied') : (isAr ? 'نسخ القائمة' : 'Copy shortlist')}
+                    </button>
+                    <span className="selshort__note" role="status" aria-live="polite">
+                      {copied ? (isAr ? 'نُسخت القائمة — لا تتضمّن أي بيانات شخصية.' : 'Shortlist copied — no personal data included.') : ''}
+                    </span>
+                  </div>
                 )}
                 <div className="cat-search" style={{ maxWidth: 'none' }}>
                   <input

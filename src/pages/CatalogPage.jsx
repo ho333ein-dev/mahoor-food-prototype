@@ -171,6 +171,30 @@ export default function CatalogPage() {
               </button>
             ))}
           </div>
+
+          {hasFilter && (
+            <div className="activefilters" role="region" aria-label={isAr ? 'عوامل التصفية النشطة' : 'Active filters'}>
+              <span className="activefilters__label">{isAr ? 'التصفية:' : 'Filtered by:'}</span>
+              {division !== 'all' && (
+                <button type="button" className="afchip" onClick={() => pickDivision('all')} aria-label={isAr ? 'إزالة تصفية القسم' : 'Remove division filter'}>
+                  {(isAr ? DIVISIONS.find((d) => d.slug === division)?.nameAr : DIVISIONS.find((d) => d.slug === division)?.name)} <X size={13} aria-hidden="true" />
+                </button>
+              )}
+              {family !== 'all' && (
+                <button type="button" className="afchip" onClick={() => pickFamily('all')} aria-label={isAr ? 'إزالة تصفية العائلة' : 'Remove family filter'}>
+                  {isAr ? families.find((f) => f.en === family)?.ar || family : family} <X size={13} aria-hidden="true" />
+                </button>
+              )}
+              {query.trim() !== '' && (
+                <button type="button" className="afchip" onClick={() => setQuery('')} aria-label={isAr ? 'إزالة البحث' : 'Remove search term'}>
+                  “{query.trim()}” <X size={13} aria-hidden="true" />
+                </button>
+              )}
+              <button type="button" className="afclear" onClick={clearAll}>
+                {isAr ? 'إزالة الكل' : 'Clear all'}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

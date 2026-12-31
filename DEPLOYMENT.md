@@ -56,3 +56,42 @@ preview and any future custom-domain deployment would use.
   response is 404. Fine for an internal prototype (the site is `noindex`);
   a production build on Next.js should use real routes.
 - GitHub Pages serves the branch root as-is; no server-side code runs.
+
+
+---
+
+## V2.3 — current deployment (mahoor-food-v2)
+
+| | |
+|---|---|
+| Live preview | https://ho333ein-dev.github.io/mahoor-food-v2/ |
+| Static deploy repo | https://github.com/ho333ein-dev/mahoor-food-v2 |
+| Source repo / branch | https://github.com/ho333ein-dev/mahoor-food-prototype — `premium-redesign-v2` |
+
+```powershell
+cd mahoor-prototype
+$env:SITE_BASE = "/mahoor-food-v2/"
+npm ci
+npm run build:pages   # vite build -> prerender (158 route shells) -> 404.html + .nojekyll
+```
+
+Then copy `dist/*` into a clean clone of `ho333ein-dev/mahoor-food-v2` and push to `main`.
+
+### Preview protection
+`index.html` keeps `<meta name="robots" content="noindex, nofollow">`, which is copied into
+every prerendered route shell, and `public/robots.txt` keeps `Disallow: /`.
+`public/sitemap.xml` is generated for `https://mahoorfood.com` only and is intended for the
+production domain — remove the noindex tag and robots block in the same release that goes live
+on that domain.
+
+### What the prerender step does
+`scripts/prerender.mjs` writes `dist/<route>/index.html` for every EN and AR route (home, 11
+static pages, 5 divisions, 63 products x 2 languages) with that route's own `<title>`,
+description, canonical, Open Graph/Twitter tags, hreflang alternates. React still hydrates the
+same shell, so runtime behaviour is unchanged.
+
+### RFQ in this preview
+The RFQ list lives in `localStorage` (`mahoor_rfq_v2`) and the form stops at an on-screen review
+step. It does not POST anywhere. The CSV download and "Copy shortlist" actions run entirely in
+the browser and contain product names only. Production needs a real endpoint (see
+`PRODUCTION_READINESS.md`).

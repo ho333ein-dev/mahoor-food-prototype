@@ -75,9 +75,10 @@ export const organizationSchema = (lang) => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Mahoor Food',
-  alternateName: lang === 'ar' ? 'ماهور فود' : 'Mahoor Bam Iran',
+  alternateName: lang === 'ar' ? ['ماهور فود', 'Mahoor Bam Iran'] : ['Mahoor Bam Iran', 'ماهور فود'],
   url: `${origin()}${BASE}/`,
-  logo: `${origin()}${asset('/assets/images/catalogues/catalogue-fisheries-cover.jpg')}`,
+  logo: `${origin()}${asset('/assets/images/brand/mahoor-logo.png')}`,
+  sameAs: ['https://www.linkedin.com/in/mahoor-food/'],
   description:
     lang === 'ar'
       ? 'شركة تجارة وتصدير أغذية إيرانية مقرّها شهركرد، تقدّم خمسة أقسام: الأسماك والكافيار، والفواكه المجفّفة والمكسرات، والزعفران والمنتجات الخاصة، والأغذية المعلّبة والمصنّعة، والعصائر والرحيق.'
@@ -88,7 +89,7 @@ export const organizationSchema = (lang) => ({
     addressRegion: 'Chaharmahal and Bakhtiari',
     addressCountry: 'IR',
   },
-  knowsLanguage: ['en', 'ar', 'ru', 'tr'],
+  knowsLanguage: ['en', 'ar'],
 });
 
 export const productSchema = ({ lang, product, path, description }) => {
@@ -121,14 +122,3 @@ export const truncate = (s, n = 158) => {
   const clean = String(s || '').replace(/\s+/g, ' ').trim();
   return clean.length <= n ? clean : `${clean.slice(0, n - 1).replace(/[\s,.;:—-]+\S*$/, '')}…`;
 };
-
-
-/** Resolve a public asset path exactly once for local, GitHub Pages, and root hosting. */
-export function assetUrl(path) {
-  if (!path) return '';
-  const p = String(path);
-  if (/^https?:\/\//i.test(p)) return p;
-  const clean = p.replace(/^\/+/, '');
-  const base = import.meta.env.BASE_URL || '/';
-  return `${base.replace(/\/+$/, '')}/${clean}`;
-}

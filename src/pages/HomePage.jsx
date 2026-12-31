@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Reveal from '../components/common/Reveal';
+import ZagrosContours from '../components/common/ZagrosContours';
 import ProductCard from '../components/product/ProductCard';
 import { Arrow, ArrowUp } from '../components/common/Arrow';
 import { useLocale } from '../lib/locale';
@@ -56,6 +57,7 @@ export default function HomePage() {
         <div className="hero__scrim" aria-hidden="true" />
         <div className="hero__glow" aria-hidden="true" />
         <div className="hero__grain" aria-hidden="true" />
+        <ZagrosContours />
 
         <div className="container hero__inner">
           <div className="hero__copy">

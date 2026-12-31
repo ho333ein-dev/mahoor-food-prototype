@@ -90,6 +90,22 @@ export default function ProductPage() {
           <span className="crumbs__current" aria-current="page">{name}</span>
         </nav>
 
+        <nav className="pdp-toc" aria-label={isAr ? 'أقسام المنتج' : 'Product sections'}>
+          {[
+            ['overview', isAr ? 'نظرة عامة' : 'Overview'],
+            ['characteristics', isAr ? 'الخصائص' : 'Characteristics'],
+            filled(product.forms) && ['forms', isAr ? 'الأشكال' : 'Forms'],
+            ['applications', isAr ? 'الاستخدامات' : 'Applications'],
+            filled(product.processing) && ['processing', isAr ? 'المعالجة' : 'Processing'],
+            filled(product.packaging) && ['packaging', isAr ? 'التغليف' : 'Packaging'],
+            filled(product.storage) && ['storage', isAr ? 'التخزين' : 'Storage'],
+            ['documents', isAr ? 'الوثائق' : 'Documents'],
+            ['related', isAr ? 'منتجات ذات صلة' : 'Related'],
+          ].filter(Boolean).map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="pdp-toc__link">{label}</a>
+          ))}
+        </nav>
+
         <div className="pdp__top">
           <div
             className="pdp__gallery"
@@ -148,6 +164,7 @@ export default function ProductPage() {
             <p className="pdp__tagline">{isAr ? product.tagline.ar : product.tagline.en}</p>
             <p className="pdp__intro">{intro}</p>
 
+            <div className="pdp__quote">
             <div className="pdp__actions">
               <button
                 type="button"
@@ -161,6 +178,13 @@ export default function ProductPage() {
               <Link to={href('/rfq/')} className="btn btn--outline-dark">
                 {t('cta.quote')} <Arrow size={15} />
               </Link>
+            </div>
+            <Link to={href('/contact/')} className="pdp__tds">
+              {isAr ? 'اطلب صحيفة البيانات الفنية (TDS)' : 'Request the Technical Data Sheet (TDS)'} <Arrow size={14} />
+            </Link>
+            <p className="pdp__quoteNote">
+              {isAr ? 'تُقدَّم المواصفات الموثّقة لكل منتج عند الطلب.' : 'Documented specifications are provided per product on request.'}
+            </p>
             </div>
 
             <dl className="pdp__facts">
@@ -189,14 +213,14 @@ export default function ProductPage() {
         </div>
 
         <div className="pdp-body">
-          <Reveal as="section" className="pdp-sec">
+          <Reveal as="section" className="pdp-sec" id="overview">
             <h2>{t('product.overview')}</h2>
             <div>
               <p>{value(product.overview)}</p>
             </div>
           </Reveal>
 
-          <Reveal as="section" className="pdp-sec" delay={30}>
+          <Reveal as="section" className="pdp-sec" id="characteristics" delay={30}>
             <h2>{t('product.characteristics')}</h2>
             <ul className="feature-grid">
               {value(product.characteristics)?.map((x) => (
@@ -206,7 +230,7 @@ export default function ProductPage() {
           </Reveal>
 
           {filled(product.forms) && (
-            <Reveal as="section" className="pdp-sec" delay={40}>
+            <Reveal as="section" className="pdp-sec" id="forms" delay={40}>
               <h2>{t('product.forms')}</h2>
               <ul className="form-chips">
                 {value(product.forms).map((x) => (
@@ -216,7 +240,7 @@ export default function ProductPage() {
             </Reveal>
           )}
 
-          <Reveal as="section" className="pdp-sec" delay={50}>
+          <Reveal as="section" className="pdp-sec" id="applications" delay={50}>
             <h2>{t('product.applications')}</h2>
             <ul className="plain-list">
               {value(product.applications)?.map((x, i) => (
@@ -229,7 +253,7 @@ export default function ProductPage() {
           </Reveal>
 
           {filled(product.processing) && (
-            <Reveal as="section" className="pdp-sec" delay={60}>
+            <Reveal as="section" className="pdp-sec" id="processing" delay={60}>
               <h2>{t('product.processing')}</h2>
               <div>
                 <p>{value(product.processing)}</p>
@@ -238,7 +262,7 @@ export default function ProductPage() {
           )}
 
           {filled(product.packaging) && (
-            <Reveal as="section" className="pdp-sec" delay={70}>
+            <Reveal as="section" className="pdp-sec" id="packaging" delay={70}>
               <h2>{t('product.packaging')}</h2>
               <div>
                 <p>{value(product.packaging)}</p>
@@ -247,7 +271,7 @@ export default function ProductPage() {
           )}
 
           {filled(product.storage) && (
-            <Reveal as="section" className="pdp-sec" delay={80}>
+            <Reveal as="section" className="pdp-sec" id="storage" delay={80}>
               <h2>{t('product.storage')}</h2>
               <div>
                 <p>{value(product.storage)}</p>
@@ -255,7 +279,7 @@ export default function ProductPage() {
             </Reveal>
           )}
 
-          <Reveal as="section" className="pdp-sec" delay={90}>
+          <Reveal as="section" className="pdp-sec" id="documents" delay={90}>
             <h2>{t('product.docsTitle')}</h2>
             <div>
               <div className="tds">
@@ -268,7 +292,7 @@ export default function ProductPage() {
           </Reveal>
         </div>
 
-        <section className="pdp-related" data-component="related">
+        <section className="pdp-related" id="related" data-component="related">
           <div className="section-head">
             <div className="section-head__copy">
               <p className="kicker">{t('product.related', { division: isAr ? division.nameAr : division.name })}</p>
