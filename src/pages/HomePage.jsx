@@ -44,15 +44,20 @@ export default function HomePage() {
       <section className="hero" data-component="hero">
         <div className="hero__bg" aria-hidden="true">
           <picture>
-            <source media="(max-width: 767px)" srcSet={asset('/assets/images/editorial/hero-mobile.webp')} />
+            <source media="(max-width: 767px)" srcSet={asset('/assets/images/scenes/scene-caviar-m.webp')} />
             <img
-              src={asset('/assets/images/editorial/hero-desktop.webp')}
+              src={asset('/assets/images/scenes/scene-caviar.webp')}
               alt=""
               width="1920"
-              height="1088"
+              height="1080"
               fetchpriority="high"
             />
           </picture>
+        </div>
+        <div className="hero__film" aria-hidden="true">
+          <span className="hero__film-frame hero__film-frame--saffron" />
+          <span className="hero__film-frame hero__film-frame--orchard" />
+          <span className="hero__film-frame hero__film-frame--fish" />
         </div>
         <div className="hero__scrim" aria-hidden="true" />
         <div className="hero__glow" aria-hidden="true" />
@@ -61,12 +66,14 @@ export default function HomePage() {
 
         <div className="container hero__inner">
           <div className="hero__copy">
-            <p className="kicker kicker--dark">{c.hero.eyebrow}</p>
-            <h1 className="hero__title">
-              {c.hero.titleA}
-              <em>{c.hero.titleB}</em>
+            <p className="kicker kicker--dark">{isAr ? 'من أصل إيران · إلى أسواق العالم' : 'ORIGIN · SELECTION · PARTNERSHIP'}</p>
+            <h1 className="hero__title hero__title--v24">
+              {isAr ? 'ثراء إيران،' : "Iran's richness,"}
+              <em>{isAr ? 'إلى أسواق العالم.' : 'made ready for the world.'}</em>
             </h1>
-            <p className="hero__sub">{c.hero.sub}</p>
+            <p className="hero__sub hero__sub--v24">
+              {isAr ? 'منتجات غذائية مختارة للمشترين الدوليين وشراكات الأعمال طويلة الأمد.' : 'A considered portfolio of food products for international buyers and long-term business partnerships.'}
+            </p>
             <div className="hero__actions">
               <Link to={href('/rfq/')} className="btn btn--gold">
                 {c.hero.cta1}
